@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ProfileController } from './profile.controller.js'; 
-import { ProfileService } from './profile.service.js'; 
-import { PrismaModule } from '../prisma/prisma.module.js'; 
+import { AuthModule } from '../auth/auth.module.js';
+import { PrismaModule } from '../prisma/prisma.module.js';
+import { ProfileController } from './profile.controller.js';
+import { ProfileService } from './profile.service.js';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, AuthModule],
   controllers: [ProfileController],
   providers: [ProfileService],
 })

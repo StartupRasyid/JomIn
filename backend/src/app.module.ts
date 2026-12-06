@@ -23,6 +23,7 @@ import { ProfileModule } from './profile/profile.module.js';
     PrismaModule,
     AuthModule,
     InterestsModule,
+    ProfileModule,
     ThrottlerModule.forRoot([
       {
         ttl: 60000,

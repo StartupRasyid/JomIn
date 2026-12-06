@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CommonModule } from './common/common.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
 import { InterestsModule } from './interests/interests.module.js';
+import { EventsModule } from './events/events.module.js';
 import { ProfileModule } from './profile/profile.module.js';
 
 @Module({
@@ -23,6 +24,7 @@ import { ProfileModule } from './profile/profile.module.js';
     PrismaModule,
     AuthModule,
     InterestsModule,
+    EventsModule,
     ProfileModule,
     ThrottlerModule.forRoot([
       {

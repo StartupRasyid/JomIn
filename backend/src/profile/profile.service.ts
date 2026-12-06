@@ -1,5 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { UpdateProfileDto } from './dto/update-profile.dto.js';
 
 @Injectable()
 export class ProfileService {
@@ -48,5 +53,40 @@ export class ProfileService {
         mediaType: e.media_type,
       })),
     };
+  }
+
+  async updateMyProfile(userId: string, dto: UpdateProfileDto) {
+    const exists = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { user_id: true },
+    });
+    if (!exists) {
+      throw new NotFoundException('User not found');
+    }
+
+    const fullName = dto.fullName?.trim();
+    if (dto.fullName !== undefined && !fullName) {
+      throw new BadRequestException('Name cannot be empty.');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      if (fullName) {
+        await tx.users.update({
+          where: { user_id: userId },
+          data: { full_name: fullName, updated_at: new Date() },
+        });
+      }
+
+      if (dto.bio !== undefined) {
+        const bio = dto.bio.trim() || null;
+        await tx.student_profiles.upsert({
+          where: { user_id: userId },
+          create: { user_id: userId, bio },
+          update: { bio },
+        });
+      }
+    });
+
+    return this.getMyProfile(userId);
   }
 }

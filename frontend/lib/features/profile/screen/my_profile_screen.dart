@@ -10,7 +10,7 @@ class MyProfileScreen extends ConsumerWidget {
     final profileAsync = ref.watch(myProfileProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile')),
+  
       body: profileAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(child: Text('Error: $error')),

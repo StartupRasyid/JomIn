@@ -6,6 +6,7 @@ import 'package:frontend/core/api_client.dart';
 import 'package:frontend/core/token_storage.dart';
 
 import '../../../events/presentation/screens/pick_media_screen.dart';
+import '../../../profile/screen/my_profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -74,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _HomeTab(label: 'Saved', icon: Icons.bookmark_border,
             selectedIcon: Icons.bookmark, page: Center(child: Text('Saved events'))),
         _HomeTab(label: 'Profile', icon: Icons.person_outline,
-            selectedIcon: Icons.person, page: Center(child: Text('Your profile'))),
+            selectedIcon: Icons.person, page: MyProfileScreen()),
       ]);
     }
     return tabs;

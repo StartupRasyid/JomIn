@@ -8,6 +8,8 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
 import '../../features/events/data/media_picker_service.dart';
 import '../../features/events/presentation/screens/event_info_form_screen.dart';
+import '../../features/profile/data/profile_model.dart';
+import '../../features/profile/screen/edit_profile_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -57,6 +59,16 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final media = state.extra as PickedMediaResult?;
         return EventInfoFormScreen(selectedMedia: media);
+      },
+    ),
+        GoRoute(
+      path: '/edit-profile',
+      builder: (context, state) {
+        final profile = state.extra;
+        if (profile is! ProfileModel) {
+          return const HomeScreen();
+        }
+        return EditProfileScreen(profile: profile);
       },
     ),
   ],

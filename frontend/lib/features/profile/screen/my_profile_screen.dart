@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/profile_provider.dart';
+import 'package:go_router/go_router.dart';
 
 class MyProfileScreen extends ConsumerWidget {
   const MyProfileScreen({super.key});
@@ -38,6 +39,12 @@ class MyProfileScreen extends ConsumerWidget {
                 Text(
                   profile.bio ?? 'No bio added yet.',
                   textAlign: TextAlign.center,
+                ),
+                                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: () =>
+                      context.push('/edit-profile', extra: profile),
+                  child: const Text('Edit profile'),
                 ),
                 const SizedBox(height: 24),
                 Row(

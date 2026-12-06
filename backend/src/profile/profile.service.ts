@@ -13,6 +13,7 @@ export class ProfileService {
         full_name: true,
         faculty: true,
         year_of_study: true,
+        role: true,
         student_profiles: { select: { bio: true } },
         events: {
           orderBy: { created_at: 'desc' },
@@ -35,6 +36,7 @@ export class ProfileService {
       fullName: user.full_name,
       faculty: user.faculty,
       yearOfStudy: user.year_of_study,
+      role: user.role,
       bio: user.student_profiles?.bio ?? null,
       postCount: user.events.length,
       followersCount: 0,

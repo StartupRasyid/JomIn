@@ -27,6 +27,7 @@ class ProfileModel {
   final String? faculty;
   final int? yearOfStudy;
   final String? bio;
+  final String? role;
   final int postCount;
   final int followersCount;
   final int followingCount;
@@ -38,6 +39,7 @@ class ProfileModel {
     this.faculty,
     this.yearOfStudy,
     this.bio,
+    this.role,
     required this.postCount,
     required this.followersCount,
     required this.followingCount,
@@ -51,6 +53,7 @@ class ProfileModel {
       faculty: json['faculty'] as String?,
       yearOfStudy: json['yearOfStudy'] as int?,
       bio: json['bio'] as String?,
+      role: json['role'] as String?,
       postCount: (json['postCount'] as int?) ?? 0,
       followersCount: (json['followersCount'] as int?) ?? 0,
       followingCount: (json['followingCount'] as int?) ?? 0,

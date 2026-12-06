@@ -1,40 +1,50 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js'; 
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class ProfileService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getMyProfile(userId: string) {
-    // Notice we use 'users' (lowercase) because that's what's in your schema
     const user = await this.prisma.users.findUnique({
-      where: { user_id: userId }, // using user_id
+      where: { user_id: userId },
       select: {
         user_id: true,
-        full_name: true,   // using full_name
+        full_name: true,
         faculty: true,
-        year_of_study: true, // using year_of_study
-        student_profiles: true, // using student_profiles (it's a 1-to-1 relation so it returns an object)
-        events: { 
+        year_of_study: true,
+        student_profiles: { select: { bio: true } },
+        events: {
           orderBy: { created_at: 'desc' },
           select: {
             event_id: true,
             title: true,
             media_url: true,
-          }
+            media_type: true,
+          },
         },
-        _count: {
-          select: {
-            events: true, 
-          }
-        }
-      }
+      },
     });
 
     if (!user) {
       throw new NotFoundException('User not found');
     }
 
-    return user;
+    return {
+      userId: user.user_id,
+      fullName: user.full_name,
+      faculty: user.faculty,
+      yearOfStudy: user.year_of_study,
+      bio: user.student_profiles?.bio ?? null,
+      postCount: user.events.length,
+      followersCount: 0,
+      followingCount: 0,
+      posts: user.events.map((e) => ({
+        eventId: e.event_id,
+        title: e.title,
+        mediaUrl: e.media_url,
+        mediaType: e.media_type,
+      })),
+    };
   }
 }

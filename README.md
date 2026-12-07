@@ -228,7 +228,7 @@ If you're unsure, running all of them is harmless.
 |---|---|---|
 | `fatal: cannot switch branch while merging` | A merge is unfinished | Resolve conflicts and `git commit`, or cancel with `git merge --abort` |
 | `both added` / `both modified` conflicts | You and a teammate changed the same file | See [Resolving conflicts](#resolving-merge-conflicts) |
-| `rejected ... fetch first` or `non-fast-forward` | A teammate pushed first | `git pull origin main` (or `git pull --rebase`), then push again |
+| `rejected ... fetch first` or `non-fast-forward` | A teammate pushed first | `git pull origin master` (or `git pull --rebase`), then push again |
 | `403` or `Permission denied` | Not a collaborator, or the wrong account is signed in | Ask to be added. Sign in through the browser prompt, or use a personal access token (passwords no longer work) |
 | Hundreds of files in `git status` (`node_modules`, `.claude`, `generated`...) | Not covered by `.gitignore` | Add them to `.gitignore`, then `git rm -r --cached <path>` and commit |
 | Pushed or committed `.env` by mistake | `.env` was tracked | `git rm --cached backend/.env`, commit, and **change the exposed passwords and keys**. Deleting the file doesn't remove it from history |
@@ -241,17 +241,17 @@ If you're unsure, running all of them is harmless.
  
 ### The rules
  
-1. **`main` always works.** Never commit or push directly to `main`.
+1. **`master` always works.** Never commit or push directly to `master`.
 2. **One task = one branch = one pull request (PR).**
-3. **Pull `main` before you start** so you build on the latest work.
+3. **Pull `master` before you start** so you build on the latest work.
 4. **Someone else reviews** your PR before it merges.
 5. **Keep PRs small.** A PR that does one thing gets reviewed fast and rarely conflicts.
 ### Everyday flow
  
 ```
-# 1. Start from an up-to-date main
-git switch main
-git pull origin main
+# 1. Start from an up-to-date master
+git switch master
+git pull origin master
  
 # 2. Make a branch for your task
 git switch -c feature/signup-screen
@@ -274,8 +274,8 @@ git push                                       # later pushes
 After your PR is merged:
  
 ```
-git switch main
-git pull origin main
+git switch master
+git pull origin master
 git branch -d feature/signup-screen
 ```
  
@@ -310,11 +310,11 @@ Keep the first line under about 70 characters. Say what changed and why, not "up
 - The app still builds (`npm run start:dev`, `flutter run`).
 ### Keeping your branch up to date
  
-If `main` moved while you were working (a teammate's PR merged), bring it into your branch:
+If `master` moved while you were working (a teammate's PR merged), bring it into your branch:
  
 ```
 git switch feature/signup-screen
-git pull origin main          # merges the latest main into your branch
+git pull origin master          # merges the latest master into your branch
 ```
  
 Fix any conflicts (below), run the app, then push. Do this before opening your PR, and again if GitHub says the branch is out of date.
@@ -328,7 +328,7 @@ A conflict means two people changed the same lines. Git marks the file like this
 your version
 =======
 teammate's version
->>>>>>> origin/main
+>>>>>>> origin/master
 ```
  
 1. Open the file in VS Code. Use the **Accept Current / Accept Incoming / Accept Both** buttons above each conflict, or edit by hand.
@@ -340,7 +340,7 @@ teammate's version
    git commit
 ```
 5. If you get stuck, `git merge --abort` returns to before the merge. Then ask the team.
-Generated files such as `pubspec.lock` or `package-lock.json`: take the version from `main`, then run `flutter pub get` or `npm install` and commit the result.
+Generated files such as `pubspec.lock` or `package-lock.json`: take the version from `master`, then run `flutter pub get` or `npm install` and commit the result.
  
 ### Handy rescue commands
  
@@ -358,7 +358,7 @@ Generated files such as `pubspec.lock` or `package-lock.json`: take the version 
  
 - Don't use `git push --force` on a shared branch. It can erase teammates' work.
 - Don't commit `.env`, passwords, API keys, `node_modules`, `build/`, or `src/generated/prisma`.
-- Don't start new work on a stale `main`. Pull first.
+- Don't start new work on a stale `master`. Pull first.
 - Don't leave a branch open for weeks. Merge small pieces often.
 - Don't edit the Prisma schema, Gradle versions, or other shared config without telling the team.
 ### Database changes (Prisma)
@@ -380,7 +380,7 @@ We all share **one Supabase database**, so a schema change affects everyone.
  
 **Definition of Done.** A task is finished only when:
  
-- the code is merged to `main` through a reviewed PR,
+- the code is merged to `master` through a reviewed PR,
 - the acceptance criteria are tested,
 - it runs on a real device or emulator against the backend,
 - there are no hardcoded secrets or URLs (use `.env` or a config file),

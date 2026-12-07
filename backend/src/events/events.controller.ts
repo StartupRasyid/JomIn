@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Get,
+  Param,
   Post,
   Req,
   UploadedFile,
@@ -14,10 +16,21 @@ import { CreateEventDto } from './dto/create-event.dto.js';
 import { EventsService } from './events.service.js';
 import 'multer';
 
-@ApiTags('events')
+@ApiTags('Events')
 @Controller('events')
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
+
+  // Event posts are public so guests can browse them too.
+  @Get()
+  list() {
+    return this.eventsService.list();
+  }
+
+  @Get(':eventId')
+  get(@Param('eventId') eventId: string) {
+    return this.eventsService.get(eventId);
+  }
 
   @Post('upload')
   @ApiConsumes('multipart/form-data')

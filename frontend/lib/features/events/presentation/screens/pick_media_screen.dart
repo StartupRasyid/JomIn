@@ -1,8 +1,7 @@
 import 'dart:io';
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import '../../../../services/events_api_service.dart';
+import 'package:go_router/go_router.dart';
 import '../../data/media_picker_service.dart';
 
 class PickMediaScreen extends StatefulWidget {
@@ -14,14 +13,12 @@ class PickMediaScreen extends StatefulWidget {
 
 class _PickMediaScreenState extends State<PickMediaScreen> {
   final MediaPickerService _mediaService = MediaPickerService();
-  final EventsApiService _eventsApi = EventsApiService();
 
   PickedMediaResult? _selectedMedia;
   bool _isPicking = false;
-  bool _isUploading = false;
 
   Future<void> _handlePick(PickedMediaType type) async {
-    if (_isPicking || _isUploading) return;
+    if (_isPicking) return;
     setState(() => _isPicking = true);
 
     try {
@@ -44,44 +41,7 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
   }
 
   void _clearSelection() {
-    if (_isUploading) return;
     setState(() => _selectedMedia = null);
-  }
-
-  Future<void> _handleUploadAndContinue() async {
-    if (_selectedMedia == null || _isUploading) return;
-    setState(() => _isUploading = true);
-
-    try {
-      // Step 1 (SS-83): Upload selected file to Supabase via NestJS
-      final uploadResult = await _eventsApi.uploadMedia(_selectedMedia!.file);
-
-      final String mediaUrl = uploadResult['mediaUrl'];
-      final String mediaType = uploadResult['mediaType'];
-
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Uploaded ($mediaType)! Ready for Event Details.'),
-        ),
-      );
-
-      // TODO (SS-84): Navigate to EventDetailsScreen passing mediaUrl & mediaType
-      debugPrint('Uploaded mediaUrl: $mediaUrl | mediaType: $mediaType');
-    } on DioException catch (e) {
-      if (!mounted) return;
-      final msg = e.response?.data?['message'] ?? e.message ?? 'Upload error';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Upload failed: $msg')),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Upload failed: $e')),
-      );
-    } finally {
-      if (mounted) setState(() => _isUploading = false);
-    }
   }
 
   @override
@@ -131,7 +91,7 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: (_isPicking || _isUploading)
+                  onPressed: _isPicking
                       ? null
                       : () => _handlePick(PickedMediaType.image),
                   icon: const Icon(Icons.image_outlined),
@@ -144,7 +104,7 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: (_isPicking || _isUploading)
+                  onPressed: _isPicking
                       ? null
                       : () => _handlePick(PickedMediaType.video),
                   icon: const Icon(Icons.videocam_outlined),
@@ -158,21 +118,15 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
           ),
           const SizedBox(height: 12),
 
-          // Upload & Next Step Button (hands off mediaUrl to SS-84 Event Form)
+          // Next Step Button (opens EventInfoFormScreen)
           FilledButton.icon(
-            onPressed: (_selectedMedia == null || _isUploading)
+            onPressed: _selectedMedia == null
                 ? null
-                : _handleUploadAndContinue,
-            icon: _isUploading
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.arrow_forward),
-            label: Text(
-              _isUploading ? 'Uploading Media...' : 'Continue to Event Details',
-            ),
+                : () {
+                    context.push('/create-event', extra: _selectedMedia);
+                  },
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Continue to Event Details'),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
             ),

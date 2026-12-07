@@ -3,8 +3,11 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
+import '../../features/events/data/media_picker_service.dart';
+import '../../features/events/presentation/screens/event_info_form_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -28,6 +31,16 @@ final GoRouter appRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: '/verify-email',
+      builder: (context, state) {
+        final email = state.extra is String ? state.extra as String : null;
+        return VerifyEmailScreen(
+          token: state.uri.queryParameters['token'],
+          email: email,
+        );
+      },
+    ),
+    GoRoute(
       path: '/onboarding',
       builder: (context, state) {
         return const OnboardingInterestsScreen();
@@ -37,6 +50,13 @@ final GoRouter appRouter = GoRouter(
       path: '/home',
       builder: (context, state) {
         return const HomeScreen();
+      },
+    ),
+    GoRoute(
+      path: '/create-event',
+      builder: (context, state) {
+        final media = state.extra as PickedMediaResult?;
+        return EventInfoFormScreen(selectedMedia: media);
       },
     ),
   ],

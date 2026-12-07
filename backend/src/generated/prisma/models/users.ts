@@ -37,7 +37,6 @@ export type UsersSumAggregateOutputType = {
 export type UsersMinAggregateOutputType = {
   user_id: string | null
   email: string | null
-  is_verified: boolean | null
   password_hash: string | null
   full_name: string | null
   role: $Enums.user_role | null
@@ -45,12 +44,12 @@ export type UsersMinAggregateOutputType = {
   year_of_study: number | null
   created_at: Date | null
   updated_at: Date | null
+  is_verified: boolean | null
 }
 
 export type UsersMaxAggregateOutputType = {
   user_id: string | null
   email: string | null
-  is_verified: boolean | null
   password_hash: string | null
   full_name: string | null
   role: $Enums.user_role | null
@@ -58,12 +57,12 @@ export type UsersMaxAggregateOutputType = {
   year_of_study: number | null
   created_at: Date | null
   updated_at: Date | null
+  is_verified: boolean | null
 }
 
 export type UsersCountAggregateOutputType = {
   user_id: number
   email: number
-  is_verified: number
   password_hash: number
   full_name: number
   role: number
@@ -71,6 +70,7 @@ export type UsersCountAggregateOutputType = {
   year_of_study: number
   created_at: number
   updated_at: number
+  is_verified: number
   _all: number
 }
 
@@ -86,7 +86,6 @@ export type UsersSumAggregateInputType = {
 export type UsersMinAggregateInputType = {
   user_id?: true
   email?: true
-  is_verified?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -94,12 +93,12 @@ export type UsersMinAggregateInputType = {
   year_of_study?: true
   created_at?: true
   updated_at?: true
+  is_verified?: true
 }
 
 export type UsersMaxAggregateInputType = {
   user_id?: true
   email?: true
-  is_verified?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -107,12 +106,12 @@ export type UsersMaxAggregateInputType = {
   year_of_study?: true
   created_at?: true
   updated_at?: true
+  is_verified?: true
 }
 
 export type UsersCountAggregateInputType = {
   user_id?: true
   email?: true
-  is_verified?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -120,6 +119,7 @@ export type UsersCountAggregateInputType = {
   year_of_study?: true
   created_at?: true
   updated_at?: true
+  is_verified?: true
   _all?: true
 }
 
@@ -212,7 +212,6 @@ export type usersGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type UsersGroupByOutputType = {
   user_id: string
   email: string
-  is_verified: boolean
   password_hash: string
   full_name: string
   role: $Enums.user_role | null
@@ -220,6 +219,7 @@ export type UsersGroupByOutputType = {
   year_of_study: number | null
   created_at: Date | null
   updated_at: Date | null
+  is_verified: boolean
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
   _sum: UsersSumAggregateOutputType | null
@@ -248,7 +248,6 @@ export type usersWhereInput = {
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   user_id?: Prisma.UuidFilter<"users"> | string
   email?: Prisma.StringFilter<"users"> | string
-  is_verified?: Prisma.BoolFilter<"users"> | boolean
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
@@ -256,8 +255,10 @@ export type usersWhereInput = {
   year_of_study?: Prisma.IntNullableFilter<"users"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  is_verified?: Prisma.BoolFilter<"users"> | boolean
   ai_chat_sessions?: Prisma.Ai_chat_sessionsListRelationFilter
   committee_applications?: Prisma.Committee_applicationsListRelationFilter
+  email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
   event_analytics_logs?: Prisma.Event_analytics_logsListRelationFilter
   event_comments?: Prisma.Event_commentsListRelationFilter
   event_likes?: Prisma.Event_likesListRelationFilter
@@ -265,13 +266,11 @@ export type usersWhereInput = {
   events?: Prisma.EventsListRelationFilter
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
-  email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  is_verified?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -279,8 +278,10 @@ export type usersOrderByWithRelationInput = {
   year_of_study?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_verified?: Prisma.SortOrder
   ai_chat_sessions?: Prisma.ai_chat_sessionsOrderByRelationAggregateInput
   committee_applications?: Prisma.committee_applicationsOrderByRelationAggregateInput
+  email_verification_tokens?: Prisma.email_verification_tokensOrderByRelationAggregateInput
   event_analytics_logs?: Prisma.event_analytics_logsOrderByRelationAggregateInput
   event_comments?: Prisma.event_commentsOrderByRelationAggregateInput
   event_likes?: Prisma.event_likesOrderByRelationAggregateInput
@@ -288,7 +289,6 @@ export type usersOrderByWithRelationInput = {
   events?: Prisma.eventsOrderByRelationAggregateInput
   student_interests?: Prisma.student_interestsOrderByRelationAggregateInput
   student_profiles?: Prisma.student_profilesOrderByWithRelationInput
-  email_verification_tokens?: Prisma.email_verification_tokensOrderByRelationAggregateInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -297,7 +297,6 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   OR?: Prisma.usersWhereInput[]
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
-  is_verified?: Prisma.BoolFilter<"users"> | boolean
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
@@ -305,8 +304,10 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   year_of_study?: Prisma.IntNullableFilter<"users"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  is_verified?: Prisma.BoolFilter<"users"> | boolean
   ai_chat_sessions?: Prisma.Ai_chat_sessionsListRelationFilter
   committee_applications?: Prisma.Committee_applicationsListRelationFilter
+  email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
   event_analytics_logs?: Prisma.Event_analytics_logsListRelationFilter
   event_comments?: Prisma.Event_commentsListRelationFilter
   event_likes?: Prisma.Event_likesListRelationFilter
@@ -314,13 +315,11 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   events?: Prisma.EventsListRelationFilter
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
-  email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
 }, "user_id" | "email">
 
 export type usersOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  is_verified?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +327,7 @@ export type usersOrderByWithAggregationInput = {
   year_of_study?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_verified?: Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _avg?: Prisma.usersAvgOrderByAggregateInput
   _max?: Prisma.usersMaxOrderByAggregateInput
@@ -341,7 +341,6 @@ export type usersScalarWhereWithAggregatesInput = {
   NOT?: Prisma.usersScalarWhereWithAggregatesInput | Prisma.usersScalarWhereWithAggregatesInput[]
   user_id?: Prisma.UuidWithAggregatesFilter<"users"> | string
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
-  is_verified?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   password_hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   full_name?: Prisma.StringWithAggregatesFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableWithAggregatesFilter<"users"> | $Enums.user_role | null
@@ -349,12 +348,12 @@ export type usersScalarWhereWithAggregatesInput = {
   year_of_study?: Prisma.IntNullableWithAggregatesFilter<"users"> | number | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  is_verified?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
 }
 
 export type usersCreateInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -362,8 +361,10 @@ export type usersCreateInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
@@ -371,13 +372,11 @@ export type usersCreateInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -385,8 +384,10 @@ export type usersUncheckedCreateInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
@@ -394,13 +395,11 @@ export type usersUncheckedCreateInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -408,8 +407,10 @@ export type usersUpdateInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
@@ -417,13 +418,11 @@ export type usersUpdateInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -431,8 +430,10 @@ export type usersUncheckedUpdateInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
@@ -440,13 +441,11 @@ export type usersUncheckedUpdateInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateManyInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -454,12 +453,12 @@ export type usersCreateManyInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
 }
 
 export type usersUpdateManyMutationInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -467,12 +466,12 @@ export type usersUpdateManyMutationInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type usersUncheckedUpdateManyInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -480,6 +479,7 @@ export type usersUncheckedUpdateManyInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UsersScalarRelationFilter = {
@@ -495,7 +495,6 @@ export type UsersNullableScalarRelationFilter = {
 export type usersCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  is_verified?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -503,6 +502,7 @@ export type usersCountOrderByAggregateInput = {
   year_of_study?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_verified?: Prisma.SortOrder
 }
 
 export type usersAvgOrderByAggregateInput = {
@@ -512,7 +512,6 @@ export type usersAvgOrderByAggregateInput = {
 export type usersMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  is_verified?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -520,12 +519,12 @@ export type usersMaxOrderByAggregateInput = {
   year_of_study?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_verified?: Prisma.SortOrder
 }
 
 export type usersMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  is_verified?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -533,6 +532,7 @@ export type usersMinOrderByAggregateInput = {
   year_of_study?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  is_verified?: Prisma.SortOrder
 }
 
 export type usersSumOrderByAggregateInput = {
@@ -667,12 +667,12 @@ export type usersUpdateOneRequiredWithoutStudent_profilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutStudent_profilesInput, Prisma.usersUpdateWithoutStudent_profilesInput>, Prisma.usersUncheckedUpdateWithoutStudent_profilesInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type NullableEnumuser_roleFieldUpdateOperationsInput = {
   set?: $Enums.user_role | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type usersCreateNestedOneWithoutEmail_verification_tokensInput = {
@@ -692,7 +692,6 @@ export type usersUpdateOneRequiredWithoutEmail_verification_tokensNestedInput = 
 export type usersCreateWithoutAi_chat_sessionsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -700,7 +699,9 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
@@ -708,13 +709,11 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -722,7 +721,9 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
@@ -730,7 +731,6 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutAi_chat_sessionsInput = {
@@ -752,7 +752,6 @@ export type usersUpdateToOneWithWhereWithoutAi_chat_sessionsInput = {
 export type usersUpdateWithoutAi_chat_sessionsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -760,7 +759,9 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
@@ -768,13 +769,11 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -782,7 +781,9 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
@@ -790,13 +791,11 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutCommittee_applicationsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -804,7 +803,9 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
@@ -812,13 +813,11 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -826,7 +825,9 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
@@ -834,7 +835,6 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutCommittee_applicationsInput = {
@@ -856,7 +856,6 @@ export type usersUpdateToOneWithWhereWithoutCommittee_applicationsInput = {
 export type usersUpdateWithoutCommittee_applicationsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -864,7 +863,9 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
@@ -872,13 +873,11 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -886,7 +885,9 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
@@ -894,13 +895,11 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_analytics_logsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -908,21 +907,21 @@ export type usersCreateWithoutEvent_analytics_logsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -930,15 +929,16 @@ export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_analytics_logsInput = {
@@ -960,7 +960,6 @@ export type usersUpdateToOneWithWhereWithoutEvent_analytics_logsInput = {
 export type usersUpdateWithoutEvent_analytics_logsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -968,21 +967,21 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -990,21 +989,21 @@ export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_commentsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1012,21 +1011,21 @@ export type usersCreateWithoutEvent_commentsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_commentsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1034,15 +1033,16 @@ export type usersUncheckedCreateWithoutEvent_commentsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_commentsInput = {
@@ -1064,7 +1064,6 @@ export type usersUpdateToOneWithWhereWithoutEvent_commentsInput = {
 export type usersUpdateWithoutEvent_commentsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1072,21 +1071,21 @@ export type usersUpdateWithoutEvent_commentsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1094,21 +1093,21 @@ export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_likesInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1116,21 +1115,21 @@ export type usersCreateWithoutEvent_likesInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_likesInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1138,15 +1137,16 @@ export type usersUncheckedCreateWithoutEvent_likesInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_likesInput = {
@@ -1168,7 +1168,6 @@ export type usersUpdateToOneWithWhereWithoutEvent_likesInput = {
 export type usersUpdateWithoutEvent_likesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1176,21 +1175,21 @@ export type usersUpdateWithoutEvent_likesInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_likesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1198,21 +1197,21 @@ export type usersUncheckedUpdateWithoutEvent_likesInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_wishlistsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1220,21 +1219,21 @@ export type usersCreateWithoutEvent_wishlistsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1242,15 +1241,16 @@ export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_wishlistsInput = {
@@ -1272,7 +1272,6 @@ export type usersUpdateToOneWithWhereWithoutEvent_wishlistsInput = {
 export type usersUpdateWithoutEvent_wishlistsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1280,21 +1279,21 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1302,21 +1301,21 @@ export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEventsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1324,21 +1323,21 @@ export type usersCreateWithoutEventsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEventsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1346,15 +1345,16 @@ export type usersUncheckedCreateWithoutEventsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEventsInput = {
@@ -1376,7 +1376,6 @@ export type usersUpdateToOneWithWhereWithoutEventsInput = {
 export type usersUpdateWithoutEventsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1384,21 +1383,21 @@ export type usersUpdateWithoutEventsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEventsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1406,21 +1405,21 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutStudent_interestsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1428,21 +1427,21 @@ export type usersCreateWithoutStudent_interestsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutStudent_interestsInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1450,15 +1449,16 @@ export type usersUncheckedCreateWithoutStudent_interestsInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutStudent_interestsInput = {
@@ -1480,7 +1480,6 @@ export type usersUpdateToOneWithWhereWithoutStudent_interestsInput = {
 export type usersUpdateWithoutStudent_interestsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1488,21 +1487,21 @@ export type usersUpdateWithoutStudent_interestsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1510,21 +1509,21 @@ export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutStudent_profilesInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1532,21 +1531,21 @@ export type usersCreateWithoutStudent_profilesInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutStudent_profilesInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1554,15 +1553,16 @@ export type usersUncheckedCreateWithoutStudent_profilesInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutStudent_profilesInput = {
@@ -1584,7 +1584,6 @@ export type usersUpdateToOneWithWhereWithoutStudent_profilesInput = {
 export type usersUpdateWithoutStudent_profilesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1592,21 +1591,21 @@ export type usersUpdateWithoutStudent_profilesInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1614,21 +1613,21 @@ export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
-  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEmail_verification_tokensInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1636,6 +1635,7 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
@@ -1650,7 +1650,6 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
 export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   user_id?: string
   email: string
-  is_verified?: boolean
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1658,6 +1657,7 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   year_of_study?: number | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  is_verified?: boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
@@ -1688,7 +1688,6 @@ export type usersUpdateToOneWithWhereWithoutEmail_verification_tokensInput = {
 export type usersUpdateWithoutEmail_verification_tokensInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1696,6 +1695,7 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
@@ -1710,7 +1710,6 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
 export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1718,6 +1717,7 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1737,25 +1737,25 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
 export type UsersCountOutputType = {
   ai_chat_sessions: number
   committee_applications: number
+  email_verification_tokens: number
   event_analytics_logs: number
   event_comments: number
   event_likes: number
   event_wishlists: number
   events: number
   student_interests: number
-  email_verification_tokens: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ai_chat_sessions?: boolean | UsersCountOutputTypeCountAi_chat_sessionsArgs
   committee_applications?: boolean | UsersCountOutputTypeCountCommittee_applicationsArgs
+  email_verification_tokens?: boolean | UsersCountOutputTypeCountEmail_verification_tokensArgs
   event_analytics_logs?: boolean | UsersCountOutputTypeCountEvent_analytics_logsArgs
   event_comments?: boolean | UsersCountOutputTypeCountEvent_commentsArgs
   event_likes?: boolean | UsersCountOutputTypeCountEvent_likesArgs
   event_wishlists?: boolean | UsersCountOutputTypeCountEvent_wishlistsArgs
   events?: boolean | UsersCountOutputTypeCountEventsArgs
   student_interests?: boolean | UsersCountOutputTypeCountStudent_interestsArgs
-  email_verification_tokens?: boolean | UsersCountOutputTypeCountEmail_verification_tokensArgs
 }
 
 /**
@@ -1780,6 +1780,13 @@ export type UsersCountOutputTypeCountAi_chat_sessionsArgs<ExtArgs extends runtim
  */
 export type UsersCountOutputTypeCountCommittee_applicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.committee_applicationsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountEmail_verification_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.email_verification_tokensWhereInput
 }
 
 /**
@@ -1824,18 +1831,10 @@ export type UsersCountOutputTypeCountStudent_interestsArgs<ExtArgs extends runti
   where?: Prisma.student_interestsWhereInput
 }
 
-/**
- * UsersCountOutputType without action
- */
-export type UsersCountOutputTypeCountEmail_verification_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.email_verification_tokensWhereInput
-}
-
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   email?: boolean
-  is_verified?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1843,8 +1842,10 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   year_of_study?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_verified?: boolean
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
   committee_applications?: boolean | Prisma.users$committee_applicationsArgs<ExtArgs>
+  email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
   event_analytics_logs?: boolean | Prisma.users$event_analytics_logsArgs<ExtArgs>
   event_comments?: boolean | Prisma.users$event_commentsArgs<ExtArgs>
   event_likes?: boolean | Prisma.users$event_likesArgs<ExtArgs>
@@ -1852,14 +1853,12 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   events?: boolean | Prisma.users$eventsArgs<ExtArgs>
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
-  email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   email?: boolean
-  is_verified?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1867,12 +1866,12 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   year_of_study?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_verified?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   email?: boolean
-  is_verified?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1880,12 +1879,12 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   year_of_study?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_verified?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectScalar = {
   user_id?: boolean
   email?: boolean
-  is_verified?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1893,12 +1892,14 @@ export type usersSelectScalar = {
   year_of_study?: boolean
   created_at?: boolean
   updated_at?: boolean
+  is_verified?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "created_at" | "updated_at" | "is_verified", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
   committee_applications?: boolean | Prisma.users$committee_applicationsArgs<ExtArgs>
+  email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
   event_analytics_logs?: boolean | Prisma.users$event_analytics_logsArgs<ExtArgs>
   event_comments?: boolean | Prisma.users$event_commentsArgs<ExtArgs>
   event_likes?: boolean | Prisma.users$event_likesArgs<ExtArgs>
@@ -1906,7 +1907,6 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   events?: boolean | Prisma.users$eventsArgs<ExtArgs>
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
-  email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1917,6 +1917,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     ai_chat_sessions: Prisma.$ai_chat_sessionsPayload<ExtArgs>[]
     committee_applications: Prisma.$committee_applicationsPayload<ExtArgs>[]
+    email_verification_tokens: Prisma.$email_verification_tokensPayload<ExtArgs>[]
     event_analytics_logs: Prisma.$event_analytics_logsPayload<ExtArgs>[]
     event_comments: Prisma.$event_commentsPayload<ExtArgs>[]
     event_likes: Prisma.$event_likesPayload<ExtArgs>[]
@@ -1924,12 +1925,10 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     events: Prisma.$eventsPayload<ExtArgs>[]
     student_interests: Prisma.$student_interestsPayload<ExtArgs>[]
     student_profiles: Prisma.$student_profilesPayload<ExtArgs> | null
-    email_verification_tokens: Prisma.$email_verification_tokensPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_id: string
     email: string
-    is_verified: boolean
     password_hash: string
     full_name: string
     role: $Enums.user_role | null
@@ -1937,6 +1936,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     year_of_study: number | null
     created_at: Date | null
     updated_at: Date | null
+    is_verified: boolean
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -2333,6 +2333,7 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   ai_chat_sessions<T extends Prisma.users$ai_chat_sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$ai_chat_sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ai_chat_sessionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   committee_applications<T extends Prisma.users$committee_applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$committee_applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$committee_applicationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  email_verification_tokens<T extends Prisma.users$email_verification_tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$email_verification_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$email_verification_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_analytics_logs<T extends Prisma.users$event_analytics_logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$event_analytics_logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_analytics_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_comments<T extends Prisma.users$event_commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$event_commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_commentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_likes<T extends Prisma.users$event_likesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$event_likesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_likesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2340,7 +2341,6 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   events<T extends Prisma.users$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student_interests<T extends Prisma.users$student_interestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_interestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$student_interestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student_profiles<T extends Prisma.users$student_profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_profilesArgs<ExtArgs>>): Prisma.Prisma__student_profilesClient<runtime.Types.Result.GetResult<Prisma.$student_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  email_verification_tokens<T extends Prisma.users$email_verification_tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$email_verification_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$email_verification_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2372,7 +2372,6 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface usersFieldRefs {
   readonly user_id: Prisma.FieldRef<"users", 'String'>
   readonly email: Prisma.FieldRef<"users", 'String'>
-  readonly is_verified: Prisma.FieldRef<"users", 'Boolean'>
   readonly password_hash: Prisma.FieldRef<"users", 'String'>
   readonly full_name: Prisma.FieldRef<"users", 'String'>
   readonly role: Prisma.FieldRef<"users", 'user_role'>
@@ -2380,6 +2379,7 @@ export interface usersFieldRefs {
   readonly year_of_study: Prisma.FieldRef<"users", 'Int'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"users", 'DateTime'>
+  readonly is_verified: Prisma.FieldRef<"users", 'Boolean'>
 }
     
 
@@ -2821,6 +2821,30 @@ export type users$committee_applicationsArgs<ExtArgs extends runtime.Types.Exten
 }
 
 /**
+ * users.email_verification_tokens
+ */
+export type users$email_verification_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the email_verification_tokens
+   */
+  select?: Prisma.email_verification_tokensSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the email_verification_tokens
+   */
+  omit?: Prisma.email_verification_tokensOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.email_verification_tokensInclude<ExtArgs> | null
+  where?: Prisma.email_verification_tokensWhereInput
+  orderBy?: Prisma.email_verification_tokensOrderByWithRelationInput | Prisma.email_verification_tokensOrderByWithRelationInput[]
+  cursor?: Prisma.email_verification_tokensWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Email_verification_tokensScalarFieldEnum | Prisma.Email_verification_tokensScalarFieldEnum[]
+}
+
+/**
  * users.event_analytics_logs
  */
 export type users$event_analytics_logsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2981,30 +3005,6 @@ export type users$student_profilesArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.student_profilesInclude<ExtArgs> | null
   where?: Prisma.student_profilesWhereInput
-}
-
-/**
- * users.email_verification_tokens
- */
-export type users$email_verification_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the email_verification_tokens
-   */
-  select?: Prisma.email_verification_tokensSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the email_verification_tokens
-   */
-  omit?: Prisma.email_verification_tokensOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.email_verification_tokensInclude<ExtArgs> | null
-  where?: Prisma.email_verification_tokensWhereInput
-  orderBy?: Prisma.email_verification_tokensOrderByWithRelationInput | Prisma.email_verification_tokensOrderByWithRelationInput[]
-  cursor?: Prisma.email_verification_tokensWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Email_verification_tokensScalarFieldEnum | Prisma.Email_verification_tokensScalarFieldEnum[]
 }
 
 /**

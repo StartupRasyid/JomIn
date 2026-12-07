@@ -13,6 +13,7 @@ class PickMediaScreen extends StatefulWidget {
 
 class _PickMediaScreenState extends State<PickMediaScreen> {
   final MediaPickerService _mediaService = MediaPickerService();
+
   PickedMediaResult? _selectedMedia;
   bool _isPicking = false;
 

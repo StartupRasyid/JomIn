@@ -46,7 +46,7 @@ Flutter app  ──HTTP──▶  NestJS API  ──Prisma──▶  PostgreSQL
  (phone)                (your PC)                 (your PC)
 ```
  
-The app never talks to the database directly. Every developer runs **their own local database**, so nobody can break anyone else's data.
+The app never talks to the database directly. The whole team shares **one Supabase database**, so be careful with commands that change data or the schema.
  
 ---
  
@@ -57,7 +57,7 @@ The app never talks to the database directly. Every developer runs **their own l
 | **Git** | latest | Check: `git --version` |
 | **VS Code** | latest | Extensions: Flutter, Dart, Prisma, ESLint |
 | **Node.js** | **v26.x** (match the team's major version) | Check: `node -v`. npm comes with it |
-| **PostgreSQL** | 16 or newer | Include **pgAdmin** in the installer |
+| **PostgreSQL** | Not needed | We use the shared Supabase database. pgAdmin is optional if you want to browse the data |
 | **Flutter SDK** | v3.47.9 | Extract to a path with no spaces, e.g. `C:\src\flutter`, and add `flutter\bin` to PATH |
 | **Android Studio** | latest stable | For the Android SDK, emulator and licences (not compulsory) |
 | **JDK 17** | 17 (LTS) | Used by Flutter's Android builds. **Not** JDK 25, see the pitfalls |
@@ -100,16 +100,11 @@ cd JomIn
  
 You need to be added as a collaborator on the GitHub repo first.
  
-### 3.2 Create your local database
+### 3.2 Database (shared Supabase)
  
-1. Open **pgAdmin** and connect to your server. Use the `postgres` password you set during installation.
-2. Right-click **Databases → Create → Database...**
-3. Name it `jomin_dev` and click **Save**.
-Or from the command line (if `psql` is on your PATH):
+The whole team uses **one shared Supabase PostgreSQL database**. You do **not** create a local database, and you do not need to install PostgreSQL. Ask the project owner for the `DATABASE_URL` and put it in `backend\.env` (section 3.3).
  
-```
-psql -U postgres -c "CREATE DATABASE jomin_dev;"
-```
+Because the database is shared, be careful: other people see the data you change.
  
 ### 3.3 Backend
  
@@ -122,20 +117,19 @@ copy .env.example .env
 Open `backend\.env` and fill in your values:
  
 ```
-DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/jomin_dev?schema=public"
+DATABASE_URL="ask the project owner for this value"
 SUPABASE_URL="https://yyuswgbbfdgfirmwbhxl.supabase.co"
 SUPABASE_SERVICE_ROLE_KEY="YOUR_SUPABASE_SERVICE_ROLE_KEY"
 ```
  
-- `postgres` is the default username, `5432` the default port.
-- If your password contains special characters (`@`, `#`, `/`), URL-encode them (`@` becomes `%40`) or use a simpler local password.
+- Ask the project owner for the real `DATABASE_URL` (Supabase connection string). Everyone uses the **same shared database**, so there is no local database to create.
+- If the password contains special characters (`@`, `#`, `/`), URL-encode them (`@` becomes `%40`).
 - Ask the project owner for `SUPABASE_SERVICE_ROLE_KEY` (found in Supabase **Project Settings → API Keys → `service_role` secret**). It is required for event poster/video uploads (`event-media` bucket).
 - **Never commit `.env`.** It is already in `.gitignore`.
-Create the tables and start the API:
+Generate the Prisma client and start the API (the tables already exist in the shared database):
  
 ```
 npx prisma generate
-npx prisma migrate dev
 npm run start:dev
 ```
  
@@ -186,7 +180,7 @@ After pulling new changes from GitHub:
 cd backend
 npm install                 # only if package.json changed
 npx prisma generate         # only if schema.prisma changed
-npx prisma migrate dev      # applies any new migrations from teammates
+# Do NOT run "prisma migrate dev" (shared database). The person who made the change applies the migration.
  
 cd ../frontend
 flutter pub get            # only if pubspec.yaml changed
@@ -203,12 +197,10 @@ If you're unsure, running all of them is harmless.
 | Problem | Cause | Fix |
 |---|---|---|
 | `Configuration key "DATABASE_URL" does not exist` | No `.env` file, or it is in the wrong folder | Create `backend\.env` (next to `package.json`) from `.env.example` and set `DATABASE_URL`. Restart the server |
-| `psql` is not recognised | PostgreSQL's `bin` folder isn't on PATH | Add `C:\Program Files\PostgreSQL\<version>\bin` to PATH and reopen the terminal. Or just use pgAdmin |
-| `Can't reach database server` | PostgreSQL isn't running, or the port is wrong | Open Windows **Services**, start `postgresql-x64-<version>`. Check port 5432 |
+| `Can't reach database server` | Wrong `DATABASE_URL`, no internet, or Supabase is down | Check the value with the project owner and your internet connection. The database is online, so there is nothing to start locally |
 | `Authentication failed` | Wrong password in `DATABASE_URL` | Fix the password. URL-encode special characters |
-| `Database "jomin_dev" does not exist` | The database was never created | Create it (section 3.2). The name must match `DATABASE_URL` |
 | `Cannot find module '.../generated/prisma'` | Prisma client not generated. It is not stored in Git | Run `npx prisma generate` |
-| Tables missing, or a new column is "unknown" | Migrations not applied | Run `npx prisma migrate dev`. To wipe and rebuild your local database: `npx prisma migrate reset` |
+| Tables missing, or a new column is "unknown" | The migration was not applied, or the Prisma client is old | Run `npx prisma generate`. If it is still missing, ask the person who made the schema change to apply the migration (`npx prisma migrate deploy --config prisma7.config.ts`). **Never run `migrate reset`: it wipes the shared database** |
 | Strange `npm install` errors | Node version differs from the team's | Check `node -v`, match the team's major version, delete `node_modules`, run `npm install` again |
 | Port 3000 already in use | Another process is using it | Close the other terminal, or change `PORT` in `.env` |
 | `Running scripts is disabled on this system` | PowerShell execution policy | Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
@@ -371,13 +363,16 @@ Generated files such as `pubspec.lock` or `package-lock.json`: take the version 
 - Don't edit the Prisma schema, Gradle versions, or other shared config without telling the team.
 ### Database changes (Prisma)
  
-The database structure is shared through **migrations**, not by copying databases.
+We all share **one Supabase database**, so a schema change affects everyone.
  
-1. Edit `backend/prisma/schema.prisma`.
-2. Run `npx prisma migrate dev --name describe_the_change`. This creates a new folder in `backend/prisma/migrations`.
-3. **Commit the migration folder** together with the schema change.
-4. Teammates pull and run `npx prisma migrate dev` to update their own database.
-Never edit a migration that has already been merged. Create a new one instead. If two people change the schema at once, the second person pulls `main`, resolves conflicts, and regenerates their migration.
+1. Tell the group in the chat **before** you change the schema.
+2. Edit `backend/prisma/schema.prisma`.
+3. Add a new folder in `backend/prisma/migrations` named `YYYYMMDDHHMMSS_describe_the_change` with a `migration.sql` file. Read the SQL carefully before applying it.
+4. Apply it **once**: `npx prisma migrate deploy --config prisma7.config.ts`, then `npx prisma generate`.
+5. Commit the schema change and the migration folder together.
+6. Teammates only pull and run `npx prisma generate`. They do **not** apply the migration again.
+ 
+**Never run `prisma migrate dev` or `prisma migrate reset`.** They can wipe the shared database for everyone. Never edit a migration that has already been applied. Create a new one instead.
  
 ---
  
@@ -397,4 +392,3 @@ Never edit a migration that has already been merged. Create a new one instead. I
 **Updating this README.** If you hit a new problem and fix it, add it to section 5 so the next person doesn't lose the same time.
  
 **Ask early.** If something is blocked for more than about 30 minutes, post the exact error message in the group chat. Include the command you ran and the full output, not a screenshot of the last line.
- 

@@ -47,17 +47,15 @@ class MyProfileScreen extends ConsumerWidget {
                   child: const Text('Edit profile'),
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    if (isOrganizer)
+                                if (isOrganizer)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
                       _buildStatColumn('Posts', profile.postCount.toString()),
-                    _buildStatColumn(
-                        'Followers', profile.followersCount.toString()),
-                    _buildStatColumn(
-                        'Following', profile.followingCount.toString()),
-                  ],
-                ),
+                      _buildStatColumn(
+                          'Followers', profile.followersCount.toString()),
+                    ],
+                  ),
                 if (isOrganizer) ...[
                   const Divider(height: 32),
                   if (profile.posts.isEmpty)

@@ -55,9 +55,9 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/create-event',
       builder: (context, state) {
-        final media = state.extra as PickedMediaResult?;
-        return EventInfoFormScreen(selectedMedia: media);
-      },
-    ),
+        final mediaList = state.extra as List<PickedMediaResult>? ?? const [];
+        return EventInfoFormScreen(selectedMediaList: mediaList);
+  },
+),
   ],
 );

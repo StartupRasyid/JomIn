@@ -195,6 +195,7 @@ model users {
   role                   user_role?               @default(student)
   faculty                String?                  @db.VarChar(100)
   year_of_study          Int?
+  avatar_url             String?                  @db.VarChar(500)
   created_at             DateTime?                @default(now()) @db.Timestamptz(6)
   updated_at             DateTime?                @default(now()) @db.Timestamptz(6)
   ai_chat_sessions       ai_chat_sessions[]

@@ -27,10 +27,12 @@ export type AggregateUsers = {
 }
 
 export type UsersAvgAggregateOutputType = {
+  warning_count: number | null
   year_of_study: number | null
 }
 
 export type UsersSumAggregateOutputType = {
+  warning_count: number | null
   year_of_study: number | null
 }
 
@@ -38,6 +40,10 @@ export type UsersMinAggregateOutputType = {
   user_id: string | null
   email: string | null
   is_verified: boolean | null
+  is_banned: boolean | null
+  organization_approved: boolean | null
+  organization_suspended: boolean | null
+  warning_count: number | null
   password_hash: string | null
   full_name: string | null
   role: $Enums.user_role | null
@@ -51,6 +57,10 @@ export type UsersMaxAggregateOutputType = {
   user_id: string | null
   email: string | null
   is_verified: boolean | null
+  is_banned: boolean | null
+  organization_approved: boolean | null
+  organization_suspended: boolean | null
+  warning_count: number | null
   password_hash: string | null
   full_name: string | null
   role: $Enums.user_role | null
@@ -64,6 +74,10 @@ export type UsersCountAggregateOutputType = {
   user_id: number
   email: number
   is_verified: number
+  is_banned: number
+  organization_approved: number
+  organization_suspended: number
+  warning_count: number
   password_hash: number
   full_name: number
   role: number
@@ -76,10 +90,12 @@ export type UsersCountAggregateOutputType = {
 
 
 export type UsersAvgAggregateInputType = {
+  warning_count?: true
   year_of_study?: true
 }
 
 export type UsersSumAggregateInputType = {
+  warning_count?: true
   year_of_study?: true
 }
 
@@ -87,6 +103,10 @@ export type UsersMinAggregateInputType = {
   user_id?: true
   email?: true
   is_verified?: true
+  is_banned?: true
+  organization_approved?: true
+  organization_suspended?: true
+  warning_count?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -100,6 +120,10 @@ export type UsersMaxAggregateInputType = {
   user_id?: true
   email?: true
   is_verified?: true
+  is_banned?: true
+  organization_approved?: true
+  organization_suspended?: true
+  warning_count?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -113,6 +137,10 @@ export type UsersCountAggregateInputType = {
   user_id?: true
   email?: true
   is_verified?: true
+  is_banned?: true
+  organization_approved?: true
+  organization_suspended?: true
+  warning_count?: true
   password_hash?: true
   full_name?: true
   role?: true
@@ -213,6 +241,10 @@ export type UsersGroupByOutputType = {
   user_id: string
   email: string
   is_verified: boolean
+  is_banned: boolean
+  organization_approved: boolean
+  organization_suspended: boolean
+  warning_count: number
   password_hash: string
   full_name: string
   role: $Enums.user_role | null
@@ -249,6 +281,10 @@ export type usersWhereInput = {
   user_id?: Prisma.UuidFilter<"users"> | string
   email?: Prisma.StringFilter<"users"> | string
   is_verified?: Prisma.BoolFilter<"users"> | boolean
+  is_banned?: Prisma.BoolFilter<"users"> | boolean
+  organization_approved?: Prisma.BoolFilter<"users"> | boolean
+  organization_suspended?: Prisma.BoolFilter<"users"> | boolean
+  warning_count?: Prisma.IntFilter<"users"> | number
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
@@ -266,12 +302,20 @@ export type usersWhereInput = {
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
   email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
+  submitted_reports?: Prisma.ReportsListRelationFilter
+  reviewed_reports?: Prisma.ReportsListRelationFilter
+  received_warnings?: Prisma.Admin_warningsListRelationFilter
+  issued_warnings?: Prisma.Admin_warningsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  is_banned?: Prisma.SortOrder
+  organization_approved?: Prisma.SortOrder
+  organization_suspended?: Prisma.SortOrder
+  warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,6 +333,10 @@ export type usersOrderByWithRelationInput = {
   student_interests?: Prisma.student_interestsOrderByRelationAggregateInput
   student_profiles?: Prisma.student_profilesOrderByWithRelationInput
   email_verification_tokens?: Prisma.email_verification_tokensOrderByRelationAggregateInput
+  submitted_reports?: Prisma.reportsOrderByRelationAggregateInput
+  reviewed_reports?: Prisma.reportsOrderByRelationAggregateInput
+  received_warnings?: Prisma.admin_warningsOrderByRelationAggregateInput
+  issued_warnings?: Prisma.admin_warningsOrderByRelationAggregateInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -298,6 +346,10 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.usersWhereInput[]
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   is_verified?: Prisma.BoolFilter<"users"> | boolean
+  is_banned?: Prisma.BoolFilter<"users"> | boolean
+  organization_approved?: Prisma.BoolFilter<"users"> | boolean
+  organization_suspended?: Prisma.BoolFilter<"users"> | boolean
+  warning_count?: Prisma.IntFilter<"users"> | number
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
@@ -315,12 +367,20 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
   email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
+  submitted_reports?: Prisma.ReportsListRelationFilter
+  reviewed_reports?: Prisma.ReportsListRelationFilter
+  received_warnings?: Prisma.Admin_warningsListRelationFilter
+  issued_warnings?: Prisma.Admin_warningsListRelationFilter
 }, "user_id" | "email">
 
 export type usersOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  is_banned?: Prisma.SortOrder
+  organization_approved?: Prisma.SortOrder
+  organization_suspended?: Prisma.SortOrder
+  warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -342,6 +402,10 @@ export type usersScalarWhereWithAggregatesInput = {
   user_id?: Prisma.UuidWithAggregatesFilter<"users"> | string
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   is_verified?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  is_banned?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  organization_approved?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  organization_suspended?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  warning_count?: Prisma.IntWithAggregatesFilter<"users"> | number
   password_hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   full_name?: Prisma.StringWithAggregatesFilter<"users"> | string
   role?: Prisma.Enumuser_roleNullableWithAggregatesFilter<"users"> | $Enums.user_role | null
@@ -355,6 +419,10 @@ export type usersCreateInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -372,12 +440,20 @@ export type usersCreateInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -395,12 +471,20 @@ export type usersUncheckedCreateInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -418,12 +502,20 @@ export type usersUpdateInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -441,12 +533,20 @@ export type usersUncheckedUpdateInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateManyInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -460,6 +560,10 @@ export type usersUpdateManyMutationInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -473,6 +577,10 @@ export type usersUncheckedUpdateManyInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -496,6 +604,10 @@ export type usersCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  is_banned?: Prisma.SortOrder
+  organization_approved?: Prisma.SortOrder
+  organization_suspended?: Prisma.SortOrder
+  warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -506,6 +618,7 @@ export type usersCountOrderByAggregateInput = {
 }
 
 export type usersAvgOrderByAggregateInput = {
+  warning_count?: Prisma.SortOrder
   year_of_study?: Prisma.SortOrder
 }
 
@@ -513,6 +626,10 @@ export type usersMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  is_banned?: Prisma.SortOrder
+  organization_approved?: Prisma.SortOrder
+  organization_suspended?: Prisma.SortOrder
+  warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -526,6 +643,10 @@ export type usersMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
+  is_banned?: Prisma.SortOrder
+  organization_approved?: Prisma.SortOrder
+  organization_suspended?: Prisma.SortOrder
+  warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -536,6 +657,7 @@ export type usersMinOrderByAggregateInput = {
 }
 
 export type usersSumOrderByAggregateInput = {
+  warning_count?: Prisma.SortOrder
   year_of_study?: Prisma.SortOrder
 }
 
@@ -671,8 +793,74 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type NullableEnumuser_roleFieldUpdateOperationsInput = {
   set?: $Enums.user_role | null
+}
+
+export type usersCreateNestedOneWithoutSubmitted_reportsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmitted_reportsInput, Prisma.usersUncheckedCreateWithoutSubmitted_reportsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmitted_reportsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutReviewed_reportsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutReviewed_reportsInput, Prisma.usersUncheckedCreateWithoutReviewed_reportsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutReviewed_reportsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutSubmitted_reportsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmitted_reportsInput, Prisma.usersUncheckedCreateWithoutSubmitted_reportsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmitted_reportsInput
+  upsert?: Prisma.usersUpsertWithoutSubmitted_reportsInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutSubmitted_reportsInput, Prisma.usersUpdateWithoutSubmitted_reportsInput>, Prisma.usersUncheckedUpdateWithoutSubmitted_reportsInput>
+}
+
+export type usersUpdateOneWithoutReviewed_reportsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutReviewed_reportsInput, Prisma.usersUncheckedCreateWithoutReviewed_reportsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutReviewed_reportsInput
+  upsert?: Prisma.usersUpsertWithoutReviewed_reportsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutReviewed_reportsInput, Prisma.usersUpdateWithoutReviewed_reportsInput>, Prisma.usersUncheckedUpdateWithoutReviewed_reportsInput>
+}
+
+export type usersCreateNestedOneWithoutReceived_warningsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutReceived_warningsInput, Prisma.usersUncheckedCreateWithoutReceived_warningsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutReceived_warningsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutIssued_warningsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutIssued_warningsInput, Prisma.usersUncheckedCreateWithoutIssued_warningsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutIssued_warningsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutReceived_warningsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutReceived_warningsInput, Prisma.usersUncheckedCreateWithoutReceived_warningsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutReceived_warningsInput
+  upsert?: Prisma.usersUpsertWithoutReceived_warningsInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutReceived_warningsInput, Prisma.usersUpdateWithoutReceived_warningsInput>, Prisma.usersUncheckedUpdateWithoutReceived_warningsInput>
+}
+
+export type usersUpdateOneRequiredWithoutIssued_warningsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutIssued_warningsInput, Prisma.usersUncheckedCreateWithoutIssued_warningsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutIssued_warningsInput
+  upsert?: Prisma.usersUpsertWithoutIssued_warningsInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutIssued_warningsInput, Prisma.usersUpdateWithoutIssued_warningsInput>, Prisma.usersUncheckedUpdateWithoutIssued_warningsInput>
 }
 
 export type usersCreateNestedOneWithoutEmail_verification_tokensInput = {
@@ -693,6 +881,10 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -709,12 +901,20 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -731,6 +931,10 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutAi_chat_sessionsInput = {
@@ -753,6 +957,10 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -769,12 +977,20 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -791,12 +1007,20 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutCommittee_applicationsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -813,12 +1037,20 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -835,6 +1067,10 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutCommittee_applicationsInput = {
@@ -857,6 +1093,10 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -873,12 +1113,20 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -895,12 +1143,20 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutEvent_analytics_logsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -917,12 +1173,20 @@ export type usersCreateWithoutEvent_analytics_logsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -939,6 +1203,10 @@ export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEvent_analytics_logsInput = {
@@ -961,6 +1229,10 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -977,12 +1249,20 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -999,12 +1279,20 @@ export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutEvent_commentsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1021,12 +1309,20 @@ export type usersCreateWithoutEvent_commentsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutEvent_commentsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1043,6 +1339,10 @@ export type usersUncheckedCreateWithoutEvent_commentsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEvent_commentsInput = {
@@ -1065,6 +1365,10 @@ export type usersUpdateWithoutEvent_commentsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1081,12 +1385,20 @@ export type usersUpdateWithoutEvent_commentsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1103,12 +1415,20 @@ export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutEvent_likesInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1125,12 +1445,20 @@ export type usersCreateWithoutEvent_likesInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutEvent_likesInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1147,6 +1475,10 @@ export type usersUncheckedCreateWithoutEvent_likesInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEvent_likesInput = {
@@ -1169,6 +1501,10 @@ export type usersUpdateWithoutEvent_likesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1185,12 +1521,20 @@ export type usersUpdateWithoutEvent_likesInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_likesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1207,12 +1551,20 @@ export type usersUncheckedUpdateWithoutEvent_likesInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutEvent_wishlistsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1229,12 +1581,20 @@ export type usersCreateWithoutEvent_wishlistsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1251,6 +1611,10 @@ export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEvent_wishlistsInput = {
@@ -1273,6 +1637,10 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1289,12 +1657,20 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1311,12 +1687,20 @@ export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutEventsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1333,12 +1717,20 @@ export type usersCreateWithoutEventsInput = {
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutEventsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1355,6 +1747,10 @@ export type usersUncheckedCreateWithoutEventsInput = {
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEventsInput = {
@@ -1377,6 +1773,10 @@ export type usersUpdateWithoutEventsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1393,12 +1793,20 @@ export type usersUpdateWithoutEventsInput = {
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEventsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1415,12 +1823,20 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutStudent_interestsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1437,12 +1853,20 @@ export type usersCreateWithoutStudent_interestsInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutStudent_interestsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1459,6 +1883,10 @@ export type usersUncheckedCreateWithoutStudent_interestsInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutStudent_interestsInput = {
@@ -1481,6 +1909,10 @@ export type usersUpdateWithoutStudent_interestsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1497,12 +1929,20 @@ export type usersUpdateWithoutStudent_interestsInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1519,12 +1959,20 @@ export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersCreateWithoutStudent_profilesInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1541,12 +1989,20 @@ export type usersCreateWithoutStudent_profilesInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
 export type usersUncheckedCreateWithoutStudent_profilesInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1563,6 +2019,10 @@ export type usersUncheckedCreateWithoutStudent_profilesInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutStudent_profilesInput = {
@@ -1585,6 +2045,10 @@ export type usersUpdateWithoutStudent_profilesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1601,12 +2065,20 @@ export type usersUpdateWithoutStudent_profilesInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1623,12 +2095,20 @@ export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
-export type usersCreateWithoutEmail_verification_tokensInput = {
+export type usersCreateWithoutSubmitted_reportsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1645,12 +2125,20 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   events?: Prisma.eventsCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
 }
 
-export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
+export type usersUncheckedCreateWithoutSubmitted_reportsInput = {
   user_id?: string
   email: string
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
   password_hash: string
   full_name: string
   role?: $Enums.user_role | null
@@ -1667,6 +2155,554 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
+}
+
+export type usersCreateOrConnectWithoutSubmitted_reportsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmitted_reportsInput, Prisma.usersUncheckedCreateWithoutSubmitted_reportsInput>
+}
+
+export type usersCreateWithoutReviewed_reportsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
+}
+
+export type usersUncheckedCreateWithoutReviewed_reportsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
+}
+
+export type usersCreateOrConnectWithoutReviewed_reportsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutReviewed_reportsInput, Prisma.usersUncheckedCreateWithoutReviewed_reportsInput>
+}
+
+export type usersUpsertWithoutSubmitted_reportsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutSubmitted_reportsInput, Prisma.usersUncheckedUpdateWithoutSubmitted_reportsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmitted_reportsInput, Prisma.usersUncheckedCreateWithoutSubmitted_reportsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutSubmitted_reportsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutSubmitted_reportsInput, Prisma.usersUncheckedUpdateWithoutSubmitted_reportsInput>
+}
+
+export type usersUpdateWithoutSubmitted_reportsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersUncheckedUpdateWithoutSubmitted_reportsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersUpsertWithoutReviewed_reportsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutReviewed_reportsInput, Prisma.usersUncheckedUpdateWithoutReviewed_reportsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutReviewed_reportsInput, Prisma.usersUncheckedCreateWithoutReviewed_reportsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutReviewed_reportsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutReviewed_reportsInput, Prisma.usersUncheckedUpdateWithoutReviewed_reportsInput>
+}
+
+export type usersUpdateWithoutReviewed_reportsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersUncheckedUpdateWithoutReviewed_reportsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersCreateWithoutReceived_warningsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
+}
+
+export type usersUncheckedCreateWithoutReceived_warningsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
+}
+
+export type usersCreateOrConnectWithoutReceived_warningsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutReceived_warningsInput, Prisma.usersUncheckedCreateWithoutReceived_warningsInput>
+}
+
+export type usersCreateWithoutIssued_warningsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+}
+
+export type usersUncheckedCreateWithoutIssued_warningsInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+}
+
+export type usersCreateOrConnectWithoutIssued_warningsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutIssued_warningsInput, Prisma.usersUncheckedCreateWithoutIssued_warningsInput>
+}
+
+export type usersUpsertWithoutReceived_warningsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutReceived_warningsInput, Prisma.usersUncheckedUpdateWithoutReceived_warningsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutReceived_warningsInput, Prisma.usersUncheckedCreateWithoutReceived_warningsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutReceived_warningsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutReceived_warningsInput, Prisma.usersUncheckedUpdateWithoutReceived_warningsInput>
+}
+
+export type usersUpdateWithoutReceived_warningsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersUncheckedUpdateWithoutReceived_warningsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
+}
+
+export type usersUpsertWithoutIssued_warningsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutIssued_warningsInput, Prisma.usersUncheckedUpdateWithoutIssued_warningsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutIssued_warningsInput, Prisma.usersUncheckedCreateWithoutIssued_warningsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutIssued_warningsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutIssued_warningsInput, Prisma.usersUncheckedUpdateWithoutIssued_warningsInput>
+}
+
+export type usersUpdateWithoutIssued_warningsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+}
+
+export type usersUncheckedUpdateWithoutIssued_warningsInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+}
+
+export type usersCreateWithoutEmail_verification_tokensInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
+}
+
+export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
+  user_id?: string
+  email: string
+  is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
 }
 
 export type usersCreateOrConnectWithoutEmail_verification_tokensInput = {
@@ -1689,6 +2725,10 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1705,12 +2745,20 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
@@ -1727,6 +2775,10 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
 }
 
 
@@ -1744,6 +2796,10 @@ export type UsersCountOutputType = {
   events: number
   student_interests: number
   email_verification_tokens: number
+  submitted_reports: number
+  reviewed_reports: number
+  received_warnings: number
+  issued_warnings: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1756,6 +2812,10 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   events?: boolean | UsersCountOutputTypeCountEventsArgs
   student_interests?: boolean | UsersCountOutputTypeCountStudent_interestsArgs
   email_verification_tokens?: boolean | UsersCountOutputTypeCountEmail_verification_tokensArgs
+  submitted_reports?: boolean | UsersCountOutputTypeCountSubmitted_reportsArgs
+  reviewed_reports?: boolean | UsersCountOutputTypeCountReviewed_reportsArgs
+  received_warnings?: boolean | UsersCountOutputTypeCountReceived_warningsArgs
+  issued_warnings?: boolean | UsersCountOutputTypeCountIssued_warningsArgs
 }
 
 /**
@@ -1831,11 +2891,43 @@ export type UsersCountOutputTypeCountEmail_verification_tokensArgs<ExtArgs exten
   where?: Prisma.email_verification_tokensWhereInput
 }
 
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountSubmitted_reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.reportsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountReviewed_reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.reportsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountReceived_warningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.admin_warningsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountIssued_warningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.admin_warningsWhereInput
+}
+
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   user_id?: boolean
   email?: boolean
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1853,6 +2945,10 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
   email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
+  submitted_reports?: boolean | Prisma.users$submitted_reportsArgs<ExtArgs>
+  reviewed_reports?: boolean | Prisma.users$reviewed_reportsArgs<ExtArgs>
+  received_warnings?: boolean | Prisma.users$received_warningsArgs<ExtArgs>
+  issued_warnings?: boolean | Prisma.users$issued_warningsArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -1860,6 +2956,10 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   user_id?: boolean
   email?: boolean
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1873,6 +2973,10 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   user_id?: boolean
   email?: boolean
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1886,6 +2990,10 @@ export type usersSelectScalar = {
   user_id?: boolean
   email?: boolean
   is_verified?: boolean
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
   role?: boolean
@@ -1895,7 +3003,7 @@ export type usersSelectScalar = {
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "is_banned" | "organization_approved" | "organization_suspended" | "warning_count" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
   committee_applications?: boolean | Prisma.users$committee_applicationsArgs<ExtArgs>
@@ -1907,6 +3015,10 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
   email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
+  submitted_reports?: boolean | Prisma.users$submitted_reportsArgs<ExtArgs>
+  reviewed_reports?: boolean | Prisma.users$reviewed_reportsArgs<ExtArgs>
+  received_warnings?: boolean | Prisma.users$received_warningsArgs<ExtArgs>
+  issued_warnings?: boolean | Prisma.users$issued_warningsArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1925,11 +3037,19 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     student_interests: Prisma.$student_interestsPayload<ExtArgs>[]
     student_profiles: Prisma.$student_profilesPayload<ExtArgs> | null
     email_verification_tokens: Prisma.$email_verification_tokensPayload<ExtArgs>[]
+    submitted_reports: Prisma.$reportsPayload<ExtArgs>[]
+    reviewed_reports: Prisma.$reportsPayload<ExtArgs>[]
+    received_warnings: Prisma.$admin_warningsPayload<ExtArgs>[]
+    issued_warnings: Prisma.$admin_warningsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_id: string
     email: string
     is_verified: boolean
+    is_banned: boolean
+    organization_approved: boolean
+    organization_suspended: boolean
+    warning_count: number
     password_hash: string
     full_name: string
     role: $Enums.user_role | null
@@ -2341,6 +3461,10 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   student_interests<T extends Prisma.users$student_interestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_interestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$student_interestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student_profiles<T extends Prisma.users$student_profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_profilesArgs<ExtArgs>>): Prisma.Prisma__student_profilesClient<runtime.Types.Result.GetResult<Prisma.$student_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   email_verification_tokens<T extends Prisma.users$email_verification_tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$email_verification_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$email_verification_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  submitted_reports<T extends Prisma.users$submitted_reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$submitted_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reportsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewed_reports<T extends Prisma.users$reviewed_reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$reviewed_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reportsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  received_warnings<T extends Prisma.users$received_warningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$received_warningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$admin_warningsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  issued_warnings<T extends Prisma.users$issued_warningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$issued_warningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$admin_warningsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2373,6 +3497,10 @@ export interface usersFieldRefs {
   readonly user_id: Prisma.FieldRef<"users", 'String'>
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly is_verified: Prisma.FieldRef<"users", 'Boolean'>
+  readonly is_banned: Prisma.FieldRef<"users", 'Boolean'>
+  readonly organization_approved: Prisma.FieldRef<"users", 'Boolean'>
+  readonly organization_suspended: Prisma.FieldRef<"users", 'Boolean'>
+  readonly warning_count: Prisma.FieldRef<"users", 'Int'>
   readonly password_hash: Prisma.FieldRef<"users", 'String'>
   readonly full_name: Prisma.FieldRef<"users", 'String'>
   readonly role: Prisma.FieldRef<"users", 'user_role'>
@@ -3005,6 +4133,102 @@ export type users$email_verification_tokensArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.Email_verification_tokensScalarFieldEnum | Prisma.Email_verification_tokensScalarFieldEnum[]
+}
+
+/**
+ * users.submitted_reports
+ */
+export type users$submitted_reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the reports
+   */
+  select?: Prisma.reportsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the reports
+   */
+  omit?: Prisma.reportsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.reportsInclude<ExtArgs> | null
+  where?: Prisma.reportsWhereInput
+  orderBy?: Prisma.reportsOrderByWithRelationInput | Prisma.reportsOrderByWithRelationInput[]
+  cursor?: Prisma.reportsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportsScalarFieldEnum | Prisma.ReportsScalarFieldEnum[]
+}
+
+/**
+ * users.reviewed_reports
+ */
+export type users$reviewed_reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the reports
+   */
+  select?: Prisma.reportsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the reports
+   */
+  omit?: Prisma.reportsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.reportsInclude<ExtArgs> | null
+  where?: Prisma.reportsWhereInput
+  orderBy?: Prisma.reportsOrderByWithRelationInput | Prisma.reportsOrderByWithRelationInput[]
+  cursor?: Prisma.reportsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportsScalarFieldEnum | Prisma.ReportsScalarFieldEnum[]
+}
+
+/**
+ * users.received_warnings
+ */
+export type users$received_warningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the admin_warnings
+   */
+  select?: Prisma.admin_warningsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the admin_warnings
+   */
+  omit?: Prisma.admin_warningsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.admin_warningsInclude<ExtArgs> | null
+  where?: Prisma.admin_warningsWhereInput
+  orderBy?: Prisma.admin_warningsOrderByWithRelationInput | Prisma.admin_warningsOrderByWithRelationInput[]
+  cursor?: Prisma.admin_warningsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Admin_warningsScalarFieldEnum | Prisma.Admin_warningsScalarFieldEnum[]
+}
+
+/**
+ * users.issued_warnings
+ */
+export type users$issued_warningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the admin_warnings
+   */
+  select?: Prisma.admin_warningsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the admin_warnings
+   */
+  omit?: Prisma.admin_warningsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.admin_warningsInclude<ExtArgs> | null
+  where?: Prisma.admin_warningsWhereInput
+  orderBy?: Prisma.admin_warningsOrderByWithRelationInput | Prisma.admin_warningsOrderByWithRelationInput[]
+  cursor?: Prisma.admin_warningsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Admin_warningsScalarFieldEnum | Prisma.Admin_warningsScalarFieldEnum[]
 }
 
 /**

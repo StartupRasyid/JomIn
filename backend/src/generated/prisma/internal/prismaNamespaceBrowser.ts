@@ -66,6 +66,8 @@ export const ModelName = {
   student_interests: 'student_interests',
   student_profiles: 'student_profiles',
   users: 'users',
+  reports: 'reports',
+  admin_warnings: 'admin_warnings',
   email_verification_tokens: 'email_verification_tokens'
 } as const
 
@@ -245,6 +247,10 @@ export const UsersScalarFieldEnum = {
   user_id: 'user_id',
   email: 'email',
   is_verified: 'is_verified',
+  is_banned: 'is_banned',
+  organization_approved: 'organization_approved',
+  organization_suspended: 'organization_suspended',
+  warning_count: 'warning_count',
   password_hash: 'password_hash',
   full_name: 'full_name',
   role: 'role',
@@ -255,6 +261,31 @@ export const UsersScalarFieldEnum = {
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+export const ReportsScalarFieldEnum = {
+  report_id: 'report_id',
+  reporter_id: 'reporter_id',
+  event_id: 'event_id',
+  reason: 'reason',
+  status: 'status',
+  created_at: 'created_at',
+  reviewed_at: 'reviewed_at',
+  reviewer_id: 'reviewer_id'
+} as const
+
+export type ReportsScalarFieldEnum = (typeof ReportsScalarFieldEnum)[keyof typeof ReportsScalarFieldEnum]
+
+
+export const Admin_warningsScalarFieldEnum = {
+  warning_id: 'warning_id',
+  target_id: 'target_id',
+  issuer_id: 'issuer_id',
+  reason: 'reason',
+  created_at: 'created_at'
+} as const
+
+export type Admin_warningsScalarFieldEnum = (typeof Admin_warningsScalarFieldEnum)[keyof typeof Admin_warningsScalarFieldEnum]
 
 
 export const Email_verification_tokensScalarFieldEnum = {

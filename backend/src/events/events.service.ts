@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -102,6 +103,13 @@ export class EventsService {
   }
 
   async createEvent(organizerId: string, dto: CreateEventDto) {
+    const organizer = await this.prisma.users.findUnique({
+      where: { user_id: organizerId },
+      select: { role: true, is_banned: true, organization_approved: true, organization_suspended: true },
+    });
+    if (!organizer || organizer.role !== 'organizer' || organizer.is_banned || !organizer.organization_approved || organizer.organization_suspended) {
+      throw new ForbiddenException('An approved, active organization account is required to publish posts.');
+    }
     const start = new Date(dto.startTime);
     const end = new Date(dto.endTime);
     if (end <= start) {

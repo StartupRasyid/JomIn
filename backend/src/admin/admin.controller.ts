@@ -1,0 +1,37 @@
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { IsIn, IsString, MaxLength, MinLength } from 'class-validator';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { AdminService } from './admin.service.js';
+import { AdminOnlyGuard } from './admin-only.guard.js';
+
+class WarningDto {
+  @IsString() @MinLength(3) @MaxLength(500) reason!: string;
+}
+class ReportStatusDto {
+  @IsIn(['resolved', 'dismissed']) status!: 'resolved' | 'dismissed';
+}
+
+@ApiTags('Admin')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard, AdminOnlyGuard)
+@Controller('admin')
+export class AdminController {
+  constructor(private readonly service: AdminService) {}
+  @Get('overview') overview() { return this.service.overview(); }
+  @Get('organizations') organizations() { return this.service.organizations(); }
+  @Patch('organizations/:id/approve') approve(@Param('id') id: string) { return this.service.organization(id, { organization_approved: true }); }
+  @Patch('organizations/:id/suspend') suspend(@Param('id') id: string) { return this.service.organization(id, { organization_suspended: true }); }
+  @Patch('organizations/:id/revoke-suspension') revoke(@Param('id') id: string) { return this.service.organization(id, { organization_suspended: false }); }
+  @Post('organizations/:id/warnings') warnOrganization(@Param('id') id: string, @Body() dto: WarningDto, @CurrentUser() user: AuthenticatedUser) { return this.service.warn(id, user.userId, dto.reason, true); }
+  @Get('reports') reports() { return this.service.reports(); }
+  @Patch('reports/:id') reviewReport(@Param('id') id: string, @Body() dto: ReportStatusDto, @CurrentUser() user: AuthenticatedUser) { return this.service.reviewReport(id, dto.status, user.userId); }
+  @Get('posts') posts() { return this.service.posts(); }
+  @Delete('posts/:id') deletePost(@Param('id') id: string) { return this.service.deletePost(id); }
+  @Get('users') users() { return this.service.users(); }
+  @Patch('users/:id/ban') ban(@Param('id') id: string) { return this.service.ban(id, true); }
+  @Patch('users/:id/unban') unban(@Param('id') id: string) { return this.service.ban(id, false); }
+  @Post('users/:id/warnings') warnUser(@Param('id') id: string, @Body() dto: WarningDto, @CurrentUser() user: AuthenticatedUser) { return this.service.warn(id, user.userId, dto.reason, false); }
+}

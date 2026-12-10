@@ -10,6 +10,7 @@ import '../../features/events/data/media_picker_service.dart';
 import '../../features/events/presentation/screens/event_info_form_screen.dart';
 import '../../features/profile/data/profile_model.dart';
 import '../../features/profile/screen/edit_profile_screen.dart';
+import '../../features/admin/presentation/screens/admin_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -53,6 +54,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         return const HomeScreen();
       },
+    ),
+    GoRoute(
+      path: '/admin',
+      builder: (context, state) => const AdminScreen(),
     ),
     GoRoute(
       path: '/create-event',

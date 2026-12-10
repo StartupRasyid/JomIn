@@ -412,6 +412,8 @@ export const ModelName = {
   student_interests: 'student_interests',
   student_profiles: 'student_profiles',
   users: 'users',
+  reports: 'reports',
+  admin_warnings: 'admin_warnings',
   email_verification_tokens: 'email_verification_tokens'
 } as const
 
@@ -428,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "ai_chat_messages" | "ai_chat_sessions" | "committee_applications" | "committee_openings" | "event_analytics_logs" | "event_comments" | "event_interests" | "event_likes" | "event_stickers" | "event_wishlists" | "events" | "interests" | "student_interests" | "student_profiles" | "users" | "email_verification_tokens"
+    modelProps: "ai_chat_messages" | "ai_chat_sessions" | "committee_applications" | "committee_openings" | "event_analytics_logs" | "event_comments" | "event_interests" | "event_likes" | "event_stickers" | "event_wishlists" | "events" | "interests" | "student_interests" | "student_profiles" | "users" | "reports" | "admin_warnings" | "email_verification_tokens"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1542,6 +1544,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    reports: {
+      payload: Prisma.$reportsPayload<ExtArgs>
+      fields: Prisma.reportsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.reportsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.reportsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        findFirst: {
+          args: Prisma.reportsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.reportsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        findMany: {
+          args: Prisma.reportsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>[]
+        }
+        create: {
+          args: Prisma.reportsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        createMany: {
+          args: Prisma.reportsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.reportsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>[]
+        }
+        delete: {
+          args: Prisma.reportsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        update: {
+          args: Prisma.reportsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        deleteMany: {
+          args: Prisma.reportsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.reportsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.reportsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>[]
+        }
+        upsert: {
+          args: Prisma.reportsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$reportsPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReports>
+        }
+        groupBy: {
+          args: Prisma.reportsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.reportsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportsCountAggregateOutputType> | number
+        }
+      }
+    }
+    admin_warnings: {
+      payload: Prisma.$admin_warningsPayload<ExtArgs>
+      fields: Prisma.admin_warningsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.admin_warningsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.admin_warningsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        findFirst: {
+          args: Prisma.admin_warningsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.admin_warningsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        findMany: {
+          args: Prisma.admin_warningsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>[]
+        }
+        create: {
+          args: Prisma.admin_warningsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        createMany: {
+          args: Prisma.admin_warningsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.admin_warningsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>[]
+        }
+        delete: {
+          args: Prisma.admin_warningsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        update: {
+          args: Prisma.admin_warningsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        deleteMany: {
+          args: Prisma.admin_warningsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.admin_warningsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.admin_warningsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>[]
+        }
+        upsert: {
+          args: Prisma.admin_warningsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$admin_warningsPayload>
+        }
+        aggregate: {
+          args: Prisma.Admin_warningsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdmin_warnings>
+        }
+        groupBy: {
+          args: Prisma.admin_warningsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Admin_warningsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.admin_warningsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Admin_warningsCountAggregateOutputType> | number
+        }
+      }
+    }
     email_verification_tokens: {
       payload: Prisma.$email_verification_tokensPayload<ExtArgs>
       fields: Prisma.email_verification_tokensFieldRefs
@@ -1815,6 +1965,10 @@ export const UsersScalarFieldEnum = {
   user_id: 'user_id',
   email: 'email',
   is_verified: 'is_verified',
+  is_banned: 'is_banned',
+  organization_approved: 'organization_approved',
+  organization_suspended: 'organization_suspended',
+  warning_count: 'warning_count',
   password_hash: 'password_hash',
   full_name: 'full_name',
   role: 'role',
@@ -1825,6 +1979,31 @@ export const UsersScalarFieldEnum = {
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+export const ReportsScalarFieldEnum = {
+  report_id: 'report_id',
+  reporter_id: 'reporter_id',
+  event_id: 'event_id',
+  reason: 'reason',
+  status: 'status',
+  created_at: 'created_at',
+  reviewed_at: 'reviewed_at',
+  reviewer_id: 'reviewer_id'
+} as const
+
+export type ReportsScalarFieldEnum = (typeof ReportsScalarFieldEnum)[keyof typeof ReportsScalarFieldEnum]
+
+
+export const Admin_warningsScalarFieldEnum = {
+  warning_id: 'warning_id',
+  target_id: 'target_id',
+  issuer_id: 'issuer_id',
+  reason: 'reason',
+  created_at: 'created_at'
+} as const
+
+export type Admin_warningsScalarFieldEnum = (typeof Admin_warningsScalarFieldEnum)[keyof typeof Admin_warningsScalarFieldEnum]
 
 
 export const Email_verification_tokensScalarFieldEnum = {
@@ -2180,6 +2359,8 @@ export type GlobalOmitConfig = {
   student_interests?: Prisma.student_interestsOmit
   student_profiles?: Prisma.student_profilesOmit
   users?: Prisma.usersOmit
+  reports?: Prisma.reportsOmit
+  admin_warnings?: Prisma.admin_warningsOmit
   email_verification_tokens?: Prisma.email_verification_tokensOmit
 }
 

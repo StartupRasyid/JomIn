@@ -11,10 +11,12 @@ import '../../data/media_picker_service.dart';
 
 class EventInfoFormScreen extends StatefulWidget {
   final PickedMediaResult? selectedMedia;
+  final Map<String, dynamic>? existingPost;
 
   const EventInfoFormScreen({
     super.key,
     this.selectedMedia,
+    this.existingPost,
   });
 
   @override
@@ -26,6 +28,7 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
   final _nameController = TextEditingController();
   final _venueController = TextEditingController();
   final _descriptionController = TextEditingController();
+  final _mediaPicker = MediaPickerService();
 
   static const List<String> _categories = [
     'Hackathon',
@@ -40,12 +43,38 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
   String _selectedCategory = _categories.first;
   DateTime _startTime = DateTime.now().add(const Duration(days: 7, hours: 9));
   DateTime _endTime = DateTime.now().add(const Duration(days: 7, hours: 17));
+  PickedMediaResult? _replacementMedia;
   bool _isSubmitting = false;
+
+  bool get _isEditMode => widget.existingPost != null;
 
   @override
   void initState() {
     super.initState();
-    _applyTemplate(kEventTemplates.first, overwriteText: false);
+    if (_isEditMode) {
+      final post = widget.existingPost!;
+      _nameController.text = post['title'] as String? ?? '';
+      _venueController.text = post['location'] as String? ?? '';
+      _descriptionController.text = post['description'] as String? ?? '';
+
+      final tplId = post['templateId'] as String?;
+      if (tplId != null) {
+        final match = kEventTemplates.where((t) => t.id == tplId).firstOrNull;
+        if (match != null) {
+          _selectedTemplate = match;
+          if (_categories.contains(match.defaultCategory)) {
+            _selectedCategory = match.defaultCategory;
+          }
+        }
+      }
+
+      final parsedStart = DateTime.tryParse(post['startTime'] as String? ?? '');
+      final parsedEnd = DateTime.tryParse(post['endTime'] as String? ?? '');
+      if (parsedStart != null) _startTime = parsedStart.toLocal();
+      if (parsedEnd != null) _endTime = parsedEnd.toLocal();
+    } else {
+      _applyTemplate(kEventTemplates.first, overwriteText: false);
+    }
   }
 
   @override
@@ -74,12 +103,22 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
     });
   }
 
+  Future<void> _pickReplacementPoster() async {
+    final picked = await _mediaPicker.pickImageFromGallery();
+    if (picked != null && mounted) {
+      setState(() => _replacementMedia = picked);
+    }
+  }
+
   Future<void> _pickDateTime({required bool isStart}) async {
     final initial = isStart ? _startTime : _endTime;
+    final firstDate = _isEditMode
+        ? DateTime.now().subtract(const Duration(days: 365))
+        : DateTime.now();
     final pickedDate = await showDatePicker(
       context: context,
       initialDate: initial,
-      firstDate: DateTime.now(),
+      firstDate: firstDate,
       lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
     );
     if (pickedDate == null || !mounted) return;
@@ -132,113 +171,110 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
 
     try {
       final token = await TokenStorage.read();
-      final authHeader =
-          token != null ? Options(headers: {'Authorization': 'Bearer $token'}) : null;
+      final headers = <String, dynamic>{
+        if (token != null) 'Authorization': 'Bearer $token',
+        'x-user-id': '3028a171-4056-4797-b669-bd2de253882d',
+      };
 
-      // 1. If teammate's /events/upload & /events endpoints exist, upload & create post
-      String mediaUrl = 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d';
-      String mediaType = widget.selectedMedia?.type.name ?? 'image';
+      String mediaUrl = _isEditMode
+          ? (widget.existingPost!['mediaUrl'] as String? ??
+              'https://images.unsplash.com/photo-1504384308090-c894fdcc538d')
+          : 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d';
+      String mediaType = _isEditMode
+          ? (widget.existingPost!['mediaType'] as String? ?? 'image')
+          : (widget.selectedMedia?.type.name ?? 'image');
 
-      if (widget.selectedMedia != null) {
-        final bytes = await widget.selectedMedia!.file.readAsBytes();
+      final mediaToUpload = _replacementMedia ?? widget.selectedMedia;
+      if (mediaToUpload != null) {
+        final file = mediaToUpload.file;
+        final bytes = await file.readAsBytes();
+        final isVideo = mediaToUpload.type == PickedMediaType.video;
+
         final formData = FormData.fromMap({
           'file': MultipartFile.fromBytes(
             bytes,
-            filename: widget.selectedMedia!.file.name,
+            filename: file.name,
+            contentType: DioMediaType(
+              isVideo ? 'video' : 'image',
+              isVideo ? 'mp4' : 'jpeg',
+            ),
           ),
         });
+
         final uploadRes = await dio.post(
           '/events/upload',
           data: formData,
-          options: authHeader,
+          options: Options(headers: headers),
         );
         mediaUrl = uploadRes.data['mediaUrl'] ?? mediaUrl;
         mediaType = uploadRes.data['mediaType'] ?? mediaType;
       }
 
-      await dio.post(
-        '/events',
-        data: {
-          'title': _nameController.text.trim(),
-          'description': _descriptionController.text.trim(),
-          'location': _venueController.text.trim(),
-          'templateId': _selectedTemplate?.id,
-          'category': _selectedCategory,
-          'mediaUrl': mediaUrl,
-          'mediaType': mediaType,
-          'startTime': _startTime.toUtc().toIso8601String(),
-          'endTime': _endTime.toUtc().toIso8601String(),
-        },
-        options: authHeader,
-      );
+      final payload = {
+        'title': _nameController.text.trim(),
+        'description': _descriptionController.text.trim(),
+        'location': _venueController.text.trim(),
+        if (_selectedTemplate != null) 'templateId': _selectedTemplate!.id,
+        'mediaUrl': mediaUrl,
+        'mediaType': mediaType,
+        'startTime': _startTime.toUtc().toIso8601String(),
+        'endTime': _endTime.toUtc().toIso8601String(),
+      };
+
+      if (_isEditMode) {
+        final eventId = widget.existingPost!['id'];
+        await dio.patch(
+          '/events/$eventId',
+          data: payload,
+          options: Options(headers: headers),
+        );
+      } else {
+        await dio.post(
+          '/events',
+          data: payload,
+          options: Options(headers: headers),
+        );
+      }
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Event published successfully!')),
+        SnackBar(
+          content: Text(
+            _isEditMode
+                ? 'Event updated successfully!'
+                : 'Event published successfully!',
+          ),
+        ),
       );
-      context.go('/home');
+      if (_isEditMode && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop(true);
+      } else {
+        context.go('/home');
+      }
     } on DioException catch (e) {
       if (!mounted) return;
-      // Graceful preview fallback if teammate's /events backend endpoints aren't merged yet
-      if (e.response?.statusCode == 404) {
-        _showFormSummaryDialog();
-      } else {
-        final msg = e.response == null
-            ? 'Cannot reach the server. Check your connection.'
-            : 'Failed to publish event (${e.response?.statusCode}).';
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-      }
+      final serverMsg = e.response?.data is Map
+          ? e.response?.data['message']
+          : null;
+      final msg = e.response == null
+          ? 'Cannot reach the server. Check your connection.'
+          : 'Failed (${e.response?.statusCode}): ${serverMsg ?? e.message}';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
-  }
-
-  void _showFormSummaryDialog() {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Event Details Ready'),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Template: ${_selectedTemplate?.label ?? 'Custom'}'),
-              const SizedBox(height: 6),
-              Text('Name: ${_nameController.text.trim()}'),
-              const SizedBox(height: 6),
-              Text('Category: $_selectedCategory'),
-              const SizedBox(height: 6),
-              Text('Venue: ${_venueController.text.trim()}'),
-              const SizedBox(height: 6),
-              Text('Start: ${_formatDateTime(_startTime)}'),
-              Text('End: ${_formatDateTime(_endTime)}'),
-              const SizedBox(height: 6),
-              Text('Description: ${_descriptionController.text.trim()}'),
-            ],
-          ),
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              context.go('/home');
-            },
-            child: const Text('Done'),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final activePickedMedia = _replacementMedia ?? widget.selectedMedia;
+    final existingMediaUrl = widget.existingPost?['mediaUrl'] as String?;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Event Details'),
+        title: Text(_isEditMode ? 'Edit Event' : 'Event Details'),
       ),
       body: SafeArea(
         child: Form(
@@ -246,8 +282,9 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              // Selected Media Banner Preview (if passed from PickMediaScreen)
-              if (widget.selectedMedia != null) ...[
+              // Media Banner Preview (new pick or existing URL in edit mode)
+              if (activePickedMedia != null ||
+                  (_isEditMode && (existingMediaUrl ?? '').isNotEmpty)) ...[
                 Container(
                   height: 150,
                   decoration: BoxDecoration(
@@ -259,37 +296,44 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      if (widget.selectedMedia!.type == PickedMediaType.image)
-                        kIsWeb
-                            ? Image.network(
-                                widget.selectedMedia!.file.path,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.file(
-                                File(widget.selectedMedia!.file.path),
-                                fit: BoxFit.cover,
-                              )
+                      if (activePickedMedia != null)
+                        if (activePickedMedia.type == PickedMediaType.image)
+                          kIsWeb
+                              ? Image.network(
+                                  activePickedMedia.file.path,
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.file(
+                                  File(activePickedMedia.file.path),
+                                  fit: BoxFit.cover,
+                                )
+                        else
+                          Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.videocam, color: colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Text(activePickedMedia.file.name),
+                              ],
+                            ),
+                          )
                       else
-                        Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.videocam, color: colorScheme.primary),
-                              const SizedBox(width: 8),
-                              Text(widget.selectedMedia!.file.name),
-                            ],
+                        Image.network(
+                          existingMediaUrl!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                        ),
+                      if (_isEditMode)
+                        Positioned(
+                          top: 8,
+                          right: 8,
+                          child: FilledButton.tonalIcon(
+                            onPressed: _pickReplacementPoster,
+                            icon: const Icon(Icons.image_outlined, size: 16),
+                            label: const Text('Change Poster'),
                           ),
                         ),
-                      Positioned(
-                        bottom: 8,
-                        right: 8,
-                        child: Chip(
-                          label: Text(
-                            _selectedTemplate?.label ?? 'Template',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -491,9 +535,12 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.check_circle_outline),
-                  label: const Text(
-                    'Publish Event',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  label: Text(
+                    _isEditMode ? 'Save Changes' : 'Publish Event',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),

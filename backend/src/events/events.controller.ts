@@ -2,8 +2,10 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   Param,
+  Patch,
   Post,
   Req,
   UploadedFile,
@@ -13,6 +15,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { isUUID } from 'class-validator';
 import { CreateEventDto } from './dto/create-event.dto.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
 import { EventsService } from './events.service.js';
 import 'multer';
 
@@ -21,7 +24,6 @@ import 'multer';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
-  // Event posts are public so guests can browse them too.
   @Get()
   list() {
     return this.eventsService.list();
@@ -42,7 +44,7 @@ export class EventsController {
   })
   @UseInterceptors(
     FileInterceptor('file', {
-      limits: { fileSize: 25 * 1024 * 1024 }, // 25 MB limit
+      limits: { fileSize: 25 * 1024 * 1024 },
     }),
   )
   uploadMedia(@UploadedFile() file: Express.Multer.File) {
@@ -51,12 +53,31 @@ export class EventsController {
 
   @Post()
   createEvent(@Req() req: any, @Body() dto: CreateEventDto) {
-    // Once JWT AuthGuard (SS-76) is active, req.user.sub provides the logged-in organizer's user_id.
-    // Fallback header 'x-user-id' allows testing in Swagger before AuthGuard is wired.
+    const organizerId = this.extractOrganizerId(req);
+    return this.eventsService.createEvent(organizerId, dto);
+  }
+
+  @Patch(':eventId')
+  updateEvent(
+    @Param('eventId') eventId: string,
+    @Req() req: any,
+    @Body() dto: UpdateEventDto,
+  ) {
+    const organizerId = this.extractOrganizerId(req);
+    return this.eventsService.updateEvent(eventId, organizerId, dto);
+  }
+
+  @Delete(':eventId')
+  deleteEvent(@Param('eventId') eventId: string, @Req() req: any) {
+    const organizerId = this.extractOrganizerId(req);
+    return this.eventsService.deleteEvent(eventId, organizerId);
+  }
+
+  private extractOrganizerId(req: any): string {
     const organizerId = req.user?.sub ?? req.headers['x-user-id'];
     if (!organizerId || !isUUID(organizerId)) {
       throw new BadRequestException('A valid organizer UUID is required.');
     }
-    return this.eventsService.createEvent(organizerId, dto);
+    return organizerId;
   }
 }

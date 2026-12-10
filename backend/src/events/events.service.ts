@@ -125,6 +125,8 @@ export class EventsService {
 
   private toPost(post: {
     event_id: string;
+    organizer_id: string;
+    template_id: string | null;
     title: string;
     description: string;
     media_url: string;
@@ -139,6 +141,8 @@ export class EventsService {
   }) {
     return {
       id: post.event_id,
+      organizerId: post.organizer_id,
+      templateId: post.template_id,
       title: post.title,
       description: post.description,
       mediaUrl: post.media_url,

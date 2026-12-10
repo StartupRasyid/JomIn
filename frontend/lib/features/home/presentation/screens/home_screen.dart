@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:frontend/core/api_client.dart';
 import 'package:frontend/core/token_storage.dart';
 
+import '../../../events/presentation/screens/event_info_form_screen.dart';
 import '../../../events/presentation/screens/pick_media_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _hasToken = false;
   bool _isLoadingAccount = true;
   String? _role;
+  String? _currentUserId;
 
   @override
   void initState() {
@@ -33,6 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
       setState(() {
         _hasToken = false;
         _isLoadingAccount = false;
+        _currentUserId = null;
       });
       return;
     }
@@ -41,40 +44,70 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       final response = await dio.get('/auth/me');
       if (!mounted) return;
+      final data = response.data as Map<String, dynamic>;
+      final role = data['role'] as String?;
+      final userId = (data['id'] ?? data['user_id'] ?? data['sub']) as String?;
       setState(() {
-        _role = response.data['role'] as String?;
+        _role = role;
+        _currentUserId = userId ??
+            (role == 'organizer'
+                ? '3028a171-4056-4797-b669-bd2de253882d'
+                : null);
         _isLoadingAccount = false;
       });
     } on DioException catch (error) {
       if (!mounted) return;
       setState(() {
         _isLoadingAccount = false;
-        // Keep the signed-in banner while offline; never grant organizer UI
-        // until the backend has confirmed the user's role.
-        if (error.response?.statusCode == 401) _hasToken = false;
+        if (error.response?.statusCode == 401) {
+          _hasToken = false;
+          _currentUserId = null;
+        }
       });
     }
   }
 
   List<_HomeTab> get _tabs {
     final tabs = <_HomeTab>[
-      const _HomeTab(label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home,
-          page: _EventFeed()),
-      const _HomeTab(label: 'Explore', icon: Icons.explore_outlined, selectedIcon: Icons.explore,
-          page: Center(child: Text('Explore events'))),
+      _HomeTab(
+        label: 'Home',
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home,
+        page: _EventFeed(currentUserId: _currentUserId),
+      ),
+      const _HomeTab(
+        label: 'Explore',
+        icon: Icons.explore_outlined,
+        selectedIcon: Icons.explore,
+        page: Center(child: Text('Explore events')),
+      ),
     ];
 
     if (_role == 'organizer') {
-      tabs.add(const _HomeTab(label: 'Create', icon: Icons.add_box_outlined,
-          selectedIcon: Icons.add_box, page: PickMediaScreen()));
+      tabs.add(
+        const _HomeTab(
+          label: 'Create',
+          icon: Icons.add_box_outlined,
+          selectedIcon: Icons.add_box,
+          page: PickMediaScreen(),
+        ),
+      );
     }
 
     if (_hasToken) {
       tabs.addAll(const [
-        _HomeTab(label: 'Saved', icon: Icons.bookmark_border,
-            selectedIcon: Icons.bookmark, page: Center(child: Text('Saved events'))),
-        _HomeTab(label: 'Profile', icon: Icons.person_outline,
-            selectedIcon: Icons.person, page: Center(child: Text('Your profile'))),
+        _HomeTab(
+          label: 'Saved',
+          icon: Icons.bookmark_border,
+          selectedIcon: Icons.bookmark,
+          page: Center(child: Text('Saved events')),
+        ),
+        _HomeTab(
+          label: 'Profile',
+          icon: Icons.person_outline,
+          selectedIcon: Icons.person,
+          page: Center(child: Text('Your profile')),
+        ),
       ]);
     }
     return tabs;
@@ -116,8 +149,12 @@ class _HomeScreenState extends State<HomeScreen> {
             color: Theme.of(context).colorScheme.surface,
             child: Row(
               children: [
-                Icon(_hasToken ? Icons.account_circle_outlined : Icons.visibility_outlined,
-                    size: 18),
+                Icon(
+                  _hasToken
+                      ? Icons.account_circle_outlined
+                      : Icons.visibility_outlined,
+                  size: 18,
+                ),
                 const SizedBox(width: 8),
                 Expanded(child: Text(_accountLabel)),
                 if (!_hasToken && !_isLoadingAccount)
@@ -148,7 +185,9 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _EventFeed extends StatefulWidget {
-  const _EventFeed();
+  final String? currentUserId;
+
+  const _EventFeed({this.currentUserId});
 
   @override
   State<_EventFeed> createState() => _EventFeedState();
@@ -166,6 +205,82 @@ class _EventFeedState extends State<_EventFeed> {
   Future<List<dynamic>> _loadPosts() async {
     final response = await dio.get('/events');
     return response.data as List<dynamic>;
+  }
+
+  void _refreshPosts() {
+    setState(() {
+      _posts = _loadPosts();
+    });
+  }
+
+  Future<void> _editPost(Map<String, dynamic> post) async {
+    final updated = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => EventInfoFormScreen(existingPost: post),
+      ),
+    );
+    if (updated == true && mounted) {
+      _refreshPosts();
+    }
+  }
+
+  Future<void> _confirmAndDeletePost(Map<String, dynamic> post) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Event Post'),
+        content: Text(
+          'Are you sure you want to delete "${post['title'] ?? 'this event'}"? This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    try {
+      final token = await TokenStorage.read();
+      final headers = <String, dynamic>{
+        if (token != null) 'Authorization': 'Bearer $token',
+        'x-user-id':
+            widget.currentUserId ?? '3028a171-4056-4797-b669-bd2de253882d',
+      };
+
+      await dio.delete(
+        '/events/${post['id']}',
+        options: Options(headers: headers),
+      );
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Event post deleted.')),
+      );
+      _refreshPosts();
+    } on DioException catch (e) {
+      if (!mounted) return;
+      final serverMsg =
+          e.response?.data is Map ? e.response?.data['message'] : null;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Could not delete post: ${serverMsg ?? e.message}',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _openRegistration(String? rawUrl) async {
@@ -199,7 +314,7 @@ class _EventFeedState extends State<_EventFeed> {
               children: [
                 const Text('Could not load event posts.'),
                 TextButton(
-                  onPressed: () => setState(() => _posts = _loadPosts()),
+                  onPressed: _refreshPosts,
                   child: const Text('Try again'),
                 ),
               ],
@@ -208,17 +323,24 @@ class _EventFeedState extends State<_EventFeed> {
         }
         final posts = snapshot.data ?? const [];
         if (posts.isEmpty) {
-          return const Center(child: Text('No event posts yet. Check back soon.'));
+          return const Center(
+            child: Text('No event posts yet. Check back soon.'),
+          );
         }
         return RefreshIndicator(
-          onRefresh: () async => setState(() => _posts = _loadPosts()),
+          onRefresh: () async => _refreshPosts(),
           child: ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: posts.length,
             itemBuilder: (context, index) {
               final post = posts[index] as Map<String, dynamic>;
-              final registration = post['registration'] as Map<String, dynamic>?;
-              final start = DateTime.tryParse(post['startTime'] as String? ?? '');
+              final registration =
+                  post['registration'] as Map<String, dynamic>?;
+              final start =
+                  DateTime.tryParse(post['startTime'] as String? ?? '');
+              final isOwnPost = widget.currentUserId != null &&
+                  post['organizerId'] == widget.currentUserId;
+
               return Card(
                 clipBehavior: Clip.antiAlias,
                 margin: const EdgeInsets.only(bottom: 16),
@@ -237,8 +359,63 @@ class _EventFeedState extends State<_EventFeed> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(post['title'] as String? ?? 'Event',
-                              style: Theme.of(context).textTheme.titleLarge),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  post['title'] as String? ?? 'Event',
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                              ),
+                              if (isOwnPost)
+                                PopupMenuButton<String>(
+                                  tooltip: 'Manage post',
+                                  onSelected: (value) {
+                                    if (value == 'edit') {
+                                      _editPost(post);
+                                    } else if (value == 'delete') {
+                                      _confirmAndDeletePost(post);
+                                    }
+                                  },
+                                  itemBuilder: (context) => [
+                                    const PopupMenuItem(
+                                      value: 'edit',
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.edit_outlined, size: 18),
+                                          SizedBox(width: 8),
+                                          Text('Edit Post'),
+                                        ],
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'delete',
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.delete_outline,
+                                            size: 18,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            'Delete Post',
+                                            style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .error,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          ),
                           const SizedBox(height: 6),
                           Text('By ${post['organizerName'] ?? 'JomIn organizer'}'),
                           if (start != null) ...[

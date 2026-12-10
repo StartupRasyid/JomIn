@@ -250,6 +250,7 @@ export const UsersScalarFieldEnum = {
   role: 'role',
   faculty: 'faculty',
   year_of_study: 'year_of_study',
+  avatar_url: 'avatar_url',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const

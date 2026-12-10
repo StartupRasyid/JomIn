@@ -43,6 +43,7 @@ export type UsersMinAggregateOutputType = {
   role: $Enums.user_role | null
   faculty: string | null
   year_of_study: number | null
+  avatar_url: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -56,6 +57,7 @@ export type UsersMaxAggregateOutputType = {
   role: $Enums.user_role | null
   faculty: string | null
   year_of_study: number | null
+  avatar_url: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -69,6 +71,7 @@ export type UsersCountAggregateOutputType = {
   role: number
   faculty: number
   year_of_study: number
+  avatar_url: number
   created_at: number
   updated_at: number
   _all: number
@@ -92,6 +95,7 @@ export type UsersMinAggregateInputType = {
   role?: true
   faculty?: true
   year_of_study?: true
+  avatar_url?: true
   created_at?: true
   updated_at?: true
 }
@@ -105,6 +109,7 @@ export type UsersMaxAggregateInputType = {
   role?: true
   faculty?: true
   year_of_study?: true
+  avatar_url?: true
   created_at?: true
   updated_at?: true
 }
@@ -118,6 +123,7 @@ export type UsersCountAggregateInputType = {
   role?: true
   faculty?: true
   year_of_study?: true
+  avatar_url?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -218,6 +224,7 @@ export type UsersGroupByOutputType = {
   role: $Enums.user_role | null
   faculty: string | null
   year_of_study: number | null
+  avatar_url: string | null
   created_at: Date | null
   updated_at: Date | null
   _count: UsersCountAggregateOutputType | null
@@ -254,6 +261,7 @@ export type usersWhereInput = {
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
   faculty?: Prisma.StringNullableFilter<"users"> | string | null
   year_of_study?: Prisma.IntNullableFilter<"users"> | number | null
+  avatar_url?: Prisma.StringNullableFilter<"users"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   ai_chat_sessions?: Prisma.Ai_chat_sessionsListRelationFilter
@@ -277,6 +285,7 @@ export type usersOrderByWithRelationInput = {
   role?: Prisma.SortOrderInput | Prisma.SortOrder
   faculty?: Prisma.SortOrderInput | Prisma.SortOrder
   year_of_study?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar_url?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   ai_chat_sessions?: Prisma.ai_chat_sessionsOrderByRelationAggregateInput
@@ -303,6 +312,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.Enumuser_roleNullableFilter<"users"> | $Enums.user_role | null
   faculty?: Prisma.StringNullableFilter<"users"> | string | null
   year_of_study?: Prisma.IntNullableFilter<"users"> | number | null
+  avatar_url?: Prisma.StringNullableFilter<"users"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   ai_chat_sessions?: Prisma.Ai_chat_sessionsListRelationFilter
@@ -326,6 +336,7 @@ export type usersOrderByWithAggregationInput = {
   role?: Prisma.SortOrderInput | Prisma.SortOrder
   faculty?: Prisma.SortOrderInput | Prisma.SortOrder
   year_of_study?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatar_url?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
@@ -347,6 +358,7 @@ export type usersScalarWhereWithAggregatesInput = {
   role?: Prisma.Enumuser_roleNullableWithAggregatesFilter<"users"> | $Enums.user_role | null
   faculty?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   year_of_study?: Prisma.IntNullableWithAggregatesFilter<"users"> | number | null
+  avatar_url?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
 }
@@ -360,6 +372,7 @@ export type usersCreateInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -383,6 +396,7 @@ export type usersUncheckedCreateInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -406,6 +420,7 @@ export type usersUpdateInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -429,6 +444,7 @@ export type usersUncheckedUpdateInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -452,6 +468,7 @@ export type usersCreateManyInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
@@ -465,6 +482,7 @@ export type usersUpdateManyMutationInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -478,6 +496,7 @@ export type usersUncheckedUpdateManyInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -501,6 +520,7 @@ export type usersCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   faculty?: Prisma.SortOrder
   year_of_study?: Prisma.SortOrder
+  avatar_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -518,6 +538,7 @@ export type usersMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   faculty?: Prisma.SortOrder
   year_of_study?: Prisma.SortOrder
+  avatar_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -531,6 +552,7 @@ export type usersMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   faculty?: Prisma.SortOrder
   year_of_study?: Prisma.SortOrder
+  avatar_url?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -698,6 +720,7 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
@@ -720,6 +743,7 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
@@ -758,6 +782,7 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
@@ -780,6 +805,7 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
@@ -802,6 +828,7 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -824,6 +851,7 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -862,6 +890,7 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -884,6 +913,7 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -906,6 +936,7 @@ export type usersCreateWithoutEvent_analytics_logsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -928,6 +959,7 @@ export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -966,6 +998,7 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -988,6 +1021,7 @@ export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1010,6 +1044,7 @@ export type usersCreateWithoutEvent_commentsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1032,6 +1067,7 @@ export type usersUncheckedCreateWithoutEvent_commentsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1070,6 +1106,7 @@ export type usersUpdateWithoutEvent_commentsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1092,6 +1129,7 @@ export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1114,6 +1152,7 @@ export type usersCreateWithoutEvent_likesInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1136,6 +1175,7 @@ export type usersUncheckedCreateWithoutEvent_likesInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1174,6 +1214,7 @@ export type usersUpdateWithoutEvent_likesInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1196,6 +1237,7 @@ export type usersUncheckedUpdateWithoutEvent_likesInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1218,6 +1260,7 @@ export type usersCreateWithoutEvent_wishlistsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1240,6 +1283,7 @@ export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1278,6 +1322,7 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1300,6 +1345,7 @@ export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1322,6 +1368,7 @@ export type usersCreateWithoutEventsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1344,6 +1391,7 @@ export type usersUncheckedCreateWithoutEventsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1382,6 +1430,7 @@ export type usersUpdateWithoutEventsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1404,6 +1453,7 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1426,6 +1476,7 @@ export type usersCreateWithoutStudent_interestsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1448,6 +1499,7 @@ export type usersUncheckedCreateWithoutStudent_interestsInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1486,6 +1538,7 @@ export type usersUpdateWithoutStudent_interestsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1508,6 +1561,7 @@ export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1530,6 +1584,7 @@ export type usersCreateWithoutStudent_profilesInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1552,6 +1607,7 @@ export type usersUncheckedCreateWithoutStudent_profilesInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1590,6 +1646,7 @@ export type usersUpdateWithoutStudent_profilesInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1612,6 +1669,7 @@ export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1634,6 +1692,7 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
@@ -1656,6 +1715,7 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   role?: $Enums.user_role | null
   faculty?: string | null
   year_of_study?: number | null
+  avatar_url?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
@@ -1694,6 +1754,7 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
@@ -1716,6 +1777,7 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
   faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
@@ -1841,6 +1903,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   role?: boolean
   faculty?: boolean
   year_of_study?: boolean
+  avatar_url?: boolean
   created_at?: boolean
   updated_at?: boolean
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
@@ -1865,6 +1928,7 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   role?: boolean
   faculty?: boolean
   year_of_study?: boolean
+  avatar_url?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["users"]>
@@ -1878,6 +1942,7 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   role?: boolean
   faculty?: boolean
   year_of_study?: boolean
+  avatar_url?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["users"]>
@@ -1891,11 +1956,12 @@ export type usersSelectScalar = {
   role?: boolean
   faculty?: boolean
   year_of_study?: boolean
+  avatar_url?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "avatar_url" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
   committee_applications?: boolean | Prisma.users$committee_applicationsArgs<ExtArgs>
@@ -1935,6 +2001,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     role: $Enums.user_role | null
     faculty: string | null
     year_of_study: number | null
+    avatar_url: string | null
     created_at: Date | null
     updated_at: Date | null
   }, ExtArgs["result"]["users"]>
@@ -2378,6 +2445,7 @@ export interface usersFieldRefs {
   readonly role: Prisma.FieldRef<"users", 'user_role'>
   readonly faculty: Prisma.FieldRef<"users", 'String'>
   readonly year_of_study: Prisma.FieldRef<"users", 'Int'>
+  readonly avatar_url: Prisma.FieldRef<"users", 'String'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"users", 'DateTime'>
 }

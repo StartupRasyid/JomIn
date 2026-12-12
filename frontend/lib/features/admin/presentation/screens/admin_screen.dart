@@ -458,20 +458,14 @@ class _AdminScreenState extends State<AdminScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 22, 16, 22),
-                child: Row(children: [
-                  CircleAvatar(
-                      backgroundColor: Colors.white.withValues(alpha: .22),
-                      child: const Text('J',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800))),
-                  const SizedBox(width: 12),
-                  const Text('JomIn',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 23,
-                          fontWeight: FontWeight.w800)),
-                ]),
+                child: SizedBox(
+                  height: 54,
+                  child: Image.asset(
+                    'assets/images/JomIn_ExpandedLogo_white.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerLeft,
+                  ),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

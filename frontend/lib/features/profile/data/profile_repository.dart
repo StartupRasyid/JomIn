@@ -1,3 +1,6 @@
+import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
+
 import '../../../core/api_client.dart';
 import 'profile_model.dart';
 
@@ -13,6 +16,27 @@ class ProfileRepository {
     if (bio != null) data['bio'] = bio;
 
     final response = await dio.patch('/profile/me', data: data);
+    return ProfileModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  Future<ProfileModel> uploadAvatar(XFile file) async {
+    final bytes = await file.readAsBytes();
+    final name = file.name.toLowerCase();
+    final mime = name.endsWith('.png')
+        ? 'image/png'
+        : name.endsWith('.webp')
+            ? 'image/webp'
+            : 'image/jpeg';
+
+    final form = FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: file.name,
+        contentType: DioMediaType.parse(mime),
+      ),
+    });
+
+    final response = await dio.post('/profile/me/avatar', data: form);
     return ProfileModel.fromJson(response.data as Map<String, dynamic>);
   }
 }

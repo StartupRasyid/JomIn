@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../data/profile_model.dart';
 import '../providers/profile_provider.dart';
@@ -20,13 +21,16 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   late final TextEditingController _nameController;
   late final TextEditingController _bioController;
   bool _saving = false;
+  bool _uploading = false;
   String? _error;
+  String? _avatarUrl;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.profile.fullName);
     _bioController = TextEditingController(text: widget.profile.bio ?? '');
+    _avatarUrl = widget.profile.avatarUrl;
   }
 
   @override
@@ -34,6 +38,47 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     _nameController.dispose();
     _bioController.dispose();
     super.dispose();
+  }
+
+  String _messageFrom(DioException e, String fallback) {
+    final data = e.response?.data;
+    final message = data is Map ? data['message'] : null;
+    return message is String
+        ? message
+        : message is List
+            ? message.join('\n')
+            : fallback;
+  }
+
+  Future<void> _pickAvatar() async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      imageQuality: 85,
+    );
+    if (picked == null) return;
+
+    setState(() {
+      _uploading = true;
+      _error = null;
+    });
+
+    try {
+      final updated =
+          await ref.read(profileRepositoryProvider).uploadAvatar(picked);
+      ref.invalidate(myProfileProvider);
+      if (!mounted) return;
+      setState(() => _avatarUrl = updated.avatarUrl);
+    } on DioException catch (e) {
+      if (!mounted) return;
+      setState(() => _error =
+          _messageFrom(e, 'Could not upload photo. Please try again.'));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _error = 'Could not upload photo. Please try again.');
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
   }
 
   Future<void> _save() async {
@@ -53,16 +98,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       if (!mounted) return;
       context.pop();
     } on DioException catch (e) {
-      final data = e.response?.data;
-      final message = data is Map ? data['message'] : null;
       if (!mounted) return;
-      setState(() {
-        _error = message is String
-            ? message
-            : message is List
-                ? message.join('\n')
-                : 'Could not save. Please try again.';
-      });
+      setState(
+          () => _error = _messageFrom(e, 'Could not save. Please try again.'));
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = 'Could not save. Please try again.');
@@ -81,6 +119,27 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              Center(
+                child: CircleAvatar(
+                  radius: 50,
+                  backgroundImage:
+                      _avatarUrl != null ? NetworkImage(_avatarUrl!) : null,
+                  child: _uploading
+                      ? const CircularProgressIndicator()
+                      : _avatarUrl == null
+                          ? const Icon(Icons.person, size: 50)
+                          : null,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Center(
+                child: TextButton.icon(
+                  onPressed: _uploading || _saving ? null : _pickAvatar,
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: const Text('Change photo'),
+                ),
+              ),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(labelText: 'Name'),
@@ -108,7 +167,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               ],
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: _saving ? null : _save,
+                onPressed: _saving || _uploading ? null : _save,
                 child: _saving
                     ? const SizedBox(
                         height: 20,

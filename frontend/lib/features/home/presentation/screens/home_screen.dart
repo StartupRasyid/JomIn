@@ -20,6 +20,8 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _hasToken = false;
   bool _isLoadingAccount = true;
   String? _role;
+  bool _organizationApproved = false;
+  bool _organizationSuspended = false;
 
   @override
   void initState() {
@@ -44,6 +46,8 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       setState(() {
         _role = response.data['role'] as String?;
+        _organizationApproved = response.data['organizationApproved'] == true;
+        _organizationSuspended = response.data['organizationSuspended'] == true;
         _isLoadingAccount = false;
       });
     } on DioException catch (error) {
@@ -65,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
           page: Center(child: Text('Explore events'))),
     ];
 
-    if (_role == 'organizer') {
+    if (_role == 'organizer' && _organizationApproved && !_organizationSuspended) {
       tabs.add(const _HomeTab(label: 'Create', icon: Icons.add_box_outlined,
           selectedIcon: Icons.add_box, page: PickMediaScreen()));
     }
@@ -88,6 +92,8 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'student':
         return 'Signed in as a student.';
       case 'organizer':
+        if (!_organizationApproved) return 'Organization approval is pending.';
+        if (_organizationSuspended) return 'Organization access is suspended.';
         return 'Signed in as an organizer.';
       default:
         return 'You are signed in.';
@@ -103,6 +109,12 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Image.asset('assets/images/JomIn_ExpandedLogo.png', height: 32),
         actions: [
+          if (_role == 'admin')
+            IconButton(
+              tooltip: 'Admin control panel',
+              onPressed: () => context.push('/admin'),
+              icon: const Icon(Icons.admin_panel_settings_outlined),
+            ),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.notifications_outlined),

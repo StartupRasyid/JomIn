@@ -212,6 +212,10 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password.');
     }
 
+    if (user.is_banned) {
+      throw new ForbiddenException('This account has been banned.');
+    }
+
     // Require email verification before login
     if (!user.is_verified) {
       throw new ForbiddenException(
@@ -251,6 +255,9 @@ export class AuthService {
       email: user.email,
       fullName: user.full_name,
       role: user.role,
+      organizationApproved: user.organization_approved,
+      organizationSuspended: user.organization_suspended,
+      warningCount: user.warning_count,
       faculty: user.faculty,
       yearOfStudy: user.year_of_study,
       createdAt: user.created_at,

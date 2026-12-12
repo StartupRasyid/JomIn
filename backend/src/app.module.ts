@@ -13,6 +13,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { InterestsModule } from './interests/interests.module.js';
 import { EventsModule } from './events/events.module.js';
 import { ProfileModule } from './profile/profile.module.js';
+import { AdminModule } from './admin/admin.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { ProfileModule } from './profile/profile.module.js';
     InterestsModule,
     EventsModule,
     ProfileModule,
+    AdminModule,
     ThrottlerModule.forRoot([
       {
         ttl: 60000,

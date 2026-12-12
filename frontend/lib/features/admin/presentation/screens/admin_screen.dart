@@ -23,6 +23,14 @@ class _AdminScreenState extends State<AdminScreen> {
   bool _darkMode = false;
   bool _loading = true;
   String? _error;
+  String _userRoleFilter = 'all';
+  String _userFacultyFilter = 'all';
+  String _userVerificationFilter = 'all';
+  String _userYearFilter = 'all';
+  String _userWarningFilter = 'all';
+  String _userBannedFilter = 'all';
+  String _organizationReviewFilter = 'all';
+  String _organizationSuspensionFilter = 'all';
   final TextEditingController _search = TextEditingController();
   Map<String, dynamic> _overview = {};
   List<dynamic> _organizations = [], _reports = [], _posts = [], _users = [];
@@ -159,6 +167,151 @@ class _AdminScreenState extends State<AdminScreen> {
     reason.dispose();
   }
 
+  Future<String?> _reasonDialog(String title, List<String> presets) async {
+    final reason = TextEditingController();
+    String? selectedPreset;
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(title),
+          content: SizedBox(
+            width: 440,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: reason,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: const InputDecoration(
+                    labelText: 'Reason (required)',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  initialValue: selectedPreset,
+                  decoration: const InputDecoration(
+                    labelText: 'Choose a common reason',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (final preset in presets)
+                      DropdownMenuItem(value: preset, child: Text(preset)),
+                    const DropdownMenuItem(
+                      value: 'Other / custom reason',
+                      child: Text('Other / custom reason'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    setDialogState(() => selectedPreset = value);
+                    if (value == null || value == 'Other / custom reason') {
+                      reason.clear();
+                    } else {
+                      reason.text = value;
+                      reason.selection = TextSelection.collapsed(
+                        offset: reason.text.length,
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, reason.text.trim()),
+              child: const Text('Continue'),
+            ),
+          ],
+        ),
+      ),
+    );
+    reason.dispose();
+    if (result == null) return null;
+    if (result.trim().length < 3) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Enter a reason of at least 3 characters.')),
+        );
+      }
+      return null;
+    }
+    return result.trim();
+  }
+
+  Future<void> _organizationAction(String id, String action) async {
+    if (action == 'approve') {
+      await _action('/admin/organizations/$id/approve');
+      return;
+    }
+    if (action == 'suspend') {
+      final reason = await _reasonDialog('Suspend organization', const [
+        'Policy violation',
+        'Safety concern',
+        'Misleading organization information',
+        'Repeated community reports',
+      ]);
+      if (reason != null) {
+        await _action('/admin/organizations/$id/suspend',
+            data: {'reason': reason});
+      }
+      return;
+    }
+    if (action == 'revoke') {
+      await _action('/admin/organizations/$id/revoke-suspension');
+      return;
+    }
+
+    final titles = {
+      'rejected': 'Reject organization request',
+      'changes_requested': 'Request changes',
+      'information_requested': 'Request more information',
+    };
+    final presets = action == 'rejected'
+        ? const [
+            'Organization is not eligible',
+            'Unable to verify organization identity',
+            'Application does not meet platform requirements',
+          ]
+        : action == 'changes_requested'
+            ? const [
+                'Organization details are incomplete',
+                'Please update the organization description',
+                'Please provide clearer supporting documents',
+              ]
+            : const [
+                'Please provide official contact information',
+                'Please provide proof of organization identity',
+                'Please clarify the organization purpose',
+              ];
+    final reason = await _reasonDialog(titles[action]!, presets);
+    if (reason != null) {
+      await _action(
+        '/admin/organizations/$id/review',
+        data: {'status': action, 'reason': reason},
+      );
+    }
+  }
+
+  Future<void> _banUser(String id) async {
+    final reason = await _reasonDialog('Ban user', const [
+      'Repeated community guideline violations',
+      'Spam or abusive behavior',
+      'Impersonation or fraudulent activity',
+      'Safety concern',
+    ]);
+    if (reason != null) {
+      await _action('/admin/users/$id/ban', data: {'reason': reason});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
@@ -226,8 +379,16 @@ class _AdminScreenState extends State<AdminScreen> {
             if (!wide)
               Builder(
                 builder: (context) => IconButton(
+                  tooltip: 'Open navigation menu',
                   onPressed: () => Scaffold.of(context).openDrawer(),
-                  icon: const Icon(Icons.menu_rounded),
+                  style: IconButton.styleFrom(
+                    foregroundColor: _adminPrimary,
+                    backgroundColor: _darkMode
+                        ? const Color(0xFF43363D)
+                        : const Color(0xFFF6E9EE),
+                  ),
+                  icon: const Icon(Icons.menu_rounded,
+                      color: _adminPrimary, size: 24),
                 ),
               )
             else ...[
@@ -297,20 +458,14 @@ class _AdminScreenState extends State<AdminScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 22, 16, 22),
-                child: Row(children: [
-                  CircleAvatar(
-                      backgroundColor: Colors.white.withValues(alpha: .22),
-                      child: const Text('J',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800))),
-                  const SizedBox(width: 12),
-                  const Text('JomIn',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 23,
-                          fontWeight: FontWeight.w800)),
-                ]),
+                child: SizedBox(
+                  height: 54,
+                  child: Image.asset(
+                    'assets/images/JomIn_ExpandedLogo_white.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerLeft,
+                  ),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -395,7 +550,14 @@ class _AdminScreenState extends State<AdminScreen> {
         child: InkWell(
           borderRadius: BorderRadius.circular(9),
           onTap: () {
-            setState(() => _tab = index);
+            setState(() {
+              _tab = index;
+              if (index == 4) _userBannedFilter = 'all';
+              if (index == 1) {
+                _organizationReviewFilter = 'all';
+                _organizationSuspensionFilter = 'all';
+              }
+            });
             if (MediaQuery.sizeOf(context).width < 1000) {
               Navigator.of(context).maybePop();
             }
@@ -403,7 +565,16 @@ class _AdminScreenState extends State<AdminScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
             child: Row(children: [
-              Icon(icons[index], color: Colors.white, size: 19),
+              Container(
+                width: 30,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .13),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icons[index], color: Colors.white, size: 18),
+              ),
               const SizedBox(width: 12),
               Expanded(
                   child: Text(labels[index],
@@ -529,7 +700,87 @@ class _AdminScreenState extends State<AdminScreen> {
             Expanded(child: moderation)
           ]);
         }),
+        const SizedBox(height: 16),
+        _unapprovedOrganizationsPanel(),
       ],
+    );
+  }
+
+  Widget _unapprovedOrganizationsPanel() {
+    final pending = _organizations
+        .where((item) => item['organization_approved'] != true)
+        .toList();
+    return _panel(
+      'Unapproved organizations',
+      'Review new organization requests and follow-ups.',
+      [
+        if (pending.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Text('There are no unapproved organizations.',
+                style: TextStyle(color: _muted, fontSize: 12)),
+          )
+        else
+          for (final raw in pending) _pendingOrganizationRow(raw),
+      ],
+    );
+  }
+
+  Widget _pendingOrganizationRow(dynamic raw) {
+    final item = Map<String, dynamic>.from(raw);
+    final id = item['user_id'].toString();
+    final status = item['organization_review_status']?.toString() ?? 'pending';
+    final reason = item['organization_review_reason']?.toString();
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color:
+                  _darkMode ? const Color(0xFF43363D) : const Color(0xFFF6E9EE),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: const Icon(Icons.apartment_outlined,
+                color: _adminPrimary, size: 19),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(item['full_name']?.toString() ?? 'Organization',
+                    style: TextStyle(
+                        color: _ink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(
+                  '${item['email'] ?? ''} · ${status.replaceAll('_', ' ')}${reason == null || reason.isEmpty ? '' : ' · $reason'}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: _muted, fontSize: 10),
+                ),
+              ],
+            ),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Review organization',
+            onSelected: (action) => _organizationAction(id, action),
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'approve', child: Text('Approve')),
+              PopupMenuItem(
+                  value: 'changes_requested', child: Text('Request changes')),
+              PopupMenuItem(
+                  value: 'information_requested',
+                  child: Text('Request more information')),
+              PopupMenuItem(value: 'rejected', child: Text('Reject request')),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -548,7 +799,6 @@ class _AdminScreenState extends State<AdminScreen> {
                     borderRadius: BorderRadius.circular(9)),
                 child: Icon(icon, color: accent, size: 19)),
             const Spacer(),
-            Icon(Icons.more_horiz, color: _muted)
           ]),
           const Spacer(),
           Text(_formatAdminNumber(value),
@@ -630,7 +880,23 @@ class _AdminScreenState extends State<AdminScreen> {
   Widget _queueItem(
           IconData icon, String label, int count, int tab, Color accent) =>
       InkWell(
-        onTap: () => setState(() => _tab = tab),
+        onTap: () => setState(() {
+          _tab = tab;
+          if (tab == 4) {
+            _userRoleFilter = 'all';
+            _userFacultyFilter = 'all';
+            _userVerificationFilter = 'all';
+            _userYearFilter = 'all';
+            _userWarningFilter = 'all';
+            _userBannedFilter = 'banned';
+            _search.clear();
+          }
+          if (tab == 1) {
+            _organizationReviewFilter = 'unapproved';
+            _organizationSuspensionFilter = 'all';
+            _search.clear();
+          }
+        }),
         child: Padding(
             padding: const EdgeInsets.only(top: 14),
             child: Row(children: [
@@ -685,66 +951,115 @@ class _AdminScreenState extends State<AdminScreen> {
   Widget _empty(String message) => ListView(
       children: [const SizedBox(height: 100), Center(child: Text(message))]);
   Widget _organizationsPage() {
-    final items = _matching(_organizations);
-    return items.isEmpty
-        ? _empty('No organization accounts found.')
-        : ListView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: items.length,
-            itemBuilder: (_, i) {
-              final x = Map<String, dynamic>.from(items[i]);
-              final id = x['user_id'];
-              final approved = x['organization_approved'] == true;
-              final suspended = x['organization_suspended'] == true;
-              return Card(
-                  color: _surface,
-                  child: ListTile(
-                    isThreeLine: true,
-                    leading: CircleAvatar(
-                        backgroundColor: _darkMode
-                            ? const Color(0xFF43363D)
-                            : const Color(0xFFF6E9EE),
-                        child: Icon(Icons.apartment, color: _adminPrimary)),
-                    title: Text(x['full_name'] ?? 'Organization',
-                        style: TextStyle(color: _ink)),
-                    subtitle: Text(
-                        '${x['email']}\n${approved ? 'Approved' : 'Pending approval'} · ${suspended ? 'Suspended' : 'Active'} · ${x['warning_count'] ?? 0}/3 warnings',
-                        style: TextStyle(color: _muted)),
-                    trailing: PopupMenuButton<String>(
-                        onSelected: (v) {
-                          if (v == 'approve') {
-                            _action('/admin/organizations/$id/approve');
-                          }
-                          if (v == 'suspend') {
-                            _action('/admin/organizations/$id/suspend',
-                                confirm: 'Suspend this organization?');
-                          }
-                          if (v == 'revoke') {
-                            _action(
-                                '/admin/organizations/$id/revoke-suspension');
-                          }
-                          if (v == 'warn') {
-                            _warn(id.toString(), organization: true);
-                          }
-                        },
-                        itemBuilder: (_) => [
-                              if (!approved)
-                                const PopupMenuItem(
-                                    value: 'approve',
-                                    child: Text('Approve organization')),
-                              if (!suspended)
-                                const PopupMenuItem(
-                                    value: 'suspend', child: Text('Suspend')),
-                              if (suspended)
-                                const PopupMenuItem(
-                                    value: 'revoke',
-                                    child: Text('Revoke suspension')),
-                              const PopupMenuItem(
-                                  value: 'warn', child: Text('Give warning'))
-                            ]),
-                  ));
-            },
-          );
+    final items = _filteredOrganizations();
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(14),
+      children: [
+        _filterToolbar(
+          title: 'Organizations',
+          count: items.length,
+          activeCount: _activeOrganizationFilterCount,
+          onPressed: () => _showFiltersDialog(organizations: true),
+        ),
+        const SizedBox(height: 12),
+        if (items.isEmpty)
+          Card(
+            color: _surface,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text('No organizations match these filters.',
+                  style: TextStyle(color: _muted)),
+            ),
+          )
+        else
+          for (final raw in items)
+            _organizationCard(Map<String, dynamic>.from(raw)),
+      ],
+    );
+  }
+
+  List<dynamic> _filteredOrganizations({
+    String? reviewFilter,
+    String? suspensionFilter,
+  }) {
+    final selectedReview = reviewFilter ?? _organizationReviewFilter;
+    final selectedSuspension =
+        suspensionFilter ?? _organizationSuspensionFilter;
+    return _matching(_organizations).where((raw) {
+      final organization = Map<String, dynamic>.from(raw);
+      final approved = organization['organization_approved'] == true;
+      final suspended = organization['organization_suspended'] == true;
+      final status =
+          organization['organization_review_status']?.toString() ?? 'pending';
+
+      if (selectedReview == 'unapproved' && approved) {
+        return false;
+      }
+      if (selectedReview == 'approved' && !approved) {
+        return false;
+      }
+      if (!{'all', 'approved', 'unapproved'}.contains(selectedReview) &&
+          status != selectedReview) {
+        return false;
+      }
+      if (selectedSuspension == 'active' && suspended) {
+        return false;
+      }
+      if (selectedSuspension == 'suspended' && !suspended) {
+        return false;
+      }
+      return true;
+    }).toList();
+  }
+
+  Widget _organizationCard(Map<String, dynamic> x) {
+    final id = x['user_id'].toString();
+    final approved = x['organization_approved'] == true;
+    final suspended = x['organization_suspended'] == true;
+    final reviewStatus =
+        x['organization_review_status']?.toString() ?? 'pending';
+    return Card(
+      color: _surface,
+      child: ListTile(
+        isThreeLine: true,
+        leading: CircleAvatar(
+          backgroundColor:
+              _darkMode ? const Color(0xFF43363D) : const Color(0xFFF6E9EE),
+          child: const Icon(Icons.apartment, color: _adminPrimary),
+        ),
+        title: Text(x['full_name'] ?? 'Organization',
+            style: TextStyle(color: _ink)),
+        subtitle: Text(
+          '${x['email']}\n${reviewStatus.replaceAll('_', ' ')} · ${suspended ? 'Suspended' : 'Active'} · ${x['warning_count'] ?? 0}/3 warnings${x['organization_review_reason'] == null ? '' : '\nReason: ${x['organization_review_reason']}'}${x['organization_suspension_reason'] == null ? '' : '\nSuspension: ${x['organization_suspension_reason']}'}',
+          style: TextStyle(color: _muted),
+        ),
+        trailing: PopupMenuButton<String>(
+          onSelected: (value) => value == 'warn'
+              ? _warn(id, organization: true)
+              : _organizationAction(id, value),
+          itemBuilder: (_) => [
+            if (!approved) ...[
+              const PopupMenuItem(value: 'approve', child: Text('Approve')),
+              const PopupMenuItem(
+                  value: 'changes_requested', child: Text('Request changes')),
+              const PopupMenuItem(
+                  value: 'information_requested',
+                  child: Text('Request more information')),
+              const PopupMenuItem(
+                  value: 'rejected', child: Text('Reject request')),
+            ],
+            if (approved && !suspended)
+              const PopupMenuItem(
+                  value: 'suspend', child: Text('Suspend organization')),
+            if (suspended)
+              const PopupMenuItem(
+                  value: 'revoke', child: Text('Revoke suspension')),
+            const PopupMenuItem(value: 'warn', child: Text('Give warning')),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _reportsPage() => _matching(_reports).isEmpty
@@ -806,58 +1121,487 @@ class _AdminScreenState extends State<AdminScreen> {
                             confirm:
                                 'Delete this post and its associated data?'))));
           });
-  Widget _usersPage() => _matching(_users).isEmpty
-      ? _empty('No user accounts found.')
-      : ListView.builder(
-          padding: const EdgeInsets.all(12),
-          itemCount: _matching(_users).length,
-          itemBuilder: (_, i) {
-            final x = Map<String, dynamic>.from(_matching(_users)[i]);
-            final id = x['user_id'];
-            final banned = x['is_banned'] == true;
-            return Card(
-                color: _surface,
-                child: ListTile(
-                    isThreeLine: true,
-                    leading: CircleAvatar(
-                        backgroundColor: banned
-                            ? (_darkMode
-                                ? const Color(0xFF4A3035)
-                                : const Color(0xFFFFEEEE))
-                            : (_darkMode
-                                ? const Color(0xFF43363D)
-                                : const Color(0xFFF6E9EE)),
-                        child: Icon(banned ? Icons.block : Icons.person_outline,
-                            color: banned
-                                ? const Color(0xFFE05B62)
-                                : _adminPrimary)),
-                    title: Text(x['full_name'] ?? 'User',
-                        style: TextStyle(color: _ink)),
-                    subtitle: Text(
-                        '${x['email']}\n${x['role']} · ${x['warning_count'] ?? 0}/3 warnings${banned ? ' · Banned' : ''}',
-                        style: TextStyle(color: _muted)),
-                    trailing: PopupMenuButton<String>(
-                        onSelected: (v) {
-                          if (v == 'ban') {
-                            _action('/admin/users/$id/ban',
-                                confirm: 'Ban this user?');
-                          }
-                          if (v == 'unban') _action('/admin/users/$id/unban');
-                          if (v == 'warn') {
-                            _warn(id.toString(), organization: false);
-                          }
+  Widget _usersPage() {
+    final users = _filteredUsers();
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(14),
+      children: [
+        _filterToolbar(
+          title: 'Users',
+          count: users.length,
+          activeCount: _activeUserFilterCount,
+          onPressed: () => _showFiltersDialog(organizations: false),
+        ),
+        const SizedBox(height: 12),
+        if (users.isEmpty)
+          Card(
+            color: _surface,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text('No users match these filters.',
+                  style: TextStyle(color: _muted)),
+            ),
+          )
+        else
+          for (final raw in users) _userCard(Map<String, dynamic>.from(raw)),
+      ],
+    );
+  }
+
+  int get _activeUserFilterCount => [
+        _userRoleFilter != 'all',
+        _userFacultyFilter != 'all',
+        _userVerificationFilter != 'all',
+        _userYearFilter != 'all',
+        _userWarningFilter != 'all',
+        _userBannedFilter != 'all',
+      ].where((active) => active).length;
+
+  int get _activeOrganizationFilterCount => [
+        _organizationReviewFilter != 'all',
+        _organizationSuspensionFilter != 'all',
+      ].where((active) => active).length;
+
+  Widget _filterToolbar({
+    required String title,
+    required int count,
+    required int activeCount,
+    required VoidCallback onPressed,
+  }) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: _adminCard(),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text('$count ${title.toLowerCase()} found',
+                  style: TextStyle(
+                      color: _ink, fontSize: 13, fontWeight: FontWeight.w600)),
+            ),
+            if (activeCount > 0) ...[
+              Text('$activeCount active',
+                  style: TextStyle(color: _muted, fontSize: 11)),
+              const SizedBox(width: 5),
+            ],
+            IconButton(
+              tooltip: 'Open filters',
+              onPressed: onPressed,
+              color: _adminPrimary,
+              icon: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.filter_list_rounded),
+                if (activeCount > 0) ...[
+                  const SizedBox(width: 4),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                        color: _adminPrimary,
+                        borderRadius: BorderRadius.circular(10)),
+                    child: Text('$activeCount',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ]),
+            ),
+          ],
+        ),
+      );
+
+  Map<String, String> get _facultyOptions {
+    final options = <String, String>{'all': 'Any faculty'};
+    final faculties = _users
+        .where((item) => item['role'] == 'student' && item['faculty'] != null)
+        .map((item) => item['faculty'].toString())
+        .where((faculty) => faculty.trim().isNotEmpty)
+        .toSet()
+        .toList()
+      ..sort();
+    for (final faculty in faculties) {
+      options[faculty] = faculty;
+    }
+    return options;
+  }
+
+  Future<void> _showFiltersDialog({required bool organizations}) async {
+    var role = _userRoleFilter;
+    var banned = _userBannedFilter;
+    var verification = _userVerificationFilter;
+    var faculty = _userFacultyFilter;
+    var year = _userYearFilter;
+    var warnings = _userWarningFilter;
+    var review = _organizationReviewFilter;
+    var suspension = _organizationSuspensionFilter;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final resultCount = organizations
+              ? _filteredOrganizations(
+                      reviewFilter: review, suspensionFilter: suspension)
+                  .length
+              : _filteredUsers(
+                  roleFilter: role,
+                  bannedFilter: banned,
+                  verificationFilter: verification,
+                  facultyFilter: faculty,
+                  yearFilter: year,
+                  warningFilter: warnings,
+                ).length;
+          final screen = MediaQuery.sizeOf(context);
+          return Dialog(
+            insetPadding:
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 22),
+            backgroundColor: _surface,
+            surfaceTintColor: Colors.transparent,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            child: SizedBox(
+              width: screen.width > 560 ? 520 : screen.width - 36,
+              height: screen.height * .84,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 14, 10, 8),
+                    child: Row(
+                      children: [
+                        Text('Filters',
+                            style: TextStyle(
+                                color: _ink,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700)),
+                        const Spacer(),
+                        TextButton(
+                          onPressed: () => setDialogState(() {
+                            role = 'all';
+                            banned = 'all';
+                            verification = 'all';
+                            faculty = 'all';
+                            year = 'all';
+                            warnings = 'all';
+                            review = 'all';
+                            suspension = 'all';
+                          }),
+                          child: const Text('Clear'),
+                        ),
+                        IconButton.filledTonal(
+                          tooltip: 'Close filters',
+                          onPressed: () => Navigator.pop(dialogContext),
+                          icon: const Icon(Icons.close_rounded, size: 18),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Divider(height: 1, color: _line),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+                      child: organizations
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _filterSection(
+                                  'Review status',
+                                  _filterChips(
+                                    const {
+                                      'all': 'All',
+                                      'unapproved': 'Unapproved',
+                                      'pending': 'Pending',
+                                      'changes_requested': 'Changes requested',
+                                      'information_requested':
+                                          'More information',
+                                      'rejected': 'Rejected',
+                                      'approved': 'Approved',
+                                    },
+                                    review,
+                                    (value) =>
+                                        setDialogState(() => review = value),
+                                  ),
+                                ),
+                                _filterSection(
+                                  'Access',
+                                  _filterChips(
+                                    const {
+                                      'all': 'Any status',
+                                      'active': 'Active',
+                                      'suspended': 'Suspended',
+                                    },
+                                    suspension,
+                                    (value) => setDialogState(
+                                        () => suspension = value),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _filterSection(
+                                  'User type',
+                                  _filterChips(
+                                    const {
+                                      'all': 'All',
+                                      'student': 'Student',
+                                      'organizer': 'Organizer',
+                                    },
+                                    role,
+                                    (value) =>
+                                        setDialogState(() => role = value),
+                                  ),
+                                ),
+                                _filterSection(
+                                  'Account status',
+                                  _filterChips(
+                                    const {
+                                      'all': 'Any',
+                                      'active': 'Not banned',
+                                      'banned': 'Banned',
+                                    },
+                                    banned,
+                                    (value) =>
+                                        setDialogState(() => banned = value),
+                                  ),
+                                ),
+                                _filterSection(
+                                  'Verification',
+                                  _filterChips(
+                                    const {
+                                      'all': 'Any',
+                                      'verified': 'Verified',
+                                      'unverified': 'Unverified',
+                                    },
+                                    verification,
+                                    (value) => setDialogState(
+                                        () => verification = value),
+                                  ),
+                                ),
+                                if (role == 'all' || role == 'student')
+                                  _filterSection(
+                                    'Faculty',
+                                    _filterChips(
+                                      _facultyOptions,
+                                      faculty,
+                                      (value) =>
+                                          setDialogState(() => faculty = value),
+                                    ),
+                                  ),
+                                if (role == 'all' || role == 'student')
+                                  _filterSection(
+                                    'Year of study',
+                                    _filterChips(
+                                      const {
+                                        'all': 'Any year',
+                                        '1': 'Year 1',
+                                        '2': 'Year 2',
+                                        '3': 'Year 3',
+                                        '4': 'Year 4',
+                                        '5': 'Year 5',
+                                        'unknown': 'Not set',
+                                      },
+                                      year,
+                                      (value) =>
+                                          setDialogState(() => year = value),
+                                    ),
+                                  ),
+                                _filterSection(
+                                  'Warnings',
+                                  _filterChips(
+                                    const {
+                                      'all': 'Any count',
+                                      '0': '0',
+                                      '1': '1',
+                                      '2': '2',
+                                      '3+': '3',
+                                    },
+                                    warnings,
+                                    (value) =>
+                                        setDialogState(() => warnings = value),
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
+                  ),
+                  Divider(height: 1, color: _line),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 16),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: _adminPrimary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            if (organizations) {
+                              _organizationReviewFilter = review;
+                              _organizationSuspensionFilter = suspension;
+                            } else {
+                              _userRoleFilter = role;
+                              _userBannedFilter = banned;
+                              _userVerificationFilter = verification;
+                              _userFacultyFilter = faculty;
+                              _userYearFilter = year;
+                              _userWarningFilter = warnings;
+                            }
+                          });
+                          Navigator.pop(dialogContext);
                         },
-                        itemBuilder: (_) => [
-                              if (!banned)
-                                const PopupMenuItem(
-                                    value: 'ban', child: Text('Ban user')),
-                              if (banned)
-                                const PopupMenuItem(
-                                    value: 'unban', child: Text('Unban user')),
-                              const PopupMenuItem(
-                                  value: 'warn', child: Text('Give warning'))
-                            ])));
-          });
+                        child: Text('Show $resultCount results'),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _filterSection(String title, List<Widget> chips) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title,
+                style: TextStyle(
+                    color: _ink, fontWeight: FontWeight.w700, fontSize: 13)),
+            Divider(height: 14, color: _line),
+            Wrap(spacing: 8, runSpacing: 8, children: chips),
+          ],
+        ),
+      );
+
+  List<Widget> _filterChips(
+    Map<String, String> options,
+    String selected,
+    ValueChanged<String> onSelected,
+  ) =>
+      [
+        for (final entry in options.entries)
+          ChoiceChip(
+            showCheckmark: false,
+            selected: selected == entry.key,
+            onSelected: (_) => onSelected(entry.key),
+            avatar: Icon(
+              selected == entry.key
+                  ? Icons.check_circle
+                  : Icons.circle_outlined,
+              size: 15,
+              color: selected == entry.key ? Colors.white : _muted,
+            ),
+            label: Text(entry.value),
+            labelStyle: TextStyle(
+                color: selected == entry.key ? Colors.white : _ink,
+                fontSize: 12),
+            backgroundColor: _field,
+            selectedColor: _adminPrimary,
+            side: BorderSide(color: _line),
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+          ),
+      ];
+
+  List<dynamic> _filteredUsers({
+    String? roleFilter,
+    String? bannedFilter,
+    String? verificationFilter,
+    String? facultyFilter,
+    String? yearFilter,
+    String? warningFilter,
+  }) {
+    final selectedRole = roleFilter ?? _userRoleFilter;
+    final selectedBanned = bannedFilter ?? _userBannedFilter;
+    final selectedVerification = verificationFilter ?? _userVerificationFilter;
+    final selectedFaculty = facultyFilter ?? _userFacultyFilter;
+    final selectedYear = yearFilter ?? _userYearFilter;
+    final selectedWarnings = warningFilter ?? _userWarningFilter;
+    return _matching(_users).where((raw) {
+      final user = Map<String, dynamic>.from(raw);
+      final role = user['role']?.toString() ?? '';
+      final banned = user['is_banned'] == true;
+      final verified = user['is_verified'] == true;
+      final faculty = user['faculty']?.toString() ?? '';
+      final year = user['year_of_study']?.toString();
+      final warnings = _number(user['warning_count']);
+
+      if (selectedRole != 'all' && role != selectedRole) return false;
+      if (selectedBanned == 'banned' && !banned) return false;
+      if (selectedBanned == 'active' && banned) return false;
+      if (selectedVerification == 'verified' && !verified) return false;
+      if (selectedVerification == 'unverified' && verified) return false;
+      if (selectedFaculty != 'all' && faculty != selectedFaculty) {
+        return false;
+      }
+      if (selectedYear == 'unknown' && year != null) return false;
+      if (selectedYear != 'all' &&
+          selectedYear != 'unknown' &&
+          year != selectedYear) {
+        return false;
+      }
+      if (selectedWarnings == '3+' && warnings < 3) return false;
+      if (selectedWarnings != 'all' &&
+          selectedWarnings != '3+' &&
+          warnings != int.tryParse(selectedWarnings)) {
+        return false;
+      }
+      return true;
+    }).toList();
+  }
+
+  Widget _userCard(Map<String, dynamic> user) {
+    final id = user['user_id'].toString();
+    final banned = user['is_banned'] == true;
+    final student = user['role'] == 'student';
+    final verification =
+        user['is_verified'] == true ? 'Verified' : 'Unverified';
+    final details = <String>[
+      user['role']?.toString() ?? 'User',
+      verification,
+      if (student && user['faculty'] != null) user['faculty'].toString(),
+      if (student && user['year_of_study'] != null)
+        'Year ${user['year_of_study']}',
+      '${user['warning_count'] ?? 0}/3 warnings',
+      if (banned) 'Banned · ${user['ban_reason'] ?? 'Reason not recorded'}',
+    ];
+    return Card(
+      color: _surface,
+      child: ListTile(
+        isThreeLine: true,
+        leading: CircleAvatar(
+          backgroundColor: banned
+              ? (_darkMode ? const Color(0xFF4A3035) : const Color(0xFFFFEEEE))
+              : (_darkMode ? const Color(0xFF43363D) : const Color(0xFFF6E9EE)),
+          child: Icon(banned ? Icons.block : Icons.person_outline,
+              color: banned ? const Color(0xFFE05B62) : _adminPrimary),
+        ),
+        title: Text(user['full_name'] ?? 'User', style: TextStyle(color: _ink)),
+        subtitle: Text('${user['email']}\n${details.join(' · ')}',
+            style: TextStyle(color: _muted)),
+        trailing: PopupMenuButton<String>(
+          onSelected: (value) {
+            if (value == 'ban') _banUser(id);
+            if (value == 'unban') _action('/admin/users/$id/unban');
+            if (value == 'warn') _warn(id, organization: false);
+          },
+          itemBuilder: (_) => [
+            if (!banned)
+              const PopupMenuItem(value: 'ban', child: Text('Ban user')),
+            if (banned)
+              const PopupMenuItem(value: 'unban', child: Text('Unban user')),
+            const PopupMenuItem(value: 'warn', child: Text('Give warning')),
+          ],
+        ),
+      ),
+    );
+  }
 
   List<dynamic> _matching(List<dynamic> source) {
     final query = _search.text.trim().toLowerCase();

@@ -159,6 +159,151 @@ class _AdminScreenState extends State<AdminScreen> {
     reason.dispose();
   }
 
+  Future<String?> _reasonDialog(String title, List<String> presets) async {
+    final reason = TextEditingController();
+    String? selectedPreset;
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(title),
+          content: SizedBox(
+            width: 440,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: reason,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: const InputDecoration(
+                    labelText: 'Reason (required)',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  initialValue: selectedPreset,
+                  decoration: const InputDecoration(
+                    labelText: 'Choose a common reason',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (final preset in presets)
+                      DropdownMenuItem(value: preset, child: Text(preset)),
+                    const DropdownMenuItem(
+                      value: 'Other / custom reason',
+                      child: Text('Other / custom reason'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    setDialogState(() => selectedPreset = value);
+                    if (value == null || value == 'Other / custom reason') {
+                      reason.clear();
+                    } else {
+                      reason.text = value;
+                      reason.selection = TextSelection.collapsed(
+                        offset: reason.text.length,
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, reason.text.trim()),
+              child: const Text('Continue'),
+            ),
+          ],
+        ),
+      ),
+    );
+    reason.dispose();
+    if (result == null) return null;
+    if (result.trim().length < 3) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Enter a reason of at least 3 characters.')),
+        );
+      }
+      return null;
+    }
+    return result.trim();
+  }
+
+  Future<void> _organizationAction(String id, String action) async {
+    if (action == 'approve') {
+      await _action('/admin/organizations/$id/approve');
+      return;
+    }
+    if (action == 'suspend') {
+      final reason = await _reasonDialog('Suspend organization', const [
+        'Policy violation',
+        'Safety concern',
+        'Misleading organization information',
+        'Repeated community reports',
+      ]);
+      if (reason != null) {
+        await _action('/admin/organizations/$id/suspend',
+            data: {'reason': reason});
+      }
+      return;
+    }
+    if (action == 'revoke') {
+      await _action('/admin/organizations/$id/revoke-suspension');
+      return;
+    }
+
+    final titles = {
+      'rejected': 'Reject organization request',
+      'changes_requested': 'Request changes',
+      'information_requested': 'Request more information',
+    };
+    final presets = action == 'rejected'
+        ? const [
+            'Organization is not eligible',
+            'Unable to verify organization identity',
+            'Application does not meet platform requirements',
+          ]
+        : action == 'changes_requested'
+            ? const [
+                'Organization details are incomplete',
+                'Please update the organization description',
+                'Please provide clearer supporting documents',
+              ]
+            : const [
+                'Please provide official contact information',
+                'Please provide proof of organization identity',
+                'Please clarify the organization purpose',
+              ];
+    final reason = await _reasonDialog(titles[action]!, presets);
+    if (reason != null) {
+      await _action(
+        '/admin/organizations/$id/review',
+        data: {'status': action, 'reason': reason},
+      );
+    }
+  }
+
+  Future<void> _banUser(String id) async {
+    final reason = await _reasonDialog('Ban user', const [
+      'Repeated community guideline violations',
+      'Spam or abusive behavior',
+      'Impersonation or fraudulent activity',
+      'Safety concern',
+    ]);
+    if (reason != null) {
+      await _action('/admin/users/$id/ban', data: {'reason': reason});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
@@ -403,7 +548,16 @@ class _AdminScreenState extends State<AdminScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
             child: Row(children: [
-              Icon(icons[index], color: Colors.white, size: 19),
+              Container(
+                width: 30,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .13),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icons[index], color: Colors.white, size: 18),
+              ),
               const SizedBox(width: 12),
               Expanded(
                   child: Text(labels[index],
@@ -529,7 +683,87 @@ class _AdminScreenState extends State<AdminScreen> {
             Expanded(child: moderation)
           ]);
         }),
+        const SizedBox(height: 16),
+        _unapprovedOrganizationsPanel(),
       ],
+    );
+  }
+
+  Widget _unapprovedOrganizationsPanel() {
+    final pending = _organizations
+        .where((item) => item['organization_approved'] != true)
+        .toList();
+    return _panel(
+      'Unapproved organizations',
+      'Review new organization requests and follow-ups.',
+      [
+        if (pending.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Text('There are no unapproved organizations.',
+                style: TextStyle(color: _muted, fontSize: 12)),
+          )
+        else
+          for (final raw in pending) _pendingOrganizationRow(raw),
+      ],
+    );
+  }
+
+  Widget _pendingOrganizationRow(dynamic raw) {
+    final item = Map<String, dynamic>.from(raw);
+    final id = item['user_id'].toString();
+    final status = item['organization_review_status']?.toString() ?? 'pending';
+    final reason = item['organization_review_reason']?.toString();
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color:
+                  _darkMode ? const Color(0xFF43363D) : const Color(0xFFF6E9EE),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: const Icon(Icons.apartment_outlined,
+                color: _adminPrimary, size: 19),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(item['full_name']?.toString() ?? 'Organization',
+                    style: TextStyle(
+                        color: _ink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(
+                  '${item['email'] ?? ''} · ${status.replaceAll('_', ' ')}${reason == null || reason.isEmpty ? '' : ' · $reason'}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: _muted, fontSize: 10),
+                ),
+              ],
+            ),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Review organization',
+            onSelected: (action) => _organizationAction(id, action),
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'approve', child: Text('Approve')),
+              PopupMenuItem(
+                  value: 'changes_requested', child: Text('Request changes')),
+              PopupMenuItem(
+                  value: 'information_requested',
+                  child: Text('Request more information')),
+              PopupMenuItem(value: 'rejected', child: Text('Reject request')),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -696,6 +930,8 @@ class _AdminScreenState extends State<AdminScreen> {
               final id = x['user_id'];
               final approved = x['organization_approved'] == true;
               final suspended = x['organization_suspended'] == true;
+              final reviewStatus =
+                  x['organization_review_status']?.toString() ?? 'pending';
               return Card(
                   color: _surface,
                   child: ListTile(
@@ -708,39 +944,36 @@ class _AdminScreenState extends State<AdminScreen> {
                     title: Text(x['full_name'] ?? 'Organization',
                         style: TextStyle(color: _ink)),
                     subtitle: Text(
-                        '${x['email']}\n${approved ? 'Approved' : 'Pending approval'} · ${suspended ? 'Suspended' : 'Active'} · ${x['warning_count'] ?? 0}/3 warnings',
+                        '${x['email']}\n${reviewStatus.replaceAll('_', ' ')} · ${suspended ? 'Suspended' : 'Active'} · ${x['warning_count'] ?? 0}/3 warnings${x['organization_review_reason'] == null ? '' : '\nReason: ${x['organization_review_reason']}'}${x['organization_suspension_reason'] == null ? '' : '\nSuspension: ${x['organization_suspension_reason']}'}',
                         style: TextStyle(color: _muted)),
                     trailing: PopupMenuButton<String>(
-                        onSelected: (v) {
-                          if (v == 'approve') {
-                            _action('/admin/organizations/$id/approve');
-                          }
-                          if (v == 'suspend') {
-                            _action('/admin/organizations/$id/suspend',
-                                confirm: 'Suspend this organization?');
-                          }
-                          if (v == 'revoke') {
-                            _action(
-                                '/admin/organizations/$id/revoke-suspension');
-                          }
-                          if (v == 'warn') {
-                            _warn(id.toString(), organization: true);
-                          }
-                        },
+                        onSelected: (v) => v == 'warn'
+                            ? _warn(id.toString(), organization: true)
+                            : _organizationAction(id.toString(), v),
                         itemBuilder: (_) => [
-                              if (!approved)
+                              if (!approved) ...[
                                 const PopupMenuItem(
-                                    value: 'approve',
-                                    child: Text('Approve organization')),
-                              if (!suspended)
+                                    value: 'approve', child: Text('Approve')),
                                 const PopupMenuItem(
-                                    value: 'suspend', child: Text('Suspend')),
+                                    value: 'changes_requested',
+                                    child: Text('Request changes')),
+                                const PopupMenuItem(
+                                    value: 'information_requested',
+                                    child: Text('Request more information')),
+                                const PopupMenuItem(
+                                    value: 'rejected',
+                                    child: Text('Reject request')),
+                              ],
+                              if (approved && !suspended)
+                                const PopupMenuItem(
+                                    value: 'suspend',
+                                    child: Text('Suspend organization')),
                               if (suspended)
                                 const PopupMenuItem(
                                     value: 'revoke',
                                     child: Text('Revoke suspension')),
                               const PopupMenuItem(
-                                  value: 'warn', child: Text('Give warning'))
+                                  value: 'warn', child: Text('Give warning')),
                             ]),
                   ));
             },
@@ -834,13 +1067,12 @@ class _AdminScreenState extends State<AdminScreen> {
                     title: Text(x['full_name'] ?? 'User',
                         style: TextStyle(color: _ink)),
                     subtitle: Text(
-                        '${x['email']}\n${x['role']} · ${x['warning_count'] ?? 0}/3 warnings${banned ? ' · Banned' : ''}',
+                        '${x['email']}\n${x['role']} · ${x['warning_count'] ?? 0}/3 warnings${banned ? ' · Banned · ${x['ban_reason'] ?? 'Reason not recorded'}' : ''}',
                         style: TextStyle(color: _muted)),
                     trailing: PopupMenuButton<String>(
                         onSelected: (v) {
                           if (v == 'ban') {
-                            _action('/admin/users/$id/ban',
-                                confirm: 'Ban this user?');
+                            _banUser(id.toString());
                           }
                           if (v == 'unban') _action('/admin/users/$id/unban');
                           if (v == 'warn') {

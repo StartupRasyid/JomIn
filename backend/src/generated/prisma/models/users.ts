@@ -41,8 +41,12 @@ export type UsersMinAggregateOutputType = {
   email: string | null
   is_verified: boolean | null
   is_banned: boolean | null
+  ban_reason: string | null
   organization_approved: boolean | null
   organization_suspended: boolean | null
+  organization_review_status: string | null
+  organization_review_reason: string | null
+  organization_suspension_reason: string | null
   warning_count: number | null
   password_hash: string | null
   full_name: string | null
@@ -59,8 +63,12 @@ export type UsersMaxAggregateOutputType = {
   email: string | null
   is_verified: boolean | null
   is_banned: boolean | null
+  ban_reason: string | null
   organization_approved: boolean | null
   organization_suspended: boolean | null
+  organization_review_status: string | null
+  organization_review_reason: string | null
+  organization_suspension_reason: string | null
   warning_count: number | null
   password_hash: string | null
   full_name: string | null
@@ -77,8 +85,12 @@ export type UsersCountAggregateOutputType = {
   email: number
   is_verified: number
   is_banned: number
+  ban_reason: number
   organization_approved: number
   organization_suspended: number
+  organization_review_status: number
+  organization_review_reason: number
+  organization_suspension_reason: number
   warning_count: number
   password_hash: number
   full_name: number
@@ -107,8 +119,12 @@ export type UsersMinAggregateInputType = {
   email?: true
   is_verified?: true
   is_banned?: true
+  ban_reason?: true
   organization_approved?: true
   organization_suspended?: true
+  organization_review_status?: true
+  organization_review_reason?: true
+  organization_suspension_reason?: true
   warning_count?: true
   password_hash?: true
   full_name?: true
@@ -125,8 +141,12 @@ export type UsersMaxAggregateInputType = {
   email?: true
   is_verified?: true
   is_banned?: true
+  ban_reason?: true
   organization_approved?: true
   organization_suspended?: true
+  organization_review_status?: true
+  organization_review_reason?: true
+  organization_suspension_reason?: true
   warning_count?: true
   password_hash?: true
   full_name?: true
@@ -143,8 +163,12 @@ export type UsersCountAggregateInputType = {
   email?: true
   is_verified?: true
   is_banned?: true
+  ban_reason?: true
   organization_approved?: true
   organization_suspended?: true
+  organization_review_status?: true
+  organization_review_reason?: true
+  organization_suspension_reason?: true
   warning_count?: true
   password_hash?: true
   full_name?: true
@@ -248,8 +272,12 @@ export type UsersGroupByOutputType = {
   email: string
   is_verified: boolean
   is_banned: boolean
+  ban_reason: string | null
   organization_approved: boolean
   organization_suspended: boolean
+  organization_review_status: string
+  organization_review_reason: string | null
+  organization_suspension_reason: string | null
   warning_count: number
   password_hash: string
   full_name: string
@@ -289,8 +317,12 @@ export type usersWhereInput = {
   email?: Prisma.StringFilter<"users"> | string
   is_verified?: Prisma.BoolFilter<"users"> | boolean
   is_banned?: Prisma.BoolFilter<"users"> | boolean
+  ban_reason?: Prisma.StringNullableFilter<"users"> | string | null
   organization_approved?: Prisma.BoolFilter<"users"> | boolean
   organization_suspended?: Prisma.BoolFilter<"users"> | boolean
+  organization_review_status?: Prisma.StringFilter<"users"> | string
+  organization_review_reason?: Prisma.StringNullableFilter<"users"> | string | null
+  organization_suspension_reason?: Prisma.StringNullableFilter<"users"> | string | null
   warning_count?: Prisma.IntFilter<"users"> | number
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
@@ -321,8 +353,12 @@ export type usersOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
   is_banned?: Prisma.SortOrder
+  ban_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   organization_approved?: Prisma.SortOrder
   organization_suspended?: Prisma.SortOrder
+  organization_review_status?: Prisma.SortOrder
+  organization_review_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  organization_suspension_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
@@ -356,8 +392,12 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   is_verified?: Prisma.BoolFilter<"users"> | boolean
   is_banned?: Prisma.BoolFilter<"users"> | boolean
+  ban_reason?: Prisma.StringNullableFilter<"users"> | string | null
   organization_approved?: Prisma.BoolFilter<"users"> | boolean
   organization_suspended?: Prisma.BoolFilter<"users"> | boolean
+  organization_review_status?: Prisma.StringFilter<"users"> | string
+  organization_review_reason?: Prisma.StringNullableFilter<"users"> | string | null
+  organization_suspension_reason?: Prisma.StringNullableFilter<"users"> | string | null
   warning_count?: Prisma.IntFilter<"users"> | number
   password_hash?: Prisma.StringFilter<"users"> | string
   full_name?: Prisma.StringFilter<"users"> | string
@@ -388,8 +428,12 @@ export type usersOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
   is_banned?: Prisma.SortOrder
+  ban_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   organization_approved?: Prisma.SortOrder
   organization_suspended?: Prisma.SortOrder
+  organization_review_status?: Prisma.SortOrder
+  organization_review_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  organization_suspension_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
@@ -414,8 +458,12 @@ export type usersScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   is_verified?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   is_banned?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  ban_reason?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   organization_approved?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   organization_suspended?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  organization_review_status?: Prisma.StringWithAggregatesFilter<"users"> | string
+  organization_review_reason?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  organization_suspension_reason?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   warning_count?: Prisma.IntWithAggregatesFilter<"users"> | number
   password_hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   full_name?: Prisma.StringWithAggregatesFilter<"users"> | string
@@ -432,8 +480,12 @@ export type usersCreateInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -464,8 +516,12 @@ export type usersUncheckedCreateInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -496,8 +552,12 @@ export type usersUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -528,8 +588,12 @@ export type usersUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -560,8 +624,12 @@ export type usersCreateManyInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -578,8 +646,12 @@ export type usersUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -596,8 +668,12 @@ export type usersUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -624,8 +700,12 @@ export type usersCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
   is_banned?: Prisma.SortOrder
+  ban_reason?: Prisma.SortOrder
   organization_approved?: Prisma.SortOrder
   organization_suspended?: Prisma.SortOrder
+  organization_review_status?: Prisma.SortOrder
+  organization_review_reason?: Prisma.SortOrder
+  organization_suspension_reason?: Prisma.SortOrder
   warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
@@ -647,8 +727,12 @@ export type usersMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
   is_banned?: Prisma.SortOrder
+  ban_reason?: Prisma.SortOrder
   organization_approved?: Prisma.SortOrder
   organization_suspended?: Prisma.SortOrder
+  organization_review_status?: Prisma.SortOrder
+  organization_review_reason?: Prisma.SortOrder
+  organization_suspension_reason?: Prisma.SortOrder
   warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
@@ -665,8 +749,12 @@ export type usersMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   is_verified?: Prisma.SortOrder
   is_banned?: Prisma.SortOrder
+  ban_reason?: Prisma.SortOrder
   organization_approved?: Prisma.SortOrder
   organization_suspended?: Prisma.SortOrder
+  organization_review_status?: Prisma.SortOrder
+  organization_review_reason?: Prisma.SortOrder
+  organization_suspension_reason?: Prisma.SortOrder
   warning_count?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
@@ -904,8 +992,12 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -935,8 +1027,12 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -982,8 +1078,12 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1013,8 +1113,12 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1044,8 +1148,12 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1075,8 +1183,12 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1122,8 +1234,12 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1153,8 +1269,12 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1184,8 +1304,12 @@ export type usersCreateWithoutEvent_analytics_logsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1215,8 +1339,12 @@ export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1262,8 +1390,12 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1293,8 +1425,12 @@ export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1324,8 +1460,12 @@ export type usersCreateWithoutEvent_commentsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1355,8 +1495,12 @@ export type usersUncheckedCreateWithoutEvent_commentsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1402,8 +1546,12 @@ export type usersUpdateWithoutEvent_commentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1433,8 +1581,12 @@ export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1464,8 +1616,12 @@ export type usersCreateWithoutEvent_likesInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1495,8 +1651,12 @@ export type usersUncheckedCreateWithoutEvent_likesInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1542,8 +1702,12 @@ export type usersUpdateWithoutEvent_likesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1573,8 +1737,12 @@ export type usersUncheckedUpdateWithoutEvent_likesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1604,8 +1772,12 @@ export type usersCreateWithoutEvent_wishlistsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1635,8 +1807,12 @@ export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1682,8 +1858,12 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1713,8 +1893,12 @@ export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1744,8 +1928,12 @@ export type usersCreateWithoutEventsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1775,8 +1963,12 @@ export type usersUncheckedCreateWithoutEventsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1822,8 +2014,12 @@ export type usersUpdateWithoutEventsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1853,8 +2049,12 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1884,8 +2084,12 @@ export type usersCreateWithoutStudent_interestsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1915,8 +2119,12 @@ export type usersUncheckedCreateWithoutStudent_interestsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -1962,8 +2170,12 @@ export type usersUpdateWithoutStudent_interestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1993,8 +2205,12 @@ export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2024,8 +2240,12 @@ export type usersCreateWithoutStudent_profilesInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2055,8 +2275,12 @@ export type usersUncheckedCreateWithoutStudent_profilesInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2102,8 +2326,12 @@ export type usersUpdateWithoutStudent_profilesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2133,8 +2361,12 @@ export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2164,8 +2396,12 @@ export type usersCreateWithoutSubmitted_reportsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2195,8 +2431,12 @@ export type usersUncheckedCreateWithoutSubmitted_reportsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2231,8 +2471,12 @@ export type usersCreateWithoutReviewed_reportsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2262,8 +2506,12 @@ export type usersUncheckedCreateWithoutReviewed_reportsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2309,8 +2557,12 @@ export type usersUpdateWithoutSubmitted_reportsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2340,8 +2592,12 @@ export type usersUncheckedUpdateWithoutSubmitted_reportsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2382,8 +2638,12 @@ export type usersUpdateWithoutReviewed_reportsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2413,8 +2673,12 @@ export type usersUncheckedUpdateWithoutReviewed_reportsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2444,8 +2708,12 @@ export type usersCreateWithoutReceived_warningsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2475,8 +2743,12 @@ export type usersUncheckedCreateWithoutReceived_warningsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2511,8 +2783,12 @@ export type usersCreateWithoutIssued_warningsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2542,8 +2818,12 @@ export type usersUncheckedCreateWithoutIssued_warningsInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2589,8 +2869,12 @@ export type usersUpdateWithoutReceived_warningsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2620,8 +2904,12 @@ export type usersUncheckedUpdateWithoutReceived_warningsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2662,8 +2950,12 @@ export type usersUpdateWithoutIssued_warningsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2693,8 +2985,12 @@ export type usersUncheckedUpdateWithoutIssued_warningsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2724,8 +3020,12 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2755,8 +3055,12 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   email: string
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: string | null
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
   warning_count?: number
   password_hash: string
   full_name: string
@@ -2802,8 +3106,12 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2833,8 +3141,12 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   warning_count?: Prisma.IntFieldUpdateOperationsInput | number
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3003,8 +3315,12 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   email?: boolean
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: boolean
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: boolean
+  organization_review_reason?: boolean
+  organization_suspension_reason?: boolean
   warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
@@ -3036,8 +3352,12 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: boolean
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: boolean
+  organization_review_reason?: boolean
+  organization_suspension_reason?: boolean
   warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
@@ -3054,8 +3374,12 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: boolean
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: boolean
+  organization_review_reason?: boolean
+  organization_suspension_reason?: boolean
   warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
@@ -3072,8 +3396,12 @@ export type usersSelectScalar = {
   email?: boolean
   is_verified?: boolean
   is_banned?: boolean
+  ban_reason?: boolean
   organization_approved?: boolean
   organization_suspended?: boolean
+  organization_review_status?: boolean
+  organization_review_reason?: boolean
+  organization_suspension_reason?: boolean
   warning_count?: boolean
   password_hash?: boolean
   full_name?: boolean
@@ -3085,7 +3413,7 @@ export type usersSelectScalar = {
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "is_banned" | "organization_approved" | "organization_suspended" | "warning_count" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "avatar_url" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"user_id" | "email" | "is_verified" | "is_banned" | "ban_reason" | "organization_approved" | "organization_suspended" | "organization_review_status" | "organization_review_reason" | "organization_suspension_reason" | "warning_count" | "password_hash" | "full_name" | "role" | "faculty" | "year_of_study" | "avatar_url" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ai_chat_sessions?: boolean | Prisma.users$ai_chat_sessionsArgs<ExtArgs>
   committee_applications?: boolean | Prisma.users$committee_applicationsArgs<ExtArgs>
@@ -3129,8 +3457,12 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     email: string
     is_verified: boolean
     is_banned: boolean
+    ban_reason: string | null
     organization_approved: boolean
     organization_suspended: boolean
+    organization_review_status: string
+    organization_review_reason: string | null
+    organization_suspension_reason: string | null
     warning_count: number
     password_hash: string
     full_name: string
@@ -3581,8 +3913,12 @@ export interface usersFieldRefs {
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly is_verified: Prisma.FieldRef<"users", 'Boolean'>
   readonly is_banned: Prisma.FieldRef<"users", 'Boolean'>
+  readonly ban_reason: Prisma.FieldRef<"users", 'String'>
   readonly organization_approved: Prisma.FieldRef<"users", 'Boolean'>
   readonly organization_suspended: Prisma.FieldRef<"users", 'Boolean'>
+  readonly organization_review_status: Prisma.FieldRef<"users", 'String'>
+  readonly organization_review_reason: Prisma.FieldRef<"users", 'String'>
+  readonly organization_suspension_reason: Prisma.FieldRef<"users", 'String'>
   readonly warning_count: Prisma.FieldRef<"users", 'Int'>
   readonly password_hash: Prisma.FieldRef<"users", 'String'>
   readonly full_name: Prisma.FieldRef<"users", 'String'>

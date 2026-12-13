@@ -188,35 +188,39 @@ model student_profiles {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model users {
-  user_id                String                   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  email                  String                   @unique @db.VarChar(255)
-  is_verified            Boolean                  @default(false)
-  is_banned              Boolean                  @default(false)
-  organization_approved  Boolean                  @default(false)
-  organization_suspended Boolean                  @default(false)
-  warning_count          Int                      @default(0)
-  password_hash          String                   @db.VarChar(255)
-  full_name              String                   @db.VarChar(100)
-  role                   user_role?               @default(student)
-  faculty                String?                  @db.VarChar(100)
-  year_of_study          Int?
-  avatar_url             String?                  @db.VarChar(500)
-  created_at             DateTime?                @default(now()) @db.Timestamptz(6)
-  updated_at             DateTime?                @default(now()) @db.Timestamptz(6)
-  ai_chat_sessions       ai_chat_sessions[]
-  committee_applications committee_applications[]
-  event_analytics_logs   event_analytics_logs[]
-  event_comments         event_comments[]
-  event_likes            event_likes[]
-  event_wishlists        event_wishlists[]
-  events                 events[]
-  student_interests      student_interests[]
-  student_profiles       student_profiles?
-  email_verification_tokens email_verification_tokens[]
-  submitted_reports      reports[]                @relation("reporter")
-  reviewed_reports       reports[]                @relation("reviewer")
-  received_warnings      admin_warnings[]         @relation("warning_target")
-  issued_warnings        admin_warnings[]         @relation("warning_issuer")
+  user_id                        String                      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  email                          String                      @unique @db.VarChar(255)
+  is_verified                    Boolean                     @default(false)
+  is_banned                      Boolean                     @default(false)
+  ban_reason                     String?
+  organization_approved          Boolean                     @default(false)
+  organization_suspended         Boolean                     @default(false)
+  organization_review_status     String                      @default("pending") @db.VarChar(30)
+  organization_review_reason     String?
+  organization_suspension_reason String?
+  warning_count                  Int                         @default(0)
+  password_hash                  String                      @db.VarChar(255)
+  full_name                      String                      @db.VarChar(100)
+  role                           user_role?                  @default(student)
+  faculty                        String?                     @db.VarChar(100)
+  year_of_study                  Int?
+  avatar_url                     String?                     @db.VarChar(500)
+  created_at                     DateTime?                   @default(now()) @db.Timestamptz(6)
+  updated_at                     DateTime?                   @default(now()) @db.Timestamptz(6)
+  ai_chat_sessions               ai_chat_sessions[]
+  committee_applications         committee_applications[]
+  event_analytics_logs           event_analytics_logs[]
+  event_comments                 event_comments[]
+  event_likes                    event_likes[]
+  event_wishlists                event_wishlists[]
+  events                         events[]
+  student_interests              student_interests[]
+  student_profiles               student_profiles?
+  email_verification_tokens      email_verification_tokens[]
+  submitted_reports              reports[]                   @relation("reporter")
+  reviewed_reports               reports[]                   @relation("reviewer")
+  received_warnings              admin_warnings[]            @relation("warning_target")
+  issued_warnings                admin_warnings[]            @relation("warning_issuer")
 }
 
 model reports {
@@ -231,6 +235,7 @@ model reports {
   reporter    users     @relation("reporter", fields: [reporter_id], references: [user_id], onDelete: Cascade)
   reviewer    users?    @relation("reviewer", fields: [reviewer_id], references: [user_id], onDelete: SetNull)
   event       events?   @relation(fields: [event_id], references: [event_id], onDelete: SetNull)
+
   @@index([status, created_at])
 }
 
@@ -242,6 +247,7 @@ model admin_warnings {
   created_at DateTime @default(now()) @db.Timestamptz(6)
   target     users    @relation("warning_target", fields: [target_id], references: [user_id], onDelete: Cascade)
   issuer     users    @relation("warning_issuer", fields: [issuer_id], references: [user_id], onDelete: Cascade)
+
   @@index([target_id, created_at])
 }
 

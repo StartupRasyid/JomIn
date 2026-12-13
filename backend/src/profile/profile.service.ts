@@ -17,6 +17,14 @@ const AVATAR_TYPES: Record<string, string> = {
   'image/webp': '.webp',
 };
 
+type ActivityItem = {
+  type: 'like' | 'save' | 'comment';
+  eventId: string;
+  eventTitle: string;
+  content: string | null;
+  createdAt: Date | null;
+};
+
 @Injectable()
 export class ProfileService {
   private readonly supabase: SupabaseClient;
@@ -33,6 +41,14 @@ export class ProfileService {
   }
 
   async getMyProfile(userId: string) {
+    const recent = {
+      orderBy: { created_at: 'desc' },
+      take: 5,
+    } as const;
+    const eventInfo = {
+      events: { select: { event_id: true, title: true } },
+    } as const;
+
     const user = await this.prisma.users.findUnique({
       where: { user_id: userId },
       select: {
@@ -52,12 +68,68 @@ export class ProfileService {
             media_type: true,
           },
         },
+        student_interests: {
+          select: { interests: { select: { interest_id: true, name: true } } },
+        },
+        event_likes: {
+          ...recent,
+          select: { created_at: true, ...eventInfo },
+        },
+        event_wishlists: {
+          ...recent,
+          select: { created_at: true, ...eventInfo },
+        },
+        event_comments: {
+          ...recent,
+          select: {
+            comment_id: true,
+            content: true,
+            created_at: true,
+            ...eventInfo,
+          },
+        },
+        _count: {
+          select: {
+            event_likes: true,
+            event_wishlists: true,
+            event_comments: true,
+          },
+        },
       },
     });
 
     if (!user) {
       throw new NotFoundException('User not found');
     }
+
+    const activity: ActivityItem[] = [
+      ...user.event_likes.map((l) => ({
+        type: 'like' as const,
+        eventId: l.events.event_id,
+        eventTitle: l.events.title,
+        content: null,
+        createdAt: l.created_at,
+      })),
+      ...user.event_wishlists.map((w) => ({
+        type: 'save' as const,
+        eventId: w.events.event_id,
+        eventTitle: w.events.title,
+        content: null,
+        createdAt: w.created_at,
+      })),
+      ...user.event_comments.map((c) => ({
+        type: 'comment' as const,
+        eventId: c.events.event_id,
+        eventTitle: c.events.title,
+        content: c.content,
+        createdAt: c.created_at,
+      })),
+    ]
+      .sort(
+        (a, b) =>
+          (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0),
+      )
+      .slice(0, 5);
 
     return {
       userId: user.user_id,
@@ -70,6 +142,21 @@ export class ProfileService {
       postCount: user.events.length,
       followersCount: 0,
       followingCount: 0,
+      savedCount: user._count.event_wishlists,
+      likedCount: user._count.event_likes,
+      commentCount: user._count.event_comments,
+      interests: user.student_interests.map((si) => ({
+        interestId: si.interests.interest_id,
+        name: si.interests.name,
+      })),
+      recentActivity: activity,
+      latestComments: user.event_comments.slice(0, 3).map((c) => ({
+        commentId: c.comment_id,
+        eventId: c.events.event_id,
+        eventTitle: c.events.title,
+        content: c.content,
+        createdAt: c.created_at,
+      })),
       posts: user.events.map((e) => ({
         eventId: e.event_id,
         title: e.title,

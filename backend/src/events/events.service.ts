@@ -29,6 +29,7 @@ export class EventsService {
     start_time: true,
     end_time: true,
     created_at: true,
+    organizer_id: true,
     users: { select: { full_name: true } },
     event_stickers: {
       where: { type: sticker_type.registration_link },
@@ -141,6 +142,7 @@ export class EventsService {
     start_time: Date;
     end_time: Date;
     created_at: Date | null;
+    organizer_id: string;
     users: { full_name: string };
     event_stickers: { label: string; target_url: string | null }[];
     _count: { event_likes: number; event_comments: number };
@@ -155,6 +157,7 @@ export class EventsService {
       startTime: post.start_time,
       endTime: post.end_time,
       createdAt: post.created_at,
+      organizerId: post.organizer_id,
       organizerName: post.users.full_name,
       registration: post.event_stickers[0]
         ? {

@@ -245,6 +245,7 @@ export type eventsWhereInput = {
   event_likes?: Prisma.Event_likesListRelationFilter
   event_stickers?: Prisma.Event_stickersListRelationFilter
   event_wishlists?: Prisma.Event_wishlistsListRelationFilter
+  reports?: Prisma.ReportsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
 
@@ -268,6 +269,7 @@ export type eventsOrderByWithRelationInput = {
   event_likes?: Prisma.event_likesOrderByRelationAggregateInput
   event_stickers?: Prisma.event_stickersOrderByRelationAggregateInput
   event_wishlists?: Prisma.event_wishlistsOrderByRelationAggregateInput
+  reports?: Prisma.reportsOrderByRelationAggregateInput
   users?: Prisma.usersOrderByWithRelationInput
 }
 
@@ -294,6 +296,7 @@ export type eventsWhereUniqueInput = Prisma.AtLeast<{
   event_likes?: Prisma.Event_likesListRelationFilter
   event_stickers?: Prisma.Event_stickersListRelationFilter
   event_wishlists?: Prisma.Event_wishlistsListRelationFilter
+  reports?: Prisma.ReportsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "event_id">
 
@@ -352,6 +355,7 @@ export type eventsCreateInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -375,6 +379,7 @@ export type eventsUncheckedCreateInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsUpdateInput = {
@@ -396,6 +401,7 @@ export type eventsUpdateInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -419,6 +425,7 @@ export type eventsUncheckedUpdateInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateManyInput = {
@@ -523,6 +530,11 @@ export type EventsListRelationFilter = {
 
 export type eventsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type EventsNullableScalarRelationFilter = {
+  is?: Prisma.eventsWhereInput | null
+  isNot?: Prisma.eventsWhereInput | null
 }
 
 export type eventsCreateNestedOneWithoutCommittee_openingsInput = {
@@ -673,6 +685,22 @@ export type eventsUncheckedUpdateManyWithoutUsersNestedInput = {
   deleteMany?: Prisma.eventsScalarWhereInput | Prisma.eventsScalarWhereInput[]
 }
 
+export type eventsCreateNestedOneWithoutReportsInput = {
+  create?: Prisma.XOR<Prisma.eventsCreateWithoutReportsInput, Prisma.eventsUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.eventsCreateOrConnectWithoutReportsInput
+  connect?: Prisma.eventsWhereUniqueInput
+}
+
+export type eventsUpdateOneWithoutReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.eventsCreateWithoutReportsInput, Prisma.eventsUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.eventsCreateOrConnectWithoutReportsInput
+  upsert?: Prisma.eventsUpsertWithoutReportsInput
+  disconnect?: Prisma.eventsWhereInput | boolean
+  delete?: Prisma.eventsWhereInput | boolean
+  connect?: Prisma.eventsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.eventsUpdateToOneWithWhereWithoutReportsInput, Prisma.eventsUpdateWithoutReportsInput>, Prisma.eventsUncheckedUpdateWithoutReportsInput>
+}
+
 export type eventsCreateWithoutCommittee_openingsInput = {
   event_id?: string
   title: string
@@ -691,6 +719,7 @@ export type eventsCreateWithoutCommittee_openingsInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -713,6 +742,7 @@ export type eventsUncheckedCreateWithoutCommittee_openingsInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutCommittee_openingsInput = {
@@ -749,6 +779,7 @@ export type eventsUpdateWithoutCommittee_openingsInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -771,6 +802,7 @@ export type eventsUncheckedUpdateWithoutCommittee_openingsInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_analytics_logsInput = {
@@ -791,6 +823,7 @@ export type eventsCreateWithoutEvent_analytics_logsInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -813,6 +846,7 @@ export type eventsUncheckedCreateWithoutEvent_analytics_logsInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_analytics_logsInput = {
@@ -849,6 +883,7 @@ export type eventsUpdateWithoutEvent_analytics_logsInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -871,6 +906,7 @@ export type eventsUncheckedUpdateWithoutEvent_analytics_logsInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_commentsInput = {
@@ -891,6 +927,7 @@ export type eventsCreateWithoutEvent_commentsInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -913,6 +950,7 @@ export type eventsUncheckedCreateWithoutEvent_commentsInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_commentsInput = {
@@ -949,6 +987,7 @@ export type eventsUpdateWithoutEvent_commentsInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -971,6 +1010,7 @@ export type eventsUncheckedUpdateWithoutEvent_commentsInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_interestsInput = {
@@ -991,6 +1031,7 @@ export type eventsCreateWithoutEvent_interestsInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -1013,6 +1054,7 @@ export type eventsUncheckedCreateWithoutEvent_interestsInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_interestsInput = {
@@ -1049,6 +1091,7 @@ export type eventsUpdateWithoutEvent_interestsInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -1071,6 +1114,7 @@ export type eventsUncheckedUpdateWithoutEvent_interestsInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_likesInput = {
@@ -1091,6 +1135,7 @@ export type eventsCreateWithoutEvent_likesInput = {
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -1113,6 +1158,7 @@ export type eventsUncheckedCreateWithoutEvent_likesInput = {
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_likesInput = {
@@ -1149,6 +1195,7 @@ export type eventsUpdateWithoutEvent_likesInput = {
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -1171,6 +1218,7 @@ export type eventsUncheckedUpdateWithoutEvent_likesInput = {
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_stickersInput = {
@@ -1191,6 +1239,7 @@ export type eventsCreateWithoutEvent_stickersInput = {
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -1213,6 +1262,7 @@ export type eventsUncheckedCreateWithoutEvent_stickersInput = {
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_stickersInput = {
@@ -1249,6 +1299,7 @@ export type eventsUpdateWithoutEvent_stickersInput = {
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -1271,6 +1322,7 @@ export type eventsUncheckedUpdateWithoutEvent_stickersInput = {
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutEvent_wishlistsInput = {
@@ -1291,6 +1343,7 @@ export type eventsCreateWithoutEvent_wishlistsInput = {
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
   users: Prisma.usersCreateNestedOneWithoutEventsInput
 }
 
@@ -1313,6 +1366,7 @@ export type eventsUncheckedCreateWithoutEvent_wishlistsInput = {
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutEvent_wishlistsInput = {
@@ -1349,6 +1403,7 @@ export type eventsUpdateWithoutEvent_wishlistsInput = {
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
 }
 
@@ -1371,6 +1426,7 @@ export type eventsUncheckedUpdateWithoutEvent_wishlistsInput = {
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsCreateWithoutUsersInput = {
@@ -1392,6 +1448,7 @@ export type eventsCreateWithoutUsersInput = {
   event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsCreateNestedManyWithoutEventInput
 }
 
 export type eventsUncheckedCreateWithoutUsersInput = {
@@ -1413,6 +1470,7 @@ export type eventsUncheckedCreateWithoutUsersInput = {
   event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
   event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
   event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+  reports?: Prisma.reportsUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type eventsCreateOrConnectWithoutUsersInput = {
@@ -1459,6 +1517,110 @@ export type eventsScalarWhereInput = {
   updated_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
 }
 
+export type eventsCreateWithoutReportsInput = {
+  event_id?: string
+  title: string
+  description: string
+  media_url: string
+  media_type?: $Enums.media_type_enum | null
+  template_id?: string | null
+  location?: string | null
+  start_time: Date | string
+  end_time: Date | string
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
+  event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutEventsInput
+  event_stickers?: Prisma.event_stickersCreateNestedManyWithoutEventsInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutEventsInput
+  users: Prisma.usersCreateNestedOneWithoutEventsInput
+}
+
+export type eventsUncheckedCreateWithoutReportsInput = {
+  event_id?: string
+  organizer_id: string
+  title: string
+  description: string
+  media_url: string
+  media_type?: $Enums.media_type_enum | null
+  template_id?: string | null
+  location?: string | null
+  start_time: Date | string
+  end_time: Date | string
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
+  event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutEventsInput
+  event_stickers?: Prisma.event_stickersUncheckedCreateNestedManyWithoutEventsInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutEventsInput
+}
+
+export type eventsCreateOrConnectWithoutReportsInput = {
+  where: Prisma.eventsWhereUniqueInput
+  create: Prisma.XOR<Prisma.eventsCreateWithoutReportsInput, Prisma.eventsUncheckedCreateWithoutReportsInput>
+}
+
+export type eventsUpsertWithoutReportsInput = {
+  update: Prisma.XOR<Prisma.eventsUpdateWithoutReportsInput, Prisma.eventsUncheckedUpdateWithoutReportsInput>
+  create: Prisma.XOR<Prisma.eventsCreateWithoutReportsInput, Prisma.eventsUncheckedCreateWithoutReportsInput>
+  where?: Prisma.eventsWhereInput
+}
+
+export type eventsUpdateToOneWithWhereWithoutReportsInput = {
+  where?: Prisma.eventsWhereInput
+  data: Prisma.XOR<Prisma.eventsUpdateWithoutReportsInput, Prisma.eventsUncheckedUpdateWithoutReportsInput>
+}
+
+export type eventsUpdateWithoutReportsInput = {
+  event_id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  media_url?: Prisma.StringFieldUpdateOperationsInput | string
+  media_type?: Prisma.NullableEnummedia_type_enumFieldUpdateOperationsInput | $Enums.media_type_enum | null
+  template_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
+  event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
+  event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutEventsNestedInput
+}
+
+export type eventsUncheckedUpdateWithoutReportsInput = {
+  event_id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizer_id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  media_url?: Prisma.StringFieldUpdateOperationsInput | string
+  media_type?: Prisma.NullableEnummedia_type_enumFieldUpdateOperationsInput | $Enums.media_type_enum | null
+  template_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
+  event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
+  event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+}
+
 export type eventsCreateManyUsersInput = {
   event_id?: string
   title: string
@@ -1492,6 +1654,7 @@ export type eventsUpdateWithoutUsersInput = {
   event_likes?: Prisma.event_likesUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUpdateManyWithoutEventNestedInput
 }
 
 export type eventsUncheckedUpdateWithoutUsersInput = {
@@ -1513,6 +1676,7 @@ export type eventsUncheckedUpdateWithoutUsersInput = {
   event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutEventsNestedInput
   event_stickers?: Prisma.event_stickersUncheckedUpdateManyWithoutEventsNestedInput
   event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutEventsNestedInput
+  reports?: Prisma.reportsUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type eventsUncheckedUpdateManyWithoutUsersInput = {
@@ -1542,6 +1706,7 @@ export type EventsCountOutputType = {
   event_likes: number
   event_stickers: number
   event_wishlists: number
+  reports: number
 }
 
 export type EventsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1552,6 +1717,7 @@ export type EventsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   event_likes?: boolean | EventsCountOutputTypeCountEvent_likesArgs
   event_stickers?: boolean | EventsCountOutputTypeCountEvent_stickersArgs
   event_wishlists?: boolean | EventsCountOutputTypeCountEvent_wishlistsArgs
+  reports?: boolean | EventsCountOutputTypeCountReportsArgs
 }
 
 /**
@@ -1613,6 +1779,13 @@ export type EventsCountOutputTypeCountEvent_wishlistsArgs<ExtArgs extends runtim
   where?: Prisma.event_wishlistsWhereInput
 }
 
+/**
+ * EventsCountOutputType without action
+ */
+export type EventsCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.reportsWhereInput
+}
+
 
 export type eventsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   event_id?: boolean
@@ -1634,6 +1807,7 @@ export type eventsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   event_likes?: boolean | Prisma.events$event_likesArgs<ExtArgs>
   event_stickers?: boolean | Prisma.events$event_stickersArgs<ExtArgs>
   event_wishlists?: boolean | Prisma.events$event_wishlistsArgs<ExtArgs>
+  reports?: boolean | Prisma.events$reportsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.EventsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["events"]>
@@ -1694,6 +1868,7 @@ export type eventsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   event_likes?: boolean | Prisma.events$event_likesArgs<ExtArgs>
   event_stickers?: boolean | Prisma.events$event_stickersArgs<ExtArgs>
   event_wishlists?: boolean | Prisma.events$event_wishlistsArgs<ExtArgs>
+  reports?: boolean | Prisma.events$reportsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.EventsCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1714,6 +1889,7 @@ export type $eventsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     event_likes: Prisma.$event_likesPayload<ExtArgs>[]
     event_stickers: Prisma.$event_stickersPayload<ExtArgs>[]
     event_wishlists: Prisma.$event_wishlistsPayload<ExtArgs>[]
+    reports: Prisma.$reportsPayload<ExtArgs>[]
     users: Prisma.$usersPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2130,6 +2306,7 @@ export interface Prisma__eventsClient<T, Null = never, ExtArgs extends runtime.T
   event_likes<T extends Prisma.events$event_likesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.events$event_likesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_likesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_stickers<T extends Prisma.events$event_stickersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.events$event_stickersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_stickersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   event_wishlists<T extends Prisma.events$event_wishlistsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.events$event_wishlistsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$event_wishlistsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reports<T extends Prisma.events$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.events$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reportsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2738,6 +2915,30 @@ export type events$event_wishlistsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.Event_wishlistsScalarFieldEnum | Prisma.Event_wishlistsScalarFieldEnum[]
+}
+
+/**
+ * events.reports
+ */
+export type events$reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the reports
+   */
+  select?: Prisma.reportsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the reports
+   */
+  omit?: Prisma.reportsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.reportsInclude<ExtArgs> | null
+  where?: Prisma.reportsWhereInput
+  orderBy?: Prisma.reportsOrderByWithRelationInput | Prisma.reportsOrderByWithRelationInput[]
+  cursor?: Prisma.reportsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportsScalarFieldEnum | Prisma.ReportsScalarFieldEnum[]
 }
 
 /**

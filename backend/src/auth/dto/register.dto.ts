@@ -41,4 +41,10 @@ export class RegisterDto {
   @Min(1)
   @Max(8)
   yearOfStudy?: number;
+
+  @ApiPropertyOptional({ example: 'Year 2 CS student who loves hackathons and UI design.' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  bio?: string;
 }

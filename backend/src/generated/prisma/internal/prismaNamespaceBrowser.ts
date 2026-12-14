@@ -246,15 +246,6 @@ export type Student_profilesScalarFieldEnum = (typeof Student_profilesScalarFiel
 export const UsersScalarFieldEnum = {
   user_id: 'user_id',
   email: 'email',
-  is_verified: 'is_verified',
-  is_banned: 'is_banned',
-  ban_reason: 'ban_reason',
-  organization_approved: 'organization_approved',
-  organization_suspended: 'organization_suspended',
-  organization_review_status: 'organization_review_status',
-  organization_review_reason: 'organization_review_reason',
-  organization_suspension_reason: 'organization_suspension_reason',
-  warning_count: 'warning_count',
   password_hash: 'password_hash',
   full_name: 'full_name',
   role: 'role',
@@ -263,7 +254,15 @@ export const UsersScalarFieldEnum = {
   created_at: 'created_at',
   updated_at: 'updated_at',
   is_verified: 'is_verified',
-  avatar_url: 'avatar_url'
+  avatar_url: 'avatar_url',
+  is_banned: 'is_banned',
+  organization_approved: 'organization_approved',
+  organization_suspended: 'organization_suspended',
+  warning_count: 'warning_count',
+  ban_reason: 'ban_reason',
+  organization_review_status: 'organization_review_status',
+  organization_review_reason: 'organization_review_reason',
+  organization_suspension_reason: 'organization_suspension_reason'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]

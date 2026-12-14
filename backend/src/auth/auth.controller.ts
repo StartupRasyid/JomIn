@@ -17,6 +17,7 @@ import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { VerifyEmailDto } from './dto/verify-email.dto.js';
 import { ResendVerificationDto } from './dto/resend-verification.dto.js';
+import { BanAppealDto } from './dto/ban-appeal.dto.js';
 
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { CurrentUser } from './current-user.decorator.js';
@@ -54,6 +55,14 @@ export class AuthController {
   @HttpCode(200)
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);
+  }
+
+  // Submit an appeal for a banned account.
+  @Post('ban-appeal')
+  @HttpCode(201)
+  @Throttle({ default: { limit: 3, ttl: 60000 } })
+  submitBanAppeal(@Body() dto: BanAppealDto) {
+    return this.authService.submitBanAppeal(dto);
   }
 
   // Get current authenticated user

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
@@ -58,6 +57,15 @@ class _LoginScreenState extends State<LoginScreen> {
       context.go(completedOnboarding ? '/home' : '/onboarding');
     } on DioException catch (e) {
       if (!mounted) return;
+      final payload = e.response?.data;
+      if (e.response?.statusCode == 403 &&
+          payload is Map &&
+          payload['code'] == 'ACCOUNT_BANNED') {
+        await _showBanNotice(
+          payload['reason']?.toString() ?? 'No reason was provided.',
+        );
+        return;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(_errorMessage(e))),
       );
@@ -72,8 +80,87 @@ class _LoginScreenState extends State<LoginScreen> {
     if (status == 400) return 'Please check your details and try again.';
     if (status == 429) return 'Too many attempts. Please wait a minute.';
     if (status == 403) return 'Please verify your email first.';
-    if (e.response == null) return 'Cannot reach the server. Is the backend running?';
+    if (e.response == null) {
+      return 'Cannot reach the server. Is the backend running?';
+    }
     return 'Something went wrong. Please try again.';
+  }
+
+  Future<void> _showBanNotice(String reason) async {
+    final appealController = TextEditingController();
+    final appeal = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Your account has been banned'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Reason: $reason'),
+                const SizedBox(height: 16),
+                const Text(
+                    'If you believe this was a mistake, you can appeal.'),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: appealController,
+                  minLines: 3,
+                  maxLines: 5,
+                  maxLength: 2000,
+                  decoration: const InputDecoration(
+                    labelText: 'Appeal reason',
+                    hintText:
+                        'Explain why you believe the ban should be reviewed',
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setDialogState(() {}),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Dismiss'),
+            ),
+            FilledButton(
+              onPressed: appealController.text.trim().length < 10
+                  ? null
+                  : () => Navigator.pop(
+                        dialogContext,
+                        appealController.text.trim(),
+                      ),
+              child: const Text('Submit appeal'),
+            ),
+          ],
+        ),
+      ),
+    );
+    appealController.dispose();
+    if (appeal == null || !mounted) return;
+
+    try {
+      await dio.post('/auth/ban-appeal', data: {
+        'email': _emailController.text.trim(),
+        'password': _passwordController.text,
+        'appeal': appeal,
+      });
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Your appeal has been submitted for review.')),
+      );
+    } on DioException catch (e) {
+      if (!mounted) return;
+      final message = e.response?.data is Map
+          ? (e.response?.data['message']?.toString() ??
+              'Unable to submit your appeal.')
+          : 'Unable to submit your appeal. Please try again.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+    }
   }
 
   @override
@@ -103,7 +190,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(
                     'Welcome Back!',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
 
@@ -206,7 +295,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             )
                           : const Text(
                               'Login',
-                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold),
                             ),
                     ),
                   ),
@@ -236,7 +326,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     child: const Text('Continue as Guest'),
                   ),
-
                 ],
               ),
             ),

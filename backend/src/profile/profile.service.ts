@@ -165,7 +165,64 @@ export class ProfileService {
       })),
     };
   }
+  async getPublicProfile(userId: string) {
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: {
+        user_id: true,
+        full_name: true,
+        faculty: true,
+        year_of_study: true,
+        role: true,
+        avatar_url: true,
+        student_profiles: { select: { bio: true } },
+        student_interests: {
+          select: { interests: { select: { interest_id: true, name: true } } },
+        },
+        events: {
+          orderBy: { created_at: 'desc' },
+          select: {
+            event_id: true,
+            title: true,
+            media_url: true,
+            media_type: true,
+          },
+        },
+      },
+    });
 
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    // Saved, liked and comments stay private. Only organisers show posts.
+    const isOrganizer = user.role === 'organizer';
+
+    return {
+      userId: user.user_id,
+      fullName: user.full_name,
+      faculty: user.faculty,
+      yearOfStudy: user.year_of_study,
+      role: user.role,
+      avatarUrl: user.avatar_url,
+      bio: user.student_profiles?.bio ?? null,
+      interests: user.student_interests.map((si) => ({
+        interestId: si.interests.interest_id,
+        name: si.interests.name,
+      })),
+      postCount: isOrganizer ? user.events.length : 0,
+      followersCount: 0,
+      posts: isOrganizer
+        ? user.events.map((e) => ({
+            eventId: e.event_id,
+            title: e.title,
+            mediaUrl: e.media_url,
+            mediaType: e.media_type,
+          }))
+        : [],
+    };
+  }
+  
   async updateMyProfile(userId: string, dto: UpdateProfileDto) {
     const exists = await this.prisma.users.findUnique({
       where: { user_id: userId },

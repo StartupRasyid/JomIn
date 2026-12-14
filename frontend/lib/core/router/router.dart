@@ -10,6 +10,7 @@ import '../../features/events/data/media_picker_service.dart';
 import '../../features/events/presentation/screens/event_info_form_screen.dart';
 import '../../features/profile/data/profile_model.dart';
 import '../../features/profile/screen/edit_profile_screen.dart';
+import '../../features/profile/screen/user_profile_screen.dart';
 import '../../features/admin/presentation/screens/admin_screen.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -74,6 +75,12 @@ final GoRouter appRouter = GoRouter(
           return const HomeScreen();
         }
         return EditProfileScreen(profile: profile);
+      },
+    ),
+        GoRoute(
+      path: '/profile/:userId',
+      builder: (context, state) {
+        return UserProfileScreen(userId: state.pathParameters['userId']!);
       },
     ),
   ],

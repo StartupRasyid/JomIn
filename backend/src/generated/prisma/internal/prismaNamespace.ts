@@ -1814,15 +1814,15 @@ export type Student_profilesScalarFieldEnum = (typeof Student_profilesScalarFiel
 export const UsersScalarFieldEnum = {
   user_id: 'user_id',
   email: 'email',
-  is_verified: 'is_verified',
   password_hash: 'password_hash',
   full_name: 'full_name',
   role: 'role',
   faculty: 'faculty',
   year_of_study: 'year_of_study',
-  avatar_url: 'avatar_url',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  is_verified: 'is_verified',
+  avatar_url: 'avatar_url'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]

@@ -10,6 +10,11 @@ class ProfileRepository {
     return ProfileModel.fromJson(response.data as Map<String, dynamic>);
   }
 
+  Future<ProfileModel> getUserProfile(String userId) async {
+    final response = await dio.get('/profile/$userId');
+    return ProfileModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
   Future<ProfileModel> updateMyProfile({String? fullName, String? bio}) async {
     final data = <String, dynamic>{};
     if (fullName != null) data['fullName'] = fullName;

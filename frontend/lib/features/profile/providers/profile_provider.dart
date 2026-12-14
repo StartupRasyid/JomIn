@@ -8,3 +8,9 @@ final myProfileProvider = FutureProvider<ProfileModel>((ref) async {
   final repository = ref.watch(profileRepositoryProvider);
   return repository.getMyProfile();
 });
+
+final userProfileProvider =
+    FutureProvider.family<ProfileModel, String>((ref, userId) async {
+  final repository = ref.watch(profileRepositoryProvider);
+  return repository.getUserProfile(userId);
+});

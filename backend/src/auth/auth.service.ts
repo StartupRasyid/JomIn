@@ -11,6 +11,7 @@ import { randomBytes, createHash } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { BanAppealDto } from './dto/ban-appeal.dto.js';
 import { JwtService } from '@nestjs/jwt';
 import { EmailService } from './email.service.js';
 
@@ -225,7 +226,11 @@ export class AuthService {
     }
 
     if (user.is_banned) {
-      throw new ForbiddenException('This account has been banned.');
+      throw new ForbiddenException({
+        code: 'ACCOUNT_BANNED',
+        message: 'This account has been banned.',
+        reason: user.ban_reason?.trim() || 'No reason was provided.',
+      });
     }
 
     // Require email verification before login
@@ -250,6 +255,27 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  async submitBanAppeal(dto: BanAppealDto) {
+    const email = dto.email.trim().toLowerCase();
+    const user = await this.prisma.users.findUnique({ where: { email } });
+    const passwordOk = user
+      ? await bcrypt.compare(dto.password, user.password_hash)
+      : false;
+
+    if (!user || !passwordOk || !user.is_banned) {
+      throw new UnauthorizedException('Unable to submit this appeal.');
+    }
+
+    await this.prisma.reports.create({
+      data: {
+        reporter_id: user.user_id,
+        reason: `Ban appeal: ${dto.appeal.trim()}`,
+      },
+    });
+
+    return { message: 'Your appeal has been submitted for review.' };
   }
 
   // Get current authenticated user

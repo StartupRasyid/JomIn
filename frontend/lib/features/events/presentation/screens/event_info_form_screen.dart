@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'editor_canvas_screen.dart';
 
 import '../../../../core/api_client.dart';
 import '../../../../core/token_storage.dart';
@@ -11,10 +12,14 @@ import '../../data/media_picker_service.dart';
 
 class EventInfoFormScreen extends StatefulWidget {
   final List<PickedMediaResult> selectedMediaList;
+  final String initialDescription;
+  final List<CanvasLinkStickerData> stickers;
 
   const EventInfoFormScreen({
     super.key,
     this.selectedMediaList = const [],
+    this.initialDescription = '',
+    this.stickers = const [],
   });
 
   @override
@@ -42,11 +47,6 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
   DateTime _endTime = DateTime.now().add(const Duration(days: 7, hours: 17));
   bool _isSubmitting = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _applyTemplate(kEventTemplates.first, overwriteText: false);
-  }
 
   @override
   void dispose() {
@@ -54,6 +54,15 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
     _venueController.dispose();
     _descriptionController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialDescription.trim().isNotEmpty) {
+      _descriptionController.text = widget.initialDescription.trim();
+    }
+    _applyTemplate(kEventTemplates.first, overwriteText: false);
   }
 
   void _applyTemplate(EventTemplate template, {bool overwriteText = true}) {

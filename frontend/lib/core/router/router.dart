@@ -1,16 +1,17 @@
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/presentation/screens/admin_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
-import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/verify_email_screen.dart';
+import '../../features/events/data/media_picker_service.dart';
+import '../../features/events/presentation/screens/editor_canvas_screen.dart';
+import '../../features/events/presentation/screens/event_info_form_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
-import '../../features/events/data/media_picker_service.dart';
-import '../../features/events/presentation/screens/event_info_form_screen.dart';
 import '../../features/profile/data/profile_model.dart';
 import '../../features/profile/screen/edit_profile_screen.dart';
-import '../../features/admin/presentation/screens/admin_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -60,8 +61,23 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const AdminScreen(),
     ),
     GoRoute(
+      path: '/editor-canvas',
+      builder: (context, state) {
+        final mediaList = state.extra as List<PickedMediaResult>? ?? const [];
+        return EditorCanvasScreen(selectedMediaList: mediaList);
+      },
+    ),
+    GoRoute(
       path: '/create-event',
       builder: (context, state) {
+        if (state.extra is EditorCanvasArgs) {
+          final args = state.extra as EditorCanvasArgs;
+          return EventInfoFormScreen(
+            selectedMediaList: args.selectedMediaList,
+            initialDescription: args.initialDescription,
+            stickers: args.stickers,
+          );
+        }
         final mediaList = state.extra as List<PickedMediaResult>? ?? const [];
         return EventInfoFormScreen(selectedMediaList: mediaList);
       },

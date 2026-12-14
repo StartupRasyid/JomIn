@@ -170,15 +170,15 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
                 ? null
                 : () {
                     context.push(
-                      '/create-event',
+                      '/editor-canvas',
                       extra: List<PickedMediaResult>.from(_selectedMediaList),
                     );
                   },
             icon: const Icon(Icons.arrow_forward),
             label: Text(
               _selectedMediaList.isEmpty
-                  ? 'Continue to Event Details'
-                  : 'Continue with ${_selectedMediaList.length} Item${_selectedMediaList.length == 1 ? '' : 's'}',
+                  ? 'Continue to Editor'
+                  : 'Edit Poster (${_selectedMediaList.length} Item${_selectedMediaList.length == 1 ? '' : 's'})',
             ),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),

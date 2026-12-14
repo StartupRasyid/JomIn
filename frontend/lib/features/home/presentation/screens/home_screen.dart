@@ -253,7 +253,19 @@ class _EventFeedState extends State<_EventFeed> {
                           Text(post['title'] as String? ?? 'Event',
                               style: Theme.of(context).textTheme.titleLarge),
                           const SizedBox(height: 6),
-                          Text('By ${post['organizerName'] ?? 'JomIn organizer'}'),
+                                                    InkWell(
+                            onTap: post['organizerId'] == null
+                                ? null
+                                : () => context
+                                    .push('/profile/${post['organizerId']}'),
+                            child: Text(
+                              'By ${post['organizerName'] ?? 'JomIn organizer'}',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                           if (start != null) ...[
                             const SizedBox(height: 6),
                             Text(start.toLocal().toString().substring(0, 16)),

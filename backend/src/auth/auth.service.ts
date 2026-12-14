@@ -37,6 +37,7 @@ export class AuthService {
   // Register a new user
   async register(dto: RegisterDto, frontendOrigin?: string) {
     const email = dto.email.trim().toLowerCase();
+    
 
     const existing = await this.prisma.users.findUnique({
       where: { email },
@@ -56,14 +57,25 @@ export class AuthService {
     // Create user
     let user;
 
+    const trimmedBio = dto.bio?.trim();
+
     try {
       user = await this.prisma.users.create({
         data: {
           email,
           password_hash: passwordHash,
           full_name: dto.fullName.trim(),
-          faculty: dto.faculty,
-          year_of_study: dto.yearOfStudy,
+          faculty: dto.faculty?.trim() || null,
+          year_of_study: dto.yearOfStudy ?? null,
+          ...(trimmedBio
+            ? {
+                student_profiles: {
+                  create: {
+                    bio: trimmedBio,
+                  },
+                },
+              }
+            : {}),
         },
       });
     } catch (error) {

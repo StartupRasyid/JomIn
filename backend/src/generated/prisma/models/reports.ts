@@ -206,9 +206,9 @@ export type reportsWhereInput = {
   created_at?: Prisma.DateTimeFilter<"reports"> | Date | string
   reviewed_at?: Prisma.DateTimeNullableFilter<"reports"> | Date | string | null
   reviewer_id?: Prisma.UuidNullableFilter<"reports"> | string | null
+  event?: Prisma.XOR<Prisma.EventsNullableScalarRelationFilter, Prisma.eventsWhereInput> | null
   reporter?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   reviewer?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
-  event?: Prisma.XOR<Prisma.EventsNullableScalarRelationFilter, Prisma.eventsWhereInput> | null
 }
 
 export type reportsOrderByWithRelationInput = {
@@ -220,9 +220,9 @@ export type reportsOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   reviewed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewer_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  event?: Prisma.eventsOrderByWithRelationInput
   reporter?: Prisma.usersOrderByWithRelationInput
   reviewer?: Prisma.usersOrderByWithRelationInput
-  event?: Prisma.eventsOrderByWithRelationInput
 }
 
 export type reportsWhereUniqueInput = Prisma.AtLeast<{
@@ -237,9 +237,9 @@ export type reportsWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"reports"> | Date | string
   reviewed_at?: Prisma.DateTimeNullableFilter<"reports"> | Date | string | null
   reviewer_id?: Prisma.UuidNullableFilter<"reports"> | string | null
+  event?: Prisma.XOR<Prisma.EventsNullableScalarRelationFilter, Prisma.eventsWhereInput> | null
   reporter?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   reviewer?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
-  event?: Prisma.XOR<Prisma.EventsNullableScalarRelationFilter, Prisma.eventsWhereInput> | null
 }, "report_id">
 
 export type reportsOrderByWithAggregationInput = {
@@ -276,9 +276,9 @@ export type reportsCreateInput = {
   status?: string
   created_at?: Date | string
   reviewed_at?: Date | string | null
+  event?: Prisma.eventsCreateNestedOneWithoutReportsInput
   reporter: Prisma.usersCreateNestedOneWithoutSubmitted_reportsInput
   reviewer?: Prisma.usersCreateNestedOneWithoutReviewed_reportsInput
-  event?: Prisma.eventsCreateNestedOneWithoutReportsInput
 }
 
 export type reportsUncheckedCreateInput = {
@@ -298,9 +298,9 @@ export type reportsUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  event?: Prisma.eventsUpdateOneWithoutReportsNestedInput
   reporter?: Prisma.usersUpdateOneRequiredWithoutSubmitted_reportsNestedInput
   reviewer?: Prisma.usersUpdateOneWithoutReviewed_reportsNestedInput
-  event?: Prisma.eventsUpdateOneWithoutReportsNestedInput
 }
 
 export type reportsUncheckedUpdateInput = {
@@ -579,8 +579,8 @@ export type reportsCreateWithoutReporterInput = {
   status?: string
   created_at?: Date | string
   reviewed_at?: Date | string | null
-  reviewer?: Prisma.usersCreateNestedOneWithoutReviewed_reportsInput
   event?: Prisma.eventsCreateNestedOneWithoutReportsInput
+  reviewer?: Prisma.usersCreateNestedOneWithoutReviewed_reportsInput
 }
 
 export type reportsUncheckedCreateWithoutReporterInput = {
@@ -609,8 +609,8 @@ export type reportsCreateWithoutReviewerInput = {
   status?: string
   created_at?: Date | string
   reviewed_at?: Date | string | null
-  reporter: Prisma.usersCreateNestedOneWithoutSubmitted_reportsInput
   event?: Prisma.eventsCreateNestedOneWithoutReportsInput
+  reporter: Prisma.usersCreateNestedOneWithoutSubmitted_reportsInput
 }
 
 export type reportsUncheckedCreateWithoutReviewerInput = {
@@ -731,8 +731,8 @@ export type reportsUpdateWithoutReporterInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reviewer?: Prisma.usersUpdateOneWithoutReviewed_reportsNestedInput
   event?: Prisma.eventsUpdateOneWithoutReportsNestedInput
+  reviewer?: Prisma.usersUpdateOneWithoutReviewed_reportsNestedInput
 }
 
 export type reportsUncheckedUpdateWithoutReporterInput = {
@@ -761,8 +761,8 @@ export type reportsUpdateWithoutReviewerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reporter?: Prisma.usersUpdateOneRequiredWithoutSubmitted_reportsNestedInput
   event?: Prisma.eventsUpdateOneWithoutReportsNestedInput
+  reporter?: Prisma.usersUpdateOneRequiredWithoutSubmitted_reportsNestedInput
 }
 
 export type reportsUncheckedUpdateWithoutReviewerInput = {
@@ -796,9 +796,9 @@ export type reportsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   created_at?: boolean
   reviewed_at?: boolean
   reviewer_id?: boolean
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }, ExtArgs["result"]["reports"]>
 
 export type reportsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -810,9 +810,9 @@ export type reportsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   created_at?: boolean
   reviewed_at?: boolean
   reviewer_id?: boolean
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }, ExtArgs["result"]["reports"]>
 
 export type reportsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -824,9 +824,9 @@ export type reportsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   created_at?: boolean
   reviewed_at?: boolean
   reviewer_id?: boolean
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }, ExtArgs["result"]["reports"]>
 
 export type reportsSelectScalar = {
@@ -842,27 +842,27 @@ export type reportsSelectScalar = {
 
 export type reportsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"report_id" | "reporter_id" | "event_id" | "reason" | "status" | "created_at" | "reviewed_at" | "reviewer_id", ExtArgs["result"]["reports"]>
 export type reportsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }
 export type reportsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }
 export type reportsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
   reporter?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   reviewer?: boolean | Prisma.reports$reviewerArgs<ExtArgs>
-  event?: boolean | Prisma.reports$eventArgs<ExtArgs>
 }
 
 export type $reportsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "reports"
   objects: {
+    event: Prisma.$eventsPayload<ExtArgs> | null
     reporter: Prisma.$usersPayload<ExtArgs>
     reviewer: Prisma.$usersPayload<ExtArgs> | null
-    event: Prisma.$eventsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     report_id: string
@@ -1267,9 +1267,9 @@ readonly fields: reportsFieldRefs;
  */
 export interface Prisma__reportsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  event<T extends Prisma.reports$eventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.reports$eventArgs<ExtArgs>>): Prisma.Prisma__eventsClient<runtime.Types.Result.GetResult<Prisma.$eventsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reporter<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reviewer<T extends Prisma.reports$reviewerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.reports$reviewerArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  event<T extends Prisma.reports$eventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.reports$eventArgs<ExtArgs>>): Prisma.Prisma__eventsClient<runtime.Types.Result.GetResult<Prisma.$eventsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1708,25 +1708,6 @@ export type reportsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * reports.reviewer
- */
-export type reports$reviewerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the users
-   */
-  select?: Prisma.usersSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the users
-   */
-  omit?: Prisma.usersOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.usersInclude<ExtArgs> | null
-  where?: Prisma.usersWhereInput
-}
-
-/**
  * reports.event
  */
 export type reports$eventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1743,6 +1724,25 @@ export type reports$eventArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.eventsInclude<ExtArgs> | null
   where?: Prisma.eventsWhereInput
+}
+
+/**
+ * reports.reviewer
+ */
+export type reports$reviewerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

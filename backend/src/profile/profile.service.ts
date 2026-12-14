@@ -180,11 +180,29 @@ export class ProfileService {
       throw new BadRequestException('Name cannot be empty.');
     }
 
+    const userUpdateData: {
+      full_name?: string;
+      faculty?: string | null;
+      year_of_study?: number | null;
+      updated_at?: Date;
+    } = {};
+
+    if (fullName) {
+      userUpdateData.full_name = fullName;
+    }
+    if (dto.faculty !== undefined) {
+      userUpdateData.faculty = dto.faculty.trim() || null;
+    }
+    if (dto.yearOfStudy !== undefined) {
+      userUpdateData.year_of_study = dto.yearOfStudy;
+    }
+
     await this.prisma.$transaction(async (tx) => {
-      if (fullName) {
+      if (Object.keys(userUpdateData).length > 0) {
+        userUpdateData.updated_at = new Date();
         await tx.users.update({
           where: { user_id: userId },
-          data: { full_name: fullName, updated_at: new Date() },
+          data: userUpdateData,
         });
       }
 

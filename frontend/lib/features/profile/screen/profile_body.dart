@@ -79,6 +79,10 @@ class ProfileBody extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFFE85D86),
+                side: const BorderSide(color: Color(0xFFE85D86)),
+              ),
               onPressed: () => context.push('/edit-profile', extra: profile),
               child: const Text('Edit profile'),
             ),

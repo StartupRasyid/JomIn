@@ -182,8 +182,8 @@ export type admin_warningsWhereInput = {
   issuer_id?: Prisma.UuidFilter<"admin_warnings"> | string
   reason?: Prisma.StringFilter<"admin_warnings"> | string
   created_at?: Prisma.DateTimeFilter<"admin_warnings"> | Date | string
-  target?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   issuer?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  target?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
 
 export type admin_warningsOrderByWithRelationInput = {
@@ -192,8 +192,8 @@ export type admin_warningsOrderByWithRelationInput = {
   issuer_id?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
-  target?: Prisma.usersOrderByWithRelationInput
   issuer?: Prisma.usersOrderByWithRelationInput
+  target?: Prisma.usersOrderByWithRelationInput
 }
 
 export type admin_warningsWhereUniqueInput = Prisma.AtLeast<{
@@ -205,8 +205,8 @@ export type admin_warningsWhereUniqueInput = Prisma.AtLeast<{
   issuer_id?: Prisma.UuidFilter<"admin_warnings"> | string
   reason?: Prisma.StringFilter<"admin_warnings"> | string
   created_at?: Prisma.DateTimeFilter<"admin_warnings"> | Date | string
-  target?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   issuer?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  target?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "warning_id">
 
 export type admin_warningsOrderByWithAggregationInput = {
@@ -235,8 +235,8 @@ export type admin_warningsCreateInput = {
   warning_id?: string
   reason: string
   created_at?: Date | string
-  target: Prisma.usersCreateNestedOneWithoutReceived_warningsInput
   issuer: Prisma.usersCreateNestedOneWithoutIssued_warningsInput
+  target: Prisma.usersCreateNestedOneWithoutReceived_warningsInput
 }
 
 export type admin_warningsUncheckedCreateInput = {
@@ -251,8 +251,8 @@ export type admin_warningsUpdateInput = {
   warning_id?: Prisma.StringFieldUpdateOperationsInput | string
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  target?: Prisma.usersUpdateOneRequiredWithoutReceived_warningsNestedInput
   issuer?: Prisma.usersUpdateOneRequiredWithoutIssued_warningsNestedInput
+  target?: Prisma.usersUpdateOneRequiredWithoutReceived_warningsNestedInput
 }
 
 export type admin_warningsUncheckedUpdateInput = {
@@ -319,13 +319,6 @@ export type admin_warningsMinOrderByAggregateInput = {
   created_at?: Prisma.SortOrder
 }
 
-export type admin_warningsCreateNestedManyWithoutTargetInput = {
-  create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput> | Prisma.admin_warningsCreateWithoutTargetInput[] | Prisma.admin_warningsUncheckedCreateWithoutTargetInput[]
-  connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutTargetInput | Prisma.admin_warningsCreateOrConnectWithoutTargetInput[]
-  createMany?: Prisma.admin_warningsCreateManyTargetInputEnvelope
-  connect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
-}
-
 export type admin_warningsCreateNestedManyWithoutIssuerInput = {
   create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutIssuerInput, Prisma.admin_warningsUncheckedCreateWithoutIssuerInput> | Prisma.admin_warningsCreateWithoutIssuerInput[] | Prisma.admin_warningsUncheckedCreateWithoutIssuerInput[]
   connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutIssuerInput | Prisma.admin_warningsCreateOrConnectWithoutIssuerInput[]
@@ -333,7 +326,7 @@ export type admin_warningsCreateNestedManyWithoutIssuerInput = {
   connect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
 }
 
-export type admin_warningsUncheckedCreateNestedManyWithoutTargetInput = {
+export type admin_warningsCreateNestedManyWithoutTargetInput = {
   create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput> | Prisma.admin_warningsCreateWithoutTargetInput[] | Prisma.admin_warningsUncheckedCreateWithoutTargetInput[]
   connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutTargetInput | Prisma.admin_warningsCreateOrConnectWithoutTargetInput[]
   createMany?: Prisma.admin_warningsCreateManyTargetInputEnvelope
@@ -347,18 +340,11 @@ export type admin_warningsUncheckedCreateNestedManyWithoutIssuerInput = {
   connect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
 }
 
-export type admin_warningsUpdateManyWithoutTargetNestedInput = {
+export type admin_warningsUncheckedCreateNestedManyWithoutTargetInput = {
   create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput> | Prisma.admin_warningsCreateWithoutTargetInput[] | Prisma.admin_warningsUncheckedCreateWithoutTargetInput[]
   connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutTargetInput | Prisma.admin_warningsCreateOrConnectWithoutTargetInput[]
-  upsert?: Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput | Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput[]
   createMany?: Prisma.admin_warningsCreateManyTargetInputEnvelope
-  set?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
-  disconnect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
-  delete?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
   connect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
-  update?: Prisma.admin_warningsUpdateWithWhereUniqueWithoutTargetInput | Prisma.admin_warningsUpdateWithWhereUniqueWithoutTargetInput[]
-  updateMany?: Prisma.admin_warningsUpdateManyWithWhereWithoutTargetInput | Prisma.admin_warningsUpdateManyWithWhereWithoutTargetInput[]
-  deleteMany?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
 }
 
 export type admin_warningsUpdateManyWithoutIssuerNestedInput = {
@@ -375,7 +361,7 @@ export type admin_warningsUpdateManyWithoutIssuerNestedInput = {
   deleteMany?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
 }
 
-export type admin_warningsUncheckedUpdateManyWithoutTargetNestedInput = {
+export type admin_warningsUpdateManyWithoutTargetNestedInput = {
   create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput> | Prisma.admin_warningsCreateWithoutTargetInput[] | Prisma.admin_warningsUncheckedCreateWithoutTargetInput[]
   connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutTargetInput | Prisma.admin_warningsCreateOrConnectWithoutTargetInput[]
   upsert?: Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput | Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput[]
@@ -403,28 +389,18 @@ export type admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput = {
   deleteMany?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
 }
 
-export type admin_warningsCreateWithoutTargetInput = {
-  warning_id?: string
-  reason: string
-  created_at?: Date | string
-  issuer: Prisma.usersCreateNestedOneWithoutIssued_warningsInput
-}
-
-export type admin_warningsUncheckedCreateWithoutTargetInput = {
-  warning_id?: string
-  issuer_id: string
-  reason: string
-  created_at?: Date | string
-}
-
-export type admin_warningsCreateOrConnectWithoutTargetInput = {
-  where: Prisma.admin_warningsWhereUniqueInput
-  create: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput>
-}
-
-export type admin_warningsCreateManyTargetInputEnvelope = {
-  data: Prisma.admin_warningsCreateManyTargetInput | Prisma.admin_warningsCreateManyTargetInput[]
-  skipDuplicates?: boolean
+export type admin_warningsUncheckedUpdateManyWithoutTargetNestedInput = {
+  create?: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput> | Prisma.admin_warningsCreateWithoutTargetInput[] | Prisma.admin_warningsUncheckedCreateWithoutTargetInput[]
+  connectOrCreate?: Prisma.admin_warningsCreateOrConnectWithoutTargetInput | Prisma.admin_warningsCreateOrConnectWithoutTargetInput[]
+  upsert?: Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput | Prisma.admin_warningsUpsertWithWhereUniqueWithoutTargetInput[]
+  createMany?: Prisma.admin_warningsCreateManyTargetInputEnvelope
+  set?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
+  disconnect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
+  delete?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
+  connect?: Prisma.admin_warningsWhereUniqueInput | Prisma.admin_warningsWhereUniqueInput[]
+  update?: Prisma.admin_warningsUpdateWithWhereUniqueWithoutTargetInput | Prisma.admin_warningsUpdateWithWhereUniqueWithoutTargetInput[]
+  updateMany?: Prisma.admin_warningsUpdateManyWithWhereWithoutTargetInput | Prisma.admin_warningsUpdateManyWithWhereWithoutTargetInput[]
+  deleteMany?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
 }
 
 export type admin_warningsCreateWithoutIssuerInput = {
@@ -451,31 +427,28 @@ export type admin_warningsCreateManyIssuerInputEnvelope = {
   skipDuplicates?: boolean
 }
 
-export type admin_warningsUpsertWithWhereUniqueWithoutTargetInput = {
+export type admin_warningsCreateWithoutTargetInput = {
+  warning_id?: string
+  reason: string
+  created_at?: Date | string
+  issuer: Prisma.usersCreateNestedOneWithoutIssued_warningsInput
+}
+
+export type admin_warningsUncheckedCreateWithoutTargetInput = {
+  warning_id?: string
+  issuer_id: string
+  reason: string
+  created_at?: Date | string
+}
+
+export type admin_warningsCreateOrConnectWithoutTargetInput = {
   where: Prisma.admin_warningsWhereUniqueInput
-  update: Prisma.XOR<Prisma.admin_warningsUpdateWithoutTargetInput, Prisma.admin_warningsUncheckedUpdateWithoutTargetInput>
   create: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput>
 }
 
-export type admin_warningsUpdateWithWhereUniqueWithoutTargetInput = {
-  where: Prisma.admin_warningsWhereUniqueInput
-  data: Prisma.XOR<Prisma.admin_warningsUpdateWithoutTargetInput, Prisma.admin_warningsUncheckedUpdateWithoutTargetInput>
-}
-
-export type admin_warningsUpdateManyWithWhereWithoutTargetInput = {
-  where: Prisma.admin_warningsScalarWhereInput
-  data: Prisma.XOR<Prisma.admin_warningsUpdateManyMutationInput, Prisma.admin_warningsUncheckedUpdateManyWithoutTargetInput>
-}
-
-export type admin_warningsScalarWhereInput = {
-  AND?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
-  OR?: Prisma.admin_warningsScalarWhereInput[]
-  NOT?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
-  warning_id?: Prisma.UuidFilter<"admin_warnings"> | string
-  target_id?: Prisma.UuidFilter<"admin_warnings"> | string
-  issuer_id?: Prisma.UuidFilter<"admin_warnings"> | string
-  reason?: Prisma.StringFilter<"admin_warnings"> | string
-  created_at?: Prisma.DateTimeFilter<"admin_warnings"> | Date | string
+export type admin_warningsCreateManyTargetInputEnvelope = {
+  data: Prisma.admin_warningsCreateManyTargetInput | Prisma.admin_warningsCreateManyTargetInput[]
+  skipDuplicates?: boolean
 }
 
 export type admin_warningsUpsertWithWhereUniqueWithoutIssuerInput = {
@@ -494,11 +467,31 @@ export type admin_warningsUpdateManyWithWhereWithoutIssuerInput = {
   data: Prisma.XOR<Prisma.admin_warningsUpdateManyMutationInput, Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerInput>
 }
 
-export type admin_warningsCreateManyTargetInput = {
-  warning_id?: string
-  issuer_id: string
-  reason: string
-  created_at?: Date | string
+export type admin_warningsScalarWhereInput = {
+  AND?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
+  OR?: Prisma.admin_warningsScalarWhereInput[]
+  NOT?: Prisma.admin_warningsScalarWhereInput | Prisma.admin_warningsScalarWhereInput[]
+  warning_id?: Prisma.UuidFilter<"admin_warnings"> | string
+  target_id?: Prisma.UuidFilter<"admin_warnings"> | string
+  issuer_id?: Prisma.UuidFilter<"admin_warnings"> | string
+  reason?: Prisma.StringFilter<"admin_warnings"> | string
+  created_at?: Prisma.DateTimeFilter<"admin_warnings"> | Date | string
+}
+
+export type admin_warningsUpsertWithWhereUniqueWithoutTargetInput = {
+  where: Prisma.admin_warningsWhereUniqueInput
+  update: Prisma.XOR<Prisma.admin_warningsUpdateWithoutTargetInput, Prisma.admin_warningsUncheckedUpdateWithoutTargetInput>
+  create: Prisma.XOR<Prisma.admin_warningsCreateWithoutTargetInput, Prisma.admin_warningsUncheckedCreateWithoutTargetInput>
+}
+
+export type admin_warningsUpdateWithWhereUniqueWithoutTargetInput = {
+  where: Prisma.admin_warningsWhereUniqueInput
+  data: Prisma.XOR<Prisma.admin_warningsUpdateWithoutTargetInput, Prisma.admin_warningsUncheckedUpdateWithoutTargetInput>
+}
+
+export type admin_warningsUpdateManyWithWhereWithoutTargetInput = {
+  where: Prisma.admin_warningsScalarWhereInput
+  data: Prisma.XOR<Prisma.admin_warningsUpdateManyMutationInput, Prisma.admin_warningsUncheckedUpdateManyWithoutTargetInput>
 }
 
 export type admin_warningsCreateManyIssuerInput = {
@@ -508,25 +501,11 @@ export type admin_warningsCreateManyIssuerInput = {
   created_at?: Date | string
 }
 
-export type admin_warningsUpdateWithoutTargetInput = {
-  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
-  reason?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  issuer?: Prisma.usersUpdateOneRequiredWithoutIssued_warningsNestedInput
-}
-
-export type admin_warningsUncheckedUpdateWithoutTargetInput = {
-  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
-  issuer_id?: Prisma.StringFieldUpdateOperationsInput | string
-  reason?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type admin_warningsUncheckedUpdateManyWithoutTargetInput = {
-  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
-  issuer_id?: Prisma.StringFieldUpdateOperationsInput | string
-  reason?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type admin_warningsCreateManyTargetInput = {
+  warning_id?: string
+  issuer_id: string
+  reason: string
+  created_at?: Date | string
 }
 
 export type admin_warningsUpdateWithoutIssuerInput = {
@@ -550,6 +529,27 @@ export type admin_warningsUncheckedUpdateManyWithoutIssuerInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type admin_warningsUpdateWithoutTargetInput = {
+  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  issuer?: Prisma.usersUpdateOneRequiredWithoutIssued_warningsNestedInput
+}
+
+export type admin_warningsUncheckedUpdateWithoutTargetInput = {
+  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer_id?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type admin_warningsUncheckedUpdateManyWithoutTargetInput = {
+  warning_id?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer_id?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type admin_warningsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -558,8 +558,8 @@ export type admin_warningsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   issuer_id?: boolean
   reason?: boolean
   created_at?: boolean
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin_warnings"]>
 
 export type admin_warningsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -568,8 +568,8 @@ export type admin_warningsSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   issuer_id?: boolean
   reason?: boolean
   created_at?: boolean
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin_warnings"]>
 
 export type admin_warningsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -578,8 +578,8 @@ export type admin_warningsSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   issuer_id?: boolean
   reason?: boolean
   created_at?: boolean
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admin_warnings"]>
 
 export type admin_warningsSelectScalar = {
@@ -592,23 +592,23 @@ export type admin_warningsSelectScalar = {
 
 export type admin_warningsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"warning_id" | "target_id" | "issuer_id" | "reason" | "created_at", ExtArgs["result"]["admin_warnings"]>
 export type admin_warningsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
 export type admin_warningsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
 export type admin_warningsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   issuer?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  target?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
 
 export type $admin_warningsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "admin_warnings"
   objects: {
-    target: Prisma.$usersPayload<ExtArgs>
     issuer: Prisma.$usersPayload<ExtArgs>
+    target: Prisma.$usersPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     warning_id: string
@@ -1010,8 +1010,8 @@ readonly fields: admin_warningsFieldRefs;
  */
 export interface Prisma__admin_warningsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  target<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   issuer<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  target<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

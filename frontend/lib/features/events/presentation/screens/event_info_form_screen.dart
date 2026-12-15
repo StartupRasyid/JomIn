@@ -10,11 +10,11 @@ import '../../data/event_template.dart';
 import '../../data/media_picker_service.dart';
 
 class EventInfoFormScreen extends StatefulWidget {
-  final PickedMediaResult? selectedMedia;
+  final List<PickedMediaResult> selectedMediaList;
 
   const EventInfoFormScreen({
     super.key,
-    this.selectedMedia,
+    this.selectedMediaList = const [],
   });
 
   @override
@@ -132,19 +132,17 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
 
     try {
       final token = await TokenStorage.read();
-      final authHeader =
-          token != null ? Options(headers: {'Authorization': 'Bearer $token'}) : null;
+      final authHeader = token != null
+          ? Options(headers: {'Authorization': 'Bearer $token'})
+          : null;
 
-      // 1. If teammate's /events/upload & /events endpoints exist, upload & create post
-      String mediaUrl = 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d';
-      String mediaType = widget.selectedMedia?.type.name ?? 'image';
-
-      if (widget.selectedMedia != null) {
-        final bytes = await widget.selectedMedia!.file.readAsBytes();
+      final uploadedMedia = [];
+      for (final item in widget.selectedMediaList) {
+        final bytes = await item.file.readAsBytes();
         final formData = FormData.fromMap({
           'file': MultipartFile.fromBytes(
             bytes,
-            filename: widget.selectedMedia!.file.name,
+            filename: item.file.name,
           ),
         });
         final uploadRes = await dio.post(
@@ -152,9 +150,18 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
           data: formData,
           options: authHeader,
         );
-        mediaUrl = uploadRes.data['mediaUrl'] ?? mediaUrl;
-        mediaType = uploadRes.data['mediaType'] ?? mediaType;
+        uploadedMedia.add({
+          'mediaUrl': (uploadRes.data['mediaUrl'] ?? '').toString(),
+          'mediaType': (uploadRes.data['mediaType'] ?? item.type.name).toString(),
+        });
       }
+
+      final String mediaUrl = uploadedMedia.isNotEmpty
+          ? uploadedMedia.first['mediaUrl']!
+          : 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d';
+      final String mediaType = uploadedMedia.isNotEmpty
+          ? uploadedMedia.first['mediaType']!
+          : 'image';
 
       await dio.post(
         '/events',
@@ -166,6 +173,7 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
           'category': _selectedCategory,
           'mediaUrl': mediaUrl,
           'mediaType': mediaType,
+          'mediaList': uploadedMedia,
           'startTime': _startTime.toUtc().toIso8601String(),
           'endTime': _endTime.toUtc().toIso8601String(),
         },
@@ -179,7 +187,6 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
       context.go('/home');
     } on DioException catch (e) {
       if (!mounted) return;
-      // Graceful preview fallback if teammate's /events backend endpoints aren't merged yet
       if (e.response?.statusCode == 404) {
         _showFormSummaryDialog();
       } else {
@@ -203,6 +210,8 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              Text('Media Attached: ${widget.selectedMediaList.length} item(s)'),
+              const SizedBox(height: 6),
               Text('Template: ${_selectedTemplate?.label ?? 'Custom'}'),
               const SizedBox(height: 6),
               Text('Name: ${_nameController.text.trim()}'),
@@ -246,51 +255,86 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              // Selected Media Banner Preview (if passed from PickMediaScreen)
-              if (widget.selectedMedia != null) ...[
-                Container(
-                  height: 150,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    color: colorScheme.surfaceContainerHighest,
-                    border: Border.all(color: colorScheme.outlineVariant),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      if (widget.selectedMedia!.type == PickedMediaType.image)
-                        kIsWeb
-                            ? Image.network(
-                                widget.selectedMedia!.file.path,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.file(
-                                File(widget.selectedMedia!.file.path),
-                                fit: BoxFit.cover,
-                              )
-                      else
-                        Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.videocam, color: colorScheme.primary),
-                              const SizedBox(width: 8),
-                              Text(widget.selectedMedia!.file.name),
-                            ],
-                          ),
+              // Horizontal Preview of All Selected Photos & Videos
+              if (widget.selectedMediaList.isNotEmpty) ...[
+                SizedBox(
+                  height: 140,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: widget.selectedMediaList.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 10),
+                    itemBuilder: (context, index) {
+                      final media = widget.selectedMediaList[index];
+                      return Container(
+                        width: 140,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          color: colorScheme.surfaceContainerHighest,
+                          border: Border.all(color: colorScheme.outlineVariant),
                         ),
-                      Positioned(
-                        bottom: 8,
-                        right: 8,
-                        child: Chip(
-                          label: Text(
-                            _selectedTemplate?.label ?? 'Template',
-                            style: const TextStyle(fontSize: 12),
-                          ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            if (media.type == PickedMediaType.image)
+                              kIsWeb
+                                  ? Image.network(
+                                      media.file.path,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : Image.file(
+                                      File(media.file.path),
+                                      fit: BoxFit.cover,
+                                    )
+                            else
+                              Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.videocam,
+                                        color: colorScheme.primary,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        media.file.name,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(fontSize: 11),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            Positioned(
+                              top: 6,
+                              left: 6,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.65),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  index == 0 ? 'Cover' : '#${index + 1}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(height: 20),

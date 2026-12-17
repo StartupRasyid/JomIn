@@ -118,6 +118,16 @@ export type student_profiles = Prisma.student_profilesModel
  */
 export type users = Prisma.usersModel
 /**
+ * Model reports
+ * 
+ */
+export type reports = Prisma.reportsModel
+/**
+ * Model admin_warnings
+ * 
+ */
+export type admin_warnings = Prisma.admin_warningsModel
+/**
  * Model email_verification_tokens
  * 
  */

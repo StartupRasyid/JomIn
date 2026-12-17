@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/presentation/logout_action.dart';
 import '../providers/profile_provider.dart';
 import 'profile_body.dart';
+import 'package:frontend/core/errors/app_error_view.dart';
+import 'package:frontend/core/errors/error_report_dialog.dart';
 
 const Color _accent = Color(0xFFE85D86);
 
@@ -20,7 +22,15 @@ class MyProfileScreen extends ConsumerWidget {
             Expanded(
               child: profileAsync.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stack) => Center(child: Text('Error: $error')),
+                error: (error, _) => AppErrorView(
+                  error: error,
+                  onRetry: () => ref.invalidate(myProfileProvider),
+                  onReport: (err) => showErrorReportDialog(
+                    context,
+                    appError: err,
+                    screenName: 'MyProfileScreen',
+                  ),
+                ),
                 data: (profile) => RefreshIndicator(
                   onRefresh: () async {
                     ref.invalidate(myProfileProvider);

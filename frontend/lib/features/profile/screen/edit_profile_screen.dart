@@ -6,6 +6,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../data/profile_model.dart';
 import '../providers/profile_provider.dart';
+import 'package:frontend/core/errors/app_error_handler.dart';
+import 'package:frontend/core/errors/error_report_dialog.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key, required this.profile});
@@ -27,7 +29,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
   bool _saving = false;
   bool _uploading = false;
-  String? _error;
+  AppError? _error;
   String? _avatarUrl;
 
   static const List<String> _studyLevels = [
@@ -116,13 +118,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       ref.invalidate(myProfileProvider);
       if (!mounted) return;
       setState(() => _avatarUrl = updated.avatarUrl);
-    } on DioException catch (e) {
+    } catch (e) {
       if (!mounted) return;
-      setState(() => _error =
-          _messageFrom(e, 'Could not upload photo. Please try again.'));
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _error = 'Could not upload photo. Please try again.');
+      setState(() => _error = AppErrorHandler.parse(e));
     } finally {
       if (mounted) setState(() => _uploading = false);
     }
@@ -157,13 +155,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       ref.invalidate(myProfileProvider);
       if (!mounted) return;
       context.pop();
-    } on DioException catch (e) {
+    } catch (e) {
       if (!mounted) return;
-      setState(
-          () => _error = _messageFrom(e, 'Could not save. Please try again.'));
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _error = 'Could not save. Please try again.');
+      setState(() => _error = AppErrorHandler.parse(e));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -307,13 +301,33 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 maxLength: 300,
                 maxLines: 4,
               ),
-              if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  _error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ],
+                if (_error != null) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _error!.errorRef != null
+                              ? '${_error!.userMessage} (${_error!.errorRef})'
+                              : _error!.userMessage,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => showErrorReportDialog(
+                          context,
+                          appError: _error!,
+                          screenName: 'EditProfileScreen',
+                        ),
+                        icon: const Icon(Icons.flag_outlined, size: 18),
+                        label: const Text('Report'),
+                      ),
+                    ],
+                  ),
+                ],
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: _saving || _uploading ? null : _save,

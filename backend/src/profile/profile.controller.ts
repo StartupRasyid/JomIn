@@ -21,6 +21,7 @@ import { CurrentUser } from '../auth/current-user.decorator.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { UpdateInterestsDto } from './dto/update-interests.dto.js';
 import { ProfileService } from './profile.service.js';
 import 'multer';
 
@@ -44,6 +45,14 @@ export class ProfileController {
     return this.profileService.updateMyProfile(user.userId, dto);
   }
 
+  @Patch('me/interests')
+  updateMyInterests(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: UpdateInterestsDto,
+  ) {
+    return this.profileService.updateMyInterests(user.userId, dto);
+  }
+  
   @Post('me/avatar')
   @ApiConsumes('multipart/form-data')
   @ApiBody({

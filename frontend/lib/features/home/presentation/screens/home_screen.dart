@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _role;
   bool _organizationApproved = false;
   bool _organizationSuspended = false;
+  bool _showAccountBanner = true;
+  Timer? _accountBannerTimer;
 
   @override
   void initState() {
@@ -37,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _hasToken = false;
         _isLoadingAccount = false;
       });
+      _hideAccountBannerSoon();
       return;
     }
 
@@ -50,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _organizationSuspended = response.data['organizationSuspended'] == true;
         _isLoadingAccount = false;
       });
+      _hideAccountBannerSoon();
     } on DioException catch (error) {
       if (!mounted) return;
       setState(() {
@@ -58,7 +64,21 @@ class _HomeScreenState extends State<HomeScreen> {
         // until the backend has confirmed the user's role.
         if (error.response?.statusCode == 401) _hasToken = false;
       });
+      _hideAccountBannerSoon();
     }
+  }
+
+  void _hideAccountBannerSoon() {
+    _accountBannerTimer?.cancel();
+    _accountBannerTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _showAccountBanner = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _accountBannerTimer?.cancel();
+    super.dispose();
   }
 
   List<_HomeTab> get _tabs {
@@ -69,10 +89,16 @@ class _HomeScreenState extends State<HomeScreen> {
           page: Center(child: Text('Explore events'))),
     ];
 
-    if (_role == 'organizer' && _organizationApproved && !_organizationSuspended) {
-      tabs.add(const _HomeTab(label: 'Create', icon: Icons.add_box_outlined,
-          selectedIcon: Icons.add_box, page: PickMediaScreen()));
-    }
+    final canPublish = _role == 'organizer' &&
+        _organizationApproved && !_organizationSuspended;
+    tabs.add(_HomeTab(
+      label: 'Upload',
+      icon: Icons.add_box_outlined,
+      selectedIcon: Icons.add_box,
+      page: canPublish
+          ? const PickMediaScreen()
+          : const _UploadAccessMessage(),
+    ));
 
     if (_hasToken) {
       tabs.addAll(const [
@@ -123,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          Container(
+          if (_showAccountBanner) Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             color: Theme.of(context).colorScheme.surface,
@@ -155,6 +181,38 @@ class _HomeScreenState extends State<HomeScreen> {
               label: tab.label,
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _UploadAccessMessage extends StatelessWidget {
+  const _UploadAccessMessage();
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add_box_outlined,
+                size: 48, color: colorScheme.primary),
+            const SizedBox(height: 16),
+            Text('Upload an event',
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(
+              'Only an approved organiser can publish an event. Apply for organiser approval to share your event with the JomIn community.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,11 +1,13 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -75,5 +77,26 @@ export class ProfileController {
   @Get(':userId')
   getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
     return this.profileService.getPublicProfile(userId);
+  }
+  
+  @Get('me/saved')
+  getMySaved(@CurrentUser() user: AuthenticatedUser) {
+    return this.profileService.getSavedEvents(user.userId);
+  }
+
+  @Put('me/saved/:eventId')
+  saveEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('eventId', new ParseUUIDPipe()) eventId: string,
+  ) {
+    return this.profileService.saveEvent(user.userId, eventId);
+  }
+
+  @Delete('me/saved/:eventId')
+  unsaveEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('eventId', new ParseUUIDPipe()) eventId: string,
+  ) {
+    return this.profileService.unsaveEvent(user.userId, eventId);
   }
 }

@@ -9,6 +9,7 @@ import 'package:frontend/core/token_storage.dart';
 
 import '../../../events/presentation/screens/pick_media_screen.dart';
 import '../../../profile/screen/my_profile_screen.dart';
+import '../../../profile/screen/save_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -347,6 +348,8 @@ class _EventFeedState extends State<_EventFeed> {
                               const Icon(Icons.chat_bubble_outline, size: 18),
                               const SizedBox(width: 4),
                               Text('${post['commentCount'] ?? 0}'),
+                              const SizedBox(width: 8),
+                              SaveButton(eventId: post['id'] as String),
                               const Spacer(),
                               FilledButton(
                                 onPressed: () => _openRegistration(

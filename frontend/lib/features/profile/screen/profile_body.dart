@@ -2,16 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/profile_model.dart';
+import 'saved_posts_view.dart';
 
 /// The profile layout, shared by "my profile" (isOwn: true) and the
 /// profile of another user (isOwn: false).
-class ProfileBody extends StatelessWidget {
+class ProfileBody extends StatefulWidget {
   const ProfileBody({super.key, required this.profile, this.isOwn = true});
 
   final ProfileModel profile;
   final bool isOwn;
 
+  @override
+  State<ProfileBody> createState() => _ProfileBodyState();
+}
+
+class _ProfileBodyState extends State<ProfileBody> {
+  int _tab = 0; // 0 = Overview, 1 = Saved
+
+  ProfileModel get profile => widget.profile;
+  bool get isOwn => widget.isOwn;
   bool get _isOrganizer => profile.role == 'organizer';
+  bool get _showSaved => isOwn && _tab == 1;
 
   @override
   Widget build(BuildContext context) {
@@ -115,6 +126,38 @@ class ProfileBody extends StatelessWidget {
           ),
         ],
 
+        // Own profile only: switch between Overview and Saved posts.
+        if (isOwn) ...[
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<int>(
+              segments: const [
+                ButtonSegment(
+                  value: 0,
+                  label: Text('Overview'),
+                  icon: Icon(Icons.person_outline),
+                ),
+                ButtonSegment(
+                  value: 1,
+                  label: Text('Saved'),
+                  icon: Icon(Icons.bookmark_border),
+                ),
+              ],
+              selected: {_tab},
+              onSelectionChanged: (selection) =>
+                  setState(() => _tab = selection.first),
+            ),
+          ),
+        ],
+
+        if (_showSaved)
+          const Padding(
+            padding: EdgeInsets.only(top: 16),
+            child: SavedPostsView(),
+          ),
+
+        if (!_showSaved) ...[
         _Section(
           title: 'Interests',
           child: profile.interests.isEmpty
@@ -213,6 +256,7 @@ class ProfileBody extends StatelessWidget {
                     },
                   ),
           ),
+        ],
       ],
     );
   }

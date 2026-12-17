@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../auth/presentation/logout_action.dart';
+import 'package:go_router/go_router.dart';
+
 import '../providers/profile_provider.dart';
 import 'profile_body.dart';
+import 'package:frontend/core/errors/app_error_view.dart';
+import 'package:frontend/core/errors/error_report_dialog.dart';
 
 const Color _accent = Color(0xFFE85D86);
 
@@ -20,7 +23,15 @@ class MyProfileScreen extends ConsumerWidget {
             Expanded(
               child: profileAsync.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stack) => Center(child: Text('Error: $error')),
+                error: (error, _) => AppErrorView(
+                  error: error,
+                  onRetry: () => ref.invalidate(myProfileProvider),
+                  onReport: (err) => showErrorReportDialog(
+                    context,
+                    appError: err,
+                    screenName: 'MyProfileScreen',
+                  ),
+                ),
                 data: (profile) => RefreshIndicator(
                   onRefresh: () async {
                     ref.invalidate(myProfileProvider);
@@ -30,7 +41,6 @@ class MyProfileScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            // Temporary home for log out; move to a settings page later.
             const Divider(height: 1),
             TextButton.icon(
               style: TextButton.styleFrom(
@@ -42,9 +52,9 @@ class MyProfileScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              onPressed: () => confirmLogout(context),
-              icon: const Icon(Icons.logout),
-              label: const Text('Log out'),
+              onPressed: () => context.push('/settings'),
+              icon: const Icon(Icons.settings_outlined),
+              label: const Text('Settings'),
             ),
           ],
         ),

@@ -9,6 +9,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { UpdateInterestsDto } from './dto/update-interests.dto.js';
 import 'multer';
 
 const AVATAR_TYPES: Record<string, string> = {
@@ -223,6 +224,33 @@ export class ProfileService {
     };
   }
 
+  async updateMyInterests(userId: string, dto: UpdateInterestsDto) {
+    const interestIds = [...new Set(dto.interestIds)];
+
+    const valid = await this.prisma.interests.findMany({
+      where: { interest_id: { in: interestIds } },
+      select: { interest_id: true },
+    });
+    if (valid.length !== interestIds.length) {
+      throw new BadRequestException(
+        'One or more selected interests are invalid.',
+      );
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.student_interests.deleteMany({ where: { user_id: userId } }),
+      this.prisma.student_interests.createMany({
+        data: interestIds.map((interestId) => ({
+          user_id: userId,
+          interest_id: interestId,
+        })),
+        skipDuplicates: true,
+      }),
+    ]);
+
+    return this.getMyProfile(userId);
+  }
+  
   async updateMyProfile(userId: string, dto: UpdateProfileDto) {
     const exists = await this.prisma.users.findUnique({
       where: { user_id: userId },

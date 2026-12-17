@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../auth/presentation/logout_action.dart';
+import 'package:go_router/go_router.dart';
+
 import '../providers/profile_provider.dart';
 import 'profile_body.dart';
 
@@ -30,7 +31,6 @@ class MyProfileScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            // Temporary home for log out; move to a settings page later.
             const Divider(height: 1),
             TextButton.icon(
               style: TextButton.styleFrom(
@@ -42,9 +42,9 @@ class MyProfileScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              onPressed: () => confirmLogout(context),
-              icon: const Icon(Icons.logout),
-              label: const Text('Log out'),
+              onPressed: () => context.push('/settings'),
+              icon: const Icon(Icons.settings_outlined),
+              label: const Text('Settings'),
             ),
           ],
         ),

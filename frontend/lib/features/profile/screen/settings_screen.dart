@@ -2,19 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../auth/presentation/logout_action.dart';
+import '../../../core/theme/theme_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
+    final lightMode = ref.watch(themeControllerProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: SafeArea(
         child: ListView(
           children: [
+            SwitchListTile(
+              secondary: const Icon(Icons.light_mode_outlined),
+              title: const Text('Light mode'),
+              subtitle: const Text('Use a light appearance throughout the app'),
+              value: lightMode,
+              onChanged: (value) => ref.read(themeControllerProvider.notifier).setLightMode(value),
+            ),
+            const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.interests_outlined),
               title: const Text('Edit interests'),

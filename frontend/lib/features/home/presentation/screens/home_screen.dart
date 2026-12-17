@@ -133,7 +133,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Image.asset('assets/images/JomIn_ExpandedLogo.png', height: 32),
+        title: Image.asset(
+          'assets/images/JomIn_ExpandedLogo.png',
+          height: 32,
+        ),
         actions: [
           if (_role == 'admin')
             IconButton(

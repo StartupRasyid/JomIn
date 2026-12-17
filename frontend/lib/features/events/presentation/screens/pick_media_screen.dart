@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../data/media_picker_service.dart';
+import 'package:frontend/core/errors/app_error_handler.dart';
+import 'package:frontend/core/errors/error_report_dialog.dart';
 
 class PickMediaScreen extends StatefulWidget {
   const PickMediaScreen({super.key});
@@ -28,8 +30,14 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open gallery: $e')),
+      AppErrorHandler.showSnackBar(
+        context,
+        e,
+        onReport: (err) => showErrorReportDialog(
+          context,
+          appError: err,
+          screenName: 'PickMediaScreen',
+        ),
       );
     } finally {
       if (mounted) setState(() => _isPicking = false);
@@ -170,15 +178,15 @@ class _PickMediaScreenState extends State<PickMediaScreen> {
                 ? null
                 : () {
                     context.push(
-                      '/create-event',
+                      '/editor-canvas',
                       extra: List<PickedMediaResult>.from(_selectedMediaList),
                     );
                   },
             icon: const Icon(Icons.arrow_forward),
             label: Text(
               _selectedMediaList.isEmpty
-                  ? 'Continue to Event Details'
-                  : 'Continue with ${_selectedMediaList.length} Item${_selectedMediaList.length == 1 ? '' : 's'}',
+                  ? 'Continue to Editor'
+                  : 'Edit Poster (${_selectedMediaList.length} Item${_selectedMediaList.length == 1 ? '' : 's'})',
             ),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),

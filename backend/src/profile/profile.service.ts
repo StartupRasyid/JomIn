@@ -222,7 +222,7 @@ export class ProfileService {
         : [],
     };
   }
-  
+
   async updateMyProfile(userId: string, dto: UpdateProfileDto) {
     const exists = await this.prisma.users.findUnique({
       where: { user_id: userId },
@@ -322,5 +322,61 @@ export class ProfileService {
     }
 
     return this.getMyProfile(userId);
+  }
+  
+  async getSavedEvents(userId: string) {
+    const rows = await this.prisma.event_wishlists.findMany({
+      where: { user_id: userId },
+      orderBy: { created_at: 'desc' },
+      select: {
+        created_at: true,
+        events: {
+          select: {
+            event_id: true,
+            title: true,
+            media_url: true,
+            media_type: true,
+            location: true,
+            start_time: true,
+            users: { select: { full_name: true } },
+          },
+        },
+      },
+    });
+
+    return rows.map((r) => ({
+      eventId: r.events.event_id,
+      title: r.events.title,
+      mediaUrl: r.events.media_url,
+      mediaType: r.events.media_type,
+      location: r.events.location,
+      startTime: r.events.start_time,
+      organizerName: r.events.users.full_name,
+      savedAt: r.created_at,
+    }));
+  }
+
+  async saveEvent(userId: string, eventId: string) {
+    const event = await this.prisma.events.findUnique({
+      where: { event_id: eventId },
+      select: { event_id: true },
+    });
+    if (!event) {
+      throw new NotFoundException('Event not found');
+    }
+
+    await this.prisma.event_wishlists.upsert({
+      where: { user_id_event_id: { user_id: userId, event_id: eventId } },
+      create: { user_id: userId, event_id: eventId },
+      update: {},
+    });
+    return { saved: true };
+  }
+
+  async unsaveEvent(userId: string, eventId: string) {
+    await this.prisma.event_wishlists.deleteMany({
+      where: { user_id: userId, event_id: eventId },
+    });
+    return { saved: false };
   }
 }

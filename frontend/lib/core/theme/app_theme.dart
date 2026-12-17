@@ -24,6 +24,7 @@ class AppTheme {
 
   // Secondary text colour
   static const Color secondaryTextColor = Color(0xFFBDB3B8);
+  static const Color pinkColor = Color(0xFFE85D86);
 
   // ==========================================
   // DARK THEME CONFIGURATION
@@ -53,6 +54,30 @@ class AppTheme {
     ),
 
     // Button styling
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: primaryColor,
+        foregroundColor: textColor,
+      ),
+    ),
+  );
+
+  static final ThemeData lightTheme = ThemeData(
+    brightness: Brightness.light,
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: primaryColor,
+      brightness: Brightness.light,
+      surface: const Color(0xFFFFFFFF),
+      primary: primaryColor,
+      onPrimary: textColor,
+    ),
+    scaffoldBackgroundColor: const Color(0xFFF7F4F5),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFFF7F4F5),
+      foregroundColor: Color(0xFF251D22),
+      elevation: 0,
+    ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryColor,

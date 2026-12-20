@@ -59,6 +59,7 @@ export class ProfileService {
         year_of_study: true,
         role: true,
         avatar_url: true,
+        banner_url: true,
         student_profiles: { select: { bio: true } },
         events: {
           orderBy: { created_at: 'desc' },
@@ -139,6 +140,7 @@ export class ProfileService {
       yearOfStudy: user.year_of_study,
       role: user.role,
       avatarUrl: user.avatar_url,
+      bannerUrl: user.banner_url,
       bio: user.student_profiles?.bio ?? null,
       postCount: user.events.length,
       followersCount: 0,
@@ -176,6 +178,7 @@ export class ProfileService {
         year_of_study: true,
         role: true,
         avatar_url: true,
+        banner_url: true,
         student_profiles: { select: { bio: true } },
         student_interests: {
           select: { interests: { select: { interest_id: true, name: true } } },
@@ -206,6 +209,7 @@ export class ProfileService {
       yearOfStudy: user.year_of_study,
       role: user.role,
       avatarUrl: user.avatar_url,
+      bannerUrl: user.banner_url,
       bio: user.student_profiles?.bio ?? null,
       interests: user.student_interests.map((si) => ({
         interestId: si.interests.interest_id,
@@ -406,5 +410,73 @@ export class ProfileService {
       where: { user_id: userId, event_id: eventId },
     });
     return { saved: false };
+  }
+
+  async uploadBanner(userId: string, file: Express.Multer.File) {
+    if (!file) {
+      throw new BadRequestException('No image file provided.');
+    }
+    const ext = AVATAR_TYPES[file.mimetype];
+    if (!ext) {
+      throw new BadRequestException('Banner must be a JPG, PNG or WebP image.');
+    }
+
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { banner_url: true },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const filePath = `banners/${userId}/${randomUUID()}${ext}`;
+    const { error } = await this.supabase.storage
+      .from(this.bucket)
+      .upload(filePath, file.buffer, {
+        contentType: file.mimetype,
+        upsert: false,
+      });
+    if (error) {
+      throw new InternalServerErrorException(`Upload failed: ${error.message}`);
+    }
+
+    const { data } = this.supabase.storage
+      .from(this.bucket)
+      .getPublicUrl(filePath);
+
+    await this.prisma.users.update({
+      where: { user_id: userId },
+      data: { banner_url: data.publicUrl, updated_at: new Date() },
+    });
+
+    await this.removeStoredImage(user.banner_url, 'banners');
+    return this.getMyProfile(userId);
+  }
+
+  async removeBanner(userId: string) {
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { banner_url: true },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    await this.prisma.users.update({
+      where: { user_id: userId },
+      data: { banner_url: null, updated_at: new Date() },
+    });
+
+    await this.removeStoredImage(user.banner_url, 'banners');
+    return this.getMyProfile(userId);
+  }
+
+  // Best effort: delete an old file from storage so files don't pile up.
+  private async removeStoredImage(url: string | null, folder: string) {
+    const marker = `/${this.bucket}/`;
+    if (url && url.includes(`${marker}${folder}/`)) {
+      const path = url.split(marker)[1];
+      await this.supabase.storage.from(this.bucket).remove([path]);
+    }
   }
 }

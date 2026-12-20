@@ -70,17 +70,6 @@ class ProfileBody extends StatelessWidget {
               child: const Text('Edit profile'),
             ),
           ),
-          if (profile.role == 'student') ...[
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () => context.push('/organization-application'),
-                icon: const Icon(Icons.apartment_outlined),
-                label: const Text('Apply for organisation recognition'),
-              ),
-            ),
-          ],
         ],
 
         // Stats: organisers see Posts / Followers. Students see

@@ -10,6 +10,7 @@ import 'package:frontend/core/token_storage.dart';
 import '../../../events/presentation/screens/pick_media_screen.dart';
 import '../../../profile/screen/my_profile_screen.dart';
 import '../../../profile/screen/save_button.dart';
+import '../../../profile/screen/saved_posts_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -104,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_hasToken) {
       tabs.addAll(const [
         _HomeTab(label: 'Saved', icon: Icons.bookmark_border,
-            selectedIcon: Icons.bookmark, page: Center(child: Text('Saved events'))),
+            selectedIcon: Icons.bookmark, page: SavedPostsPage()),
         _HomeTab(label: 'Profile', icon: Icons.person_outline,
             selectedIcon: Icons.person, page: MyProfileScreen()),
       ]);

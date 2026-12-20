@@ -6,6 +6,7 @@ import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { AdminService } from './admin.service.js';
 import { AdminOnlyGuard } from './admin-only.guard.js';
+import { OrganizationApplicationsService } from '../profile/organization-applications.service.js';
 
 class WarningDto {
   @IsString() @MinLength(3) @MaxLength(500) reason!: string;
@@ -26,9 +27,10 @@ class ReportStatusDto {
 @UseGuards(JwtAuthGuard, AdminOnlyGuard)
 @Controller('admin')
 export class AdminController {
-  constructor(private readonly service: AdminService) {}
+  constructor(private readonly service: AdminService, private readonly applications: OrganizationApplicationsService) {}
   @Get('overview') overview() { return this.service.overview(); }
   @Get('organizations') organizations() { return this.service.organizations(); }
+  @Get('organizations/:id/proof') organizationProof(@Param('id') id: string) { return this.applications.proofUrl(id); }
   @Patch('organizations/:id/approve') approve(@Param('id') id: string) { return this.service.reviewOrganization(id, 'approved'); }
   @Patch('organizations/:id/review') reviewOrganization(@Param('id') id: string, @Body() dto: OrganizationReviewDto) { return this.service.reviewOrganization(id, dto.status, dto.reason); }
   @Patch('organizations/:id/suspend') suspend(@Param('id') id: string, @Body() dto: ReasonDto) { return this.service.suspendOrganization(id, dto.reason); }

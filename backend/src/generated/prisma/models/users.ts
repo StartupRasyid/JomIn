@@ -346,6 +346,7 @@ export type usersWhereInput = {
   reviewed_reports?: Prisma.ReportsListRelationFilter
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
+  organization_application?: Prisma.XOR<Prisma.Organization_applicationsNullableScalarRelationFilter, Prisma.organization_applicationsWhereInput> | null
 }
 
 export type usersOrderByWithRelationInput = {
@@ -382,6 +383,7 @@ export type usersOrderByWithRelationInput = {
   reviewed_reports?: Prisma.reportsOrderByRelationAggregateInput
   student_interests?: Prisma.student_interestsOrderByRelationAggregateInput
   student_profiles?: Prisma.student_profilesOrderByWithRelationInput
+  organization_application?: Prisma.organization_applicationsOrderByWithRelationInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -421,6 +423,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   reviewed_reports?: Prisma.ReportsListRelationFilter
   student_interests?: Prisma.Student_interestsListRelationFilter
   student_profiles?: Prisma.XOR<Prisma.Student_profilesNullableScalarRelationFilter, Prisma.student_profilesWhereInput> | null
+  organization_application?: Prisma.XOR<Prisma.Organization_applicationsNullableScalarRelationFilter, Prisma.organization_applicationsWhereInput> | null
 }, "user_id" | "email">
 
 export type usersOrderByWithAggregationInput = {
@@ -509,6 +512,7 @@ export type usersCreateInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -545,6 +549,7 @@ export type usersUncheckedCreateInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersUpdateInput = {
@@ -581,6 +586,7 @@ export type usersUpdateInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -617,6 +623,7 @@ export type usersUncheckedUpdateInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -915,6 +922,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type usersCreateNestedOneWithoutOrganization_applicationInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutOrganization_applicationInput, Prisma.usersUncheckedCreateWithoutOrganization_applicationInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutOrganization_applicationInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutOrganization_applicationNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutOrganization_applicationInput, Prisma.usersUncheckedCreateWithoutOrganization_applicationInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutOrganization_applicationInput
+  upsert?: Prisma.usersUpsertWithoutOrganization_applicationInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutOrganization_applicationInput, Prisma.usersUpdateWithoutOrganization_applicationInput>, Prisma.usersUncheckedUpdateWithoutOrganization_applicationInput>
+}
+
 export type usersCreateNestedOneWithoutSubmitted_reportsInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutSubmitted_reportsInput, Prisma.usersUncheckedCreateWithoutSubmitted_reportsInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmitted_reportsInput
@@ -1020,6 +1041,7 @@ export type usersCreateWithoutAi_chat_sessionsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
@@ -1055,6 +1077,7 @@ export type usersUncheckedCreateWithoutAi_chat_sessionsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutAi_chat_sessionsInput = {
@@ -1106,6 +1129,7 @@ export type usersUpdateWithoutAi_chat_sessionsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
@@ -1141,6 +1165,7 @@ export type usersUncheckedUpdateWithoutAi_chat_sessionsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutCommittee_applicationsInput = {
@@ -1176,6 +1201,7 @@ export type usersCreateWithoutCommittee_applicationsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
@@ -1211,6 +1237,7 @@ export type usersUncheckedCreateWithoutCommittee_applicationsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutCommittee_applicationsInput = {
@@ -1262,6 +1289,7 @@ export type usersUpdateWithoutCommittee_applicationsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
@@ -1297,6 +1325,7 @@ export type usersUncheckedUpdateWithoutCommittee_applicationsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_analytics_logsInput = {
@@ -1332,6 +1361,7 @@ export type usersCreateWithoutEvent_analytics_logsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
@@ -1367,6 +1397,7 @@ export type usersUncheckedCreateWithoutEvent_analytics_logsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_analytics_logsInput = {
@@ -1418,6 +1449,7 @@ export type usersUpdateWithoutEvent_analytics_logsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
@@ -1453,6 +1485,7 @@ export type usersUncheckedUpdateWithoutEvent_analytics_logsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_commentsInput = {
@@ -1488,6 +1521,7 @@ export type usersCreateWithoutEvent_commentsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_commentsInput = {
@@ -1523,6 +1557,7 @@ export type usersUncheckedCreateWithoutEvent_commentsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_commentsInput = {
@@ -1574,6 +1609,7 @@ export type usersUpdateWithoutEvent_commentsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_commentsInput = {
@@ -1609,6 +1645,7 @@ export type usersUncheckedUpdateWithoutEvent_commentsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_likesInput = {
@@ -1644,6 +1681,7 @@ export type usersCreateWithoutEvent_likesInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_likesInput = {
@@ -1679,6 +1717,7 @@ export type usersUncheckedCreateWithoutEvent_likesInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_likesInput = {
@@ -1730,6 +1769,7 @@ export type usersUpdateWithoutEvent_likesInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_likesInput = {
@@ -1765,6 +1805,7 @@ export type usersUncheckedUpdateWithoutEvent_likesInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEvent_wishlistsInput = {
@@ -1800,6 +1841,7 @@ export type usersCreateWithoutEvent_wishlistsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
@@ -1835,6 +1877,7 @@ export type usersUncheckedCreateWithoutEvent_wishlistsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEvent_wishlistsInput = {
@@ -1886,6 +1929,7 @@ export type usersUpdateWithoutEvent_wishlistsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
@@ -1921,6 +1965,7 @@ export type usersUncheckedUpdateWithoutEvent_wishlistsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEventsInput = {
@@ -1956,6 +2001,7 @@ export type usersCreateWithoutEventsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEventsInput = {
@@ -1991,6 +2037,7 @@ export type usersUncheckedCreateWithoutEventsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEventsInput = {
@@ -2042,6 +2089,7 @@ export type usersUpdateWithoutEventsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEventsInput = {
@@ -2077,6 +2125,7 @@ export type usersUncheckedUpdateWithoutEventsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutStudent_interestsInput = {
@@ -2112,6 +2161,7 @@ export type usersCreateWithoutStudent_interestsInput = {
   submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutStudent_interestsInput = {
@@ -2147,6 +2197,7 @@ export type usersUncheckedCreateWithoutStudent_interestsInput = {
   submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutStudent_interestsInput = {
@@ -2198,6 +2249,7 @@ export type usersUpdateWithoutStudent_interestsInput = {
   submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_interestsInput = {
@@ -2233,6 +2285,7 @@ export type usersUncheckedUpdateWithoutStudent_interestsInput = {
   submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutStudent_profilesInput = {
@@ -2268,6 +2321,7 @@ export type usersCreateWithoutStudent_profilesInput = {
   submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutStudent_profilesInput = {
@@ -2303,6 +2357,7 @@ export type usersUncheckedCreateWithoutStudent_profilesInput = {
   submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutStudent_profilesInput = {
@@ -2354,6 +2409,7 @@ export type usersUpdateWithoutStudent_profilesInput = {
   submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutStudent_profilesInput = {
@@ -2389,6 +2445,167 @@ export type usersUncheckedUpdateWithoutStudent_profilesInput = {
   submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutOrganization_applicationInput = {
+  user_id?: string
+  email: string
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  is_verified?: boolean
+  avatar_url?: string | null
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  ban_reason?: string | null
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
+  issued_warnings?: Prisma.admin_warningsCreateNestedManyWithoutIssuerInput
+  received_warnings?: Prisma.admin_warningsCreateNestedManyWithoutTargetInput
+  ai_chat_sessions?: Prisma.ai_chat_sessionsCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
+  student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutOrganization_applicationInput = {
+  user_id?: string
+  email: string
+  password_hash: string
+  full_name: string
+  role?: $Enums.user_role | null
+  faculty?: string | null
+  year_of_study?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  is_verified?: boolean
+  avatar_url?: string | null
+  is_banned?: boolean
+  organization_approved?: boolean
+  organization_suspended?: boolean
+  warning_count?: number
+  ban_reason?: string | null
+  organization_review_status?: string
+  organization_review_reason?: string | null
+  organization_suspension_reason?: string | null
+  issued_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutIssuerInput
+  received_warnings?: Prisma.admin_warningsUncheckedCreateNestedManyWithoutTargetInput
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedCreateNestedManyWithoutUsersInput
+  committee_applications?: Prisma.committee_applicationsUncheckedCreateNestedManyWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutUsersInput
+  event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutUsersInput
+  event_likes?: Prisma.event_likesUncheckedCreateNestedManyWithoutUsersInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedCreateNestedManyWithoutUsersInput
+  events?: Prisma.eventsUncheckedCreateNestedManyWithoutUsersInput
+  submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
+  reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
+  student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
+  student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutOrganization_applicationInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutOrganization_applicationInput, Prisma.usersUncheckedCreateWithoutOrganization_applicationInput>
+}
+
+export type usersUpsertWithoutOrganization_applicationInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutOrganization_applicationInput, Prisma.usersUncheckedUpdateWithoutOrganization_applicationInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutOrganization_applicationInput, Prisma.usersUncheckedCreateWithoutOrganization_applicationInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutOrganization_applicationInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutOrganization_applicationInput, Prisma.usersUncheckedUpdateWithoutOrganization_applicationInput>
+}
+
+export type usersUpdateWithoutOrganization_applicationInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issued_warnings?: Prisma.admin_warningsUpdateManyWithoutIssuerNestedInput
+  received_warnings?: Prisma.admin_warningsUpdateManyWithoutTargetNestedInput
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
+  student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutOrganization_applicationInput = {
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableEnumuser_roleFieldUpdateOperationsInput | $Enums.user_role | null
+  faculty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  year_of_study?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_approved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  organization_suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warning_count?: Prisma.IntFieldUpdateOperationsInput | number
+  ban_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_review_status?: Prisma.StringFieldUpdateOperationsInput | string
+  organization_review_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization_suspension_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issued_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutIssuerNestedInput
+  received_warnings?: Prisma.admin_warningsUncheckedUpdateManyWithoutTargetNestedInput
+  ai_chat_sessions?: Prisma.ai_chat_sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  committee_applications?: Prisma.committee_applicationsUncheckedUpdateManyWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutUsersNestedInput
+  event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutUsersNestedInput
+  event_likes?: Prisma.event_likesUncheckedUpdateManyWithoutUsersNestedInput
+  event_wishlists?: Prisma.event_wishlistsUncheckedUpdateManyWithoutUsersNestedInput
+  events?: Prisma.eventsUncheckedUpdateManyWithoutUsersNestedInput
+  submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
+  reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
+  student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
+  student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutSubmitted_reportsInput = {
@@ -2424,6 +2641,7 @@ export type usersCreateWithoutSubmitted_reportsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutSubmitted_reportsInput = {
@@ -2459,6 +2677,7 @@ export type usersUncheckedCreateWithoutSubmitted_reportsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutSubmitted_reportsInput = {
@@ -2499,6 +2718,7 @@ export type usersCreateWithoutReviewed_reportsInput = {
   submitted_reports?: Prisma.reportsCreateNestedManyWithoutReporterInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutReviewed_reportsInput = {
@@ -2534,6 +2754,7 @@ export type usersUncheckedCreateWithoutReviewed_reportsInput = {
   submitted_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReporterInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutReviewed_reportsInput = {
@@ -2585,6 +2806,7 @@ export type usersUpdateWithoutSubmitted_reportsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutSubmitted_reportsInput = {
@@ -2620,6 +2842,7 @@ export type usersUncheckedUpdateWithoutSubmitted_reportsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUpsertWithoutReviewed_reportsInput = {
@@ -2666,6 +2889,7 @@ export type usersUpdateWithoutReviewed_reportsInput = {
   submitted_reports?: Prisma.reportsUpdateManyWithoutReporterNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutReviewed_reportsInput = {
@@ -2701,6 +2925,7 @@ export type usersUncheckedUpdateWithoutReviewed_reportsInput = {
   submitted_reports?: Prisma.reportsUncheckedUpdateManyWithoutReporterNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutIssued_warningsInput = {
@@ -2736,6 +2961,7 @@ export type usersCreateWithoutIssued_warningsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutIssued_warningsInput = {
@@ -2771,6 +2997,7 @@ export type usersUncheckedCreateWithoutIssued_warningsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutIssued_warningsInput = {
@@ -2811,6 +3038,7 @@ export type usersCreateWithoutReceived_warningsInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutReceived_warningsInput = {
@@ -2846,6 +3074,7 @@ export type usersUncheckedCreateWithoutReceived_warningsInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutReceived_warningsInput = {
@@ -2897,6 +3126,7 @@ export type usersUpdateWithoutIssued_warningsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutIssued_warningsInput = {
@@ -2932,6 +3162,7 @@ export type usersUncheckedUpdateWithoutIssued_warningsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUpsertWithoutReceived_warningsInput = {
@@ -2978,6 +3209,7 @@ export type usersUpdateWithoutReceived_warningsInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutReceived_warningsInput = {
@@ -3013,6 +3245,7 @@ export type usersUncheckedUpdateWithoutReceived_warningsInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutEmail_verification_tokensInput = {
@@ -3048,6 +3281,7 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   reviewed_reports?: Prisma.reportsCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
@@ -3083,6 +3317,7 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   reviewed_reports?: Prisma.reportsUncheckedCreateNestedManyWithoutReviewerInput
   student_interests?: Prisma.student_interestsUncheckedCreateNestedManyWithoutUsersInput
   student_profiles?: Prisma.student_profilesUncheckedCreateNestedOneWithoutUsersInput
+  organization_application?: Prisma.organization_applicationsUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutEmail_verification_tokensInput = {
@@ -3134,6 +3369,7 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   reviewed_reports?: Prisma.reportsUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
@@ -3169,6 +3405,7 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   reviewed_reports?: Prisma.reportsUncheckedUpdateManyWithoutReviewerNestedInput
   student_interests?: Prisma.student_interestsUncheckedUpdateManyWithoutUsersNestedInput
   student_profiles?: Prisma.student_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  organization_application?: Prisma.organization_applicationsUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 
@@ -3344,6 +3581,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviewed_reports?: boolean | Prisma.users$reviewed_reportsArgs<ExtArgs>
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
+  organization_application?: boolean | Prisma.users$organization_applicationArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -3429,6 +3667,7 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   reviewed_reports?: boolean | Prisma.users$reviewed_reportsArgs<ExtArgs>
   student_interests?: boolean | Prisma.users$student_interestsArgs<ExtArgs>
   student_profiles?: boolean | Prisma.users$student_profilesArgs<ExtArgs>
+  organization_application?: boolean | Prisma.users$organization_applicationArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3451,6 +3690,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     reviewed_reports: Prisma.$reportsPayload<ExtArgs>[]
     student_interests: Prisma.$student_interestsPayload<ExtArgs>[]
     student_profiles: Prisma.$student_profilesPayload<ExtArgs> | null
+    organization_application: Prisma.$organization_applicationsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     user_id: string
@@ -3880,6 +4120,7 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   reviewed_reports<T extends Prisma.users$reviewed_reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$reviewed_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reportsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student_interests<T extends Prisma.users$student_interestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_interestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$student_interestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student_profiles<T extends Prisma.users$student_profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$student_profilesArgs<ExtArgs>>): Prisma.Prisma__student_profilesClient<runtime.Types.Result.GetResult<Prisma.$student_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  organization_application<T extends Prisma.users$organization_applicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$organization_applicationArgs<ExtArgs>>): Prisma.Prisma__organization_applicationsClient<runtime.Types.Result.GetResult<Prisma.$organization_applicationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4649,6 +4890,25 @@ export type users$student_profilesArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.student_profilesInclude<ExtArgs> | null
   where?: Prisma.student_profilesWhereInput
+}
+
+/**
+ * users.organization_application
+ */
+export type users$organization_applicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the organization_applications
+   */
+  select?: Prisma.organization_applicationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the organization_applications
+   */
+  omit?: Prisma.organization_applicationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.organization_applicationsInclude<ExtArgs> | null
+  where?: Prisma.organization_applicationsWhereInput
 }
 
 /**

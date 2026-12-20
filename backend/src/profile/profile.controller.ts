@@ -25,6 +25,8 @@ import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { UpdateInterestsDto } from './dto/update-interests.dto.js';
 import { ProfileService } from './profile.service.js';
+import { OrganizationApplicationsService } from './organization-applications.service.js';
+import { OrganizationApplicationDto } from './dto/organization-application.dto.js';
 import 'multer';
 
 @ApiTags('Profile')
@@ -32,7 +34,21 @@ import 'multer';
 @UseGuards(JwtAuthGuard)
 @Controller('profile')
 export class ProfileController {
-  constructor(private readonly profileService: ProfileService) {}
+  constructor(private readonly profileService: ProfileService,
+    private readonly applications: OrganizationApplicationsService) {}
+
+  @Get('me/organization-application')
+  myOrganizationApplication(@CurrentUser() user: AuthenticatedUser) {
+    return this.applications.mine(user.userId);
+  }
+
+  @Post('me/organization-application')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, files: 1 } }))
+  submitOrganizationApplication(@CurrentUser() user: AuthenticatedUser,
+    @Body() dto: OrganizationApplicationDto, @UploadedFile() file?: Express.Multer.File) {
+    return this.applications.submit(user.userId, dto, file);
+  }
 
   @Get('me')
   getMyProfile(@CurrentUser() user: AuthenticatedUser) {

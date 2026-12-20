@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:frontend/core/api_client.dart';
@@ -9,6 +10,7 @@ import 'package:frontend/core/token_storage.dart';
 
 import '../../../events/presentation/screens/pick_media_screen.dart';
 import '../../../profile/screen/my_profile_screen.dart';
+import '../../../profile/providers/profile_provider.dart';
 import '../../../profile/screen/save_button.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -176,7 +178,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) {
+          setState(() => _selectedIndex = index);
+          if (index == 2 || index == 4) _loadAccount();
+          if (index == 4) ProviderScope.containerOf(context).invalidate(myProfileProvider);
+        },
         destinations: [
           for (final tab in tabs)
             NavigationDestination(

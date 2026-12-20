@@ -99,4 +99,27 @@ export class ProfileController {
   ) {
     return this.profileService.unsaveEvent(user.userId, eventId);
   }
+
+  @Post('me/banner')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { file: { type: 'string', format: 'binary' } },
+    },
+  })
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 8 * 1024 * 1024 } }), // 8 MB
+  )
+  uploadBanner(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    return this.profileService.uploadBanner(user.userId, file);
+  }
+
+  @Delete('me/banner')
+  removeBanner(@CurrentUser() user: AuthenticatedUser) {
+    return this.profileService.removeBanner(user.userId);
+  }
 }

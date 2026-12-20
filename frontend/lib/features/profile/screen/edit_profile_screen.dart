@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +30,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   bool _uploading = false;
   AppError? _error;
   String? _avatarUrl;
+  String? _bannerUrl;
+  bool _bannerBusy = false;
 
   static const List<String> _studyLevels = [
     'Diploma',
@@ -61,6 +62,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     _nameController = TextEditingController(text: widget.profile.fullName);
     _bioController = TextEditingController(text: widget.profile.bio ?? '');
     _avatarUrl = widget.profile.avatarUrl;
+    _bannerUrl = widget.profile.bannerUrl;
     _selectedYearOfStudy = widget.profile.yearOfStudy;
 
     // Parse existing "StudyLevel • FacultyName" if present
@@ -89,16 +91,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.dispose();
   }
 
-  String _messageFrom(DioException e, String fallback) {
-    final data = e.response?.data;
-    final message = data is Map ? data['message'] : null;
-    return message is String
-        ? message
-        : message is List
-            ? message.join('\n')
-            : fallback;
-  }
-
   Future<void> _pickAvatar() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -123,6 +115,52 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       setState(() => _error = AppErrorHandler.parse(e));
     } finally {
       if (mounted) setState(() => _uploading = false);
+    }
+  }
+
+  Future<void> _pickBanner() async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1600,
+      imageQuality: 85,
+    );
+    if (picked == null) return;
+
+    setState(() {
+      _bannerBusy = true;
+      _error = null;
+    });
+
+    try {
+      final updated =
+          await ref.read(profileRepositoryProvider).uploadBanner(picked);
+      ref.invalidate(myProfileProvider);
+      if (!mounted) return;
+      setState(() => _bannerUrl = updated.bannerUrl);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = AppErrorHandler.parse(e));
+    } finally {
+      if (mounted) setState(() => _bannerBusy = false);
+    }
+  }
+
+  Future<void> _removeBanner() async {
+    setState(() {
+      _bannerBusy = true;
+      _error = null;
+    });
+
+    try {
+      await ref.read(profileRepositoryProvider).removeBanner();
+      ref.invalidate(myProfileProvider);
+      if (!mounted) return;
+      setState(() => _bannerUrl = null);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = AppErrorHandler.parse(e));
+    } finally {
+      if (mounted) setState(() => _bannerBusy = false);
     }
   }
 
@@ -173,6 +211,55 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: SizedBox(
+                  height: 120,
+                  width: double.infinity,
+                  child: _bannerBusy
+                      ? const Center(child: CircularProgressIndicator())
+                      : _bannerUrl != null
+                          ? Image.network(
+                              _bannerUrl!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stack) =>
+                                  const Center(
+                                child: Icon(Icons.broken_image),
+                              ),
+                            )
+                          : DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    Theme.of(context).colorScheme.primary,
+                                    Theme.of(context).colorScheme.tertiary,
+                                  ],
+                                ),
+                              ),
+                            ),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton.icon(
+                    onPressed:
+                        _bannerBusy || _saving || _uploading ? null : _pickBanner,
+                    icon: const Icon(Icons.image_outlined),
+                    label: const Text('Change banner'),
+                  ),
+                  if (_bannerUrl != null)
+                    TextButton(
+                      onPressed: _bannerBusy || _saving || _uploading
+                          ? null
+                          : _removeBanner,
+                      child: const Text('Remove'),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
               Center(
                 child: CircleAvatar(
                   radius: 50,

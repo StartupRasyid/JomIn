@@ -256,6 +256,7 @@ export const UsersScalarFieldEnum = {
   updated_at: 'updated_at',
   is_verified: 'is_verified',
   avatar_url: 'avatar_url',
+  banner_url: 'banner_url',
   is_banned: 'is_banned',
   organization_approved: 'organization_approved',
   organization_suspended: 'organization_suspended',

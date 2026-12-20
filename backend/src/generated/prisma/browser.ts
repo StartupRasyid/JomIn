@@ -6,7 +6,7 @@
 /*
  * This file should be your main import to use Prisma-related types and utilities in a browser. 
  * Use it to get access to models, enums, and input types.
- *
+ * 
  * This file does not contain a `PrismaClient` class, nor several other helpers that are intended as server-side only.
  * See `client.ts` for the standard, server-side entry point.
  *
@@ -95,21 +95,21 @@ export type student_profiles = Prisma.student_profilesModel
 export type users = Prisma.usersModel
 /**
  * Model organization_applications
- *
+ * 
  */
 export type organization_applications = Prisma.organization_applicationsModel
 /**
  * Model reports
- *
+ * 
  */
 export type reports = Prisma.reportsModel
 /**
  * Model admin_warnings
- *
+ * 
  */
 export type admin_warnings = Prisma.admin_warningsModel
 /**
  * Model email_verification_tokens
- *
+ * 
  */
 export type email_verification_tokens = Prisma.email_verification_tokensModel

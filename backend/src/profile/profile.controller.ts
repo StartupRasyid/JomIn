@@ -34,8 +34,10 @@ import 'multer';
 @UseGuards(JwtAuthGuard)
 @Controller('profile')
 export class ProfileController {
-  constructor(private readonly profileService: ProfileService,
-    private readonly applications: OrganizationApplicationsService) {}
+  constructor(
+    private readonly profileService: ProfileService,
+    private readonly applications: OrganizationApplicationsService,
+  ) {}
 
   @Get('me/organization-application')
   myOrganizationApplication(@CurrentUser() user: AuthenticatedUser) {
@@ -44,9 +46,14 @@ export class ProfileController {
 
   @Post('me/organization-application')
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, files: 1 } }))
-  submitOrganizationApplication(@CurrentUser() user: AuthenticatedUser,
-    @Body() dto: OrganizationApplicationDto, @UploadedFile() file?: Express.Multer.File) {
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, files: 1 } }),
+  )
+  submitOrganizationApplication(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: OrganizationApplicationDto,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
     return this.applications.submit(user.userId, dto, file);
   }
 
@@ -70,7 +77,7 @@ export class ProfileController {
   ) {
     return this.profileService.updateMyInterests(user.userId, dto);
   }
-  
+
   @Post('me/avatar')
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -89,12 +96,29 @@ export class ProfileController {
     return this.profileService.uploadAvatar(user.userId, file);
   }
 
-  // Keep this below the 'me' routes so 'me' is never read as an id.
-  @Get(':userId')
-  getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
-    return this.profileService.getPublicProfile(userId);
+  @Post('me/banner')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { file: { type: 'string', format: 'binary' } },
+    },
+  })
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 8 * 1024 * 1024 } }), // 8 MB
+  )
+  uploadBanner(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    return this.profileService.uploadBanner(user.userId, file);
   }
-  
+
+  @Delete('me/banner')
+  removeBanner(@CurrentUser() user: AuthenticatedUser) {
+    return this.profileService.removeBanner(user.userId);
+  }
+
   @Get('me/saved')
   getMySaved(@CurrentUser() user: AuthenticatedUser) {
     return this.profileService.getSavedEvents(user.userId);
@@ -114,5 +138,11 @@ export class ProfileController {
     @Param('eventId', new ParseUUIDPipe()) eventId: string,
   ) {
     return this.profileService.unsaveEvent(user.userId, eventId);
+  }
+
+  // Keep this below the 'me' routes so 'me' is never read as an id.
+  @Get(':userId')
+  getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
+    return this.profileService.getPublicProfile(userId);
   }
 }

@@ -33,6 +33,9 @@ class _OrganizationApplicationScreenState
   XFile? _file;
   Map<String, dynamic>? _application;
   bool _loading = true, _busy = false, _declared = false, _hasFile = false;
+  bool _loadFailed = false;
+  bool _proofError = false;
+  final _proofSection = GlobalKey();
   String? _error;
 
   @override
@@ -44,6 +47,7 @@ class _OrganizationApplicationScreenState
   Future<void> _load() async {
     setState(() {
       _loading = true;
+      _loadFailed = false;
       _error = null;
     });
     try {
@@ -68,6 +72,7 @@ class _OrganizationApplicationScreenState
       if (mounted) {
         setState(() {
           _loading = false;
+          _loadFailed = true;
           _error = _message(e);
         });
       }
@@ -94,6 +99,7 @@ class _OrganizationApplicationScreenState
       if (mounted) {
         setState(() {
           _file = file;
+          _proofError = false;
           _error = null;
         });
       }
@@ -104,9 +110,21 @@ class _OrganizationApplicationScreenState
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    if (!_declared ||
-        (_file == null && !_hasFile && _url.text.trim().isEmpty)) {
-      setState(() => _error = 'Add proof and confirm the declaration.');
+    if (_file == null && !_hasFile && _url.text.trim().isEmpty) {
+      setState(() {
+        _proofError = true;
+        _error = null;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _proofSection.currentContext != null) {
+          Scrollable.ensureVisible(_proofSection.currentContext!,
+              duration: const Duration(milliseconds: 300));
+        }
+      });
+      return;
+    }
+    if (!_declared) {
+      setState(() => _error = 'Confirm the declaration to continue.');
       return;
     }
     setState(() {
@@ -165,11 +183,13 @@ class _OrganizationApplicationScreenState
       int max = 150,
       int lines = 1,
       String? Function(String?)? validate,
+      ValueChanged<String>? onChanged,
       TextInputType? keyboard}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
+        onChanged: onChanged,
         maxLength: max,
         maxLines: lines,
         keyboardType: keyboard,
@@ -193,7 +213,7 @@ class _OrganizationApplicationScreenState
       appBar: AppBar(title: const Text('Organisation application')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _application == null && _error != null
+          : _loadFailed
               ? Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(_error!),
@@ -278,6 +298,7 @@ class _OrganizationApplicationScreenState
                                         ? null
                                         : 'Please provide at least 20 characters.'),
                                 Text('Supporting proof',
+                                    key: _proofSection,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleMedium),
@@ -286,18 +307,24 @@ class _OrganizationApplicationScreenState
                                 const SizedBox(height: 12),
                                 _field(_url, 'Proof link (optional)',
                                     max: 2000,
-                                    keyboard: TextInputType.url, validate: (v) {
-                                  if (v == null || v.trim().isEmpty) {
-                                    return null;
-                                  }
-                                  final uri = Uri.tryParse(v.trim());
-                                  return uri != null &&
-                                          ['http', 'https']
-                                              .contains(uri.scheme) &&
-                                          uri.host.isNotEmpty
-                                      ? null
-                                      : 'Enter a valid HTTP or HTTPS link.';
-                                }),
+                                    onChanged: (_) {
+                                      if (_proofError) {
+                                        setState(() => _proofError = false);
+                                      }
+                                    },
+                                    keyboard: TextInputType.url,
+                                    validate: (v) {
+                                      if (v == null || v.trim().isEmpty) {
+                                        return null;
+                                      }
+                                      final uri = Uri.tryParse(v.trim());
+                                      return uri != null &&
+                                              ['http', 'https']
+                                                  .contains(uri.scheme) &&
+                                              uri.host.isNotEmpty
+                                          ? null
+                                          : 'Enter a valid HTTP or HTTPS link.';
+                                    }),
                                 OutlinedButton.icon(
                                     onPressed: _pick,
                                     icon: const Icon(Icons.upload_file),
@@ -305,6 +332,16 @@ class _OrganizationApplicationScreenState
                                         (_hasFile
                                             ? 'Replace uploaded proof'
                                             : 'Upload proof image (max 5 MB)'))),
+                                if (_proofError)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Text(
+                                        'Add a proof image or link to continue.',
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error)),
+                                  ),
                                 CheckboxListTile(
                                     contentPadding: EdgeInsets.zero,
                                     controlAffinity:

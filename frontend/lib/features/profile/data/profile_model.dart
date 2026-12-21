@@ -99,6 +99,7 @@ class ProfileModel {
   final String? bio;
   final String? role;
   final String? avatarUrl;
+  final String? bannerUrl;
   final int postCount;
   final int followersCount;
   final int followingCount;
@@ -118,6 +119,7 @@ class ProfileModel {
     this.bio,
     this.role,
     this.avatarUrl,
+    this.bannerUrl,
     required this.postCount,
     required this.followersCount,
     required this.followingCount,
@@ -144,6 +146,7 @@ class ProfileModel {
       bio: json['bio'] as String?,
       role: json['role'] as String?,
       avatarUrl: json['avatarUrl'] as String?,
+      bannerUrl: json['bannerUrl'] as String?,
       postCount: (json['postCount'] as int?) ?? 0,
       followersCount: (json['followersCount'] as int?) ?? 0,
       followingCount: (json['followingCount'] as int?) ?? 0,

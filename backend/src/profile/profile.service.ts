@@ -9,6 +9,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { UpdateInterestsDto } from './dto/update-interests.dto.js';
 import 'multer';
 
 const AVATAR_TYPES: Record<string, string> = {
@@ -58,6 +59,7 @@ export class ProfileService {
         year_of_study: true,
         role: true,
         avatar_url: true,
+        banner_url: true,
         student_profiles: { select: { bio: true } },
         events: {
           orderBy: { created_at: 'desc' },
@@ -138,6 +140,7 @@ export class ProfileService {
       yearOfStudy: user.year_of_study,
       role: user.role,
       avatarUrl: user.avatar_url,
+      bannerUrl: user.banner_url,
       bio: user.student_profiles?.bio ?? null,
       postCount: user.events.length,
       followersCount: 0,
@@ -175,6 +178,7 @@ export class ProfileService {
         year_of_study: true,
         role: true,
         avatar_url: true,
+        banner_url: true,
         student_profiles: { select: { bio: true } },
         student_interests: {
           select: { interests: { select: { interest_id: true, name: true } } },
@@ -205,6 +209,7 @@ export class ProfileService {
       yearOfStudy: user.year_of_study,
       role: user.role,
       avatarUrl: user.avatar_url,
+      bannerUrl: user.banner_url,
       bio: user.student_profiles?.bio ?? null,
       interests: user.student_interests.map((si) => ({
         interestId: si.interests.interest_id,
@@ -221,6 +226,33 @@ export class ProfileService {
           }))
         : [],
     };
+  }
+
+  async updateMyInterests(userId: string, dto: UpdateInterestsDto) {
+    const interestIds = [...new Set(dto.interestIds)];
+
+    const valid = await this.prisma.interests.findMany({
+      where: { interest_id: { in: interestIds } },
+      select: { interest_id: true },
+    });
+    if (valid.length !== interestIds.length) {
+      throw new BadRequestException(
+        'One or more selected interests are invalid.',
+      );
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.student_interests.deleteMany({ where: { user_id: userId } }),
+      this.prisma.student_interests.createMany({
+        data: interestIds.map((interestId) => ({
+          user_id: userId,
+          interest_id: interestId,
+        })),
+        skipDuplicates: true,
+      }),
+    ]);
+
+    return this.getMyProfile(userId);
   }
   
   async updateMyProfile(userId: string, dto: UpdateProfileDto) {
@@ -322,5 +354,129 @@ export class ProfileService {
     }
 
     return this.getMyProfile(userId);
+  }
+  
+  async getSavedEvents(userId: string) {
+    const rows = await this.prisma.event_wishlists.findMany({
+      where: { user_id: userId },
+      orderBy: { created_at: 'desc' },
+      select: {
+        created_at: true,
+        events: {
+          select: {
+            event_id: true,
+            title: true,
+            media_url: true,
+            media_type: true,
+            location: true,
+            start_time: true,
+            users: { select: { full_name: true } },
+          },
+        },
+      },
+    });
+
+    return rows.map((r) => ({
+      eventId: r.events.event_id,
+      title: r.events.title,
+      mediaUrl: r.events.media_url,
+      mediaType: r.events.media_type,
+      location: r.events.location,
+      startTime: r.events.start_time,
+      organizerName: r.events.users.full_name,
+      savedAt: r.created_at,
+    }));
+  }
+
+  async saveEvent(userId: string, eventId: string) {
+    const event = await this.prisma.events.findUnique({
+      where: { event_id: eventId },
+      select: { event_id: true },
+    });
+    if (!event) {
+      throw new NotFoundException('Event not found');
+    }
+
+    await this.prisma.event_wishlists.upsert({
+      where: { user_id_event_id: { user_id: userId, event_id: eventId } },
+      create: { user_id: userId, event_id: eventId },
+      update: {},
+    });
+    return { saved: true };
+  }
+
+  async unsaveEvent(userId: string, eventId: string) {
+    await this.prisma.event_wishlists.deleteMany({
+      where: { user_id: userId, event_id: eventId },
+    });
+    return { saved: false };
+  }
+
+  async uploadBanner(userId: string, file: Express.Multer.File) {
+    if (!file) {
+      throw new BadRequestException('No image file provided.');
+    }
+    const ext = AVATAR_TYPES[file.mimetype];
+    if (!ext) {
+      throw new BadRequestException('Banner must be a JPG, PNG or WebP image.');
+    }
+
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { banner_url: true },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const filePath = `banners/${userId}/${randomUUID()}${ext}`;
+    const { error } = await this.supabase.storage
+      .from(this.bucket)
+      .upload(filePath, file.buffer, {
+        contentType: file.mimetype,
+        upsert: false,
+      });
+    if (error) {
+      throw new InternalServerErrorException(`Upload failed: ${error.message}`);
+    }
+
+    const { data } = this.supabase.storage
+      .from(this.bucket)
+      .getPublicUrl(filePath);
+
+    await this.prisma.users.update({
+      where: { user_id: userId },
+      data: { banner_url: data.publicUrl, updated_at: new Date() },
+    });
+
+    await this.removeStoredImage(user.banner_url, 'banners');
+    return this.getMyProfile(userId);
+  }
+
+  async removeBanner(userId: string) {
+    const user = await this.prisma.users.findUnique({
+      where: { user_id: userId },
+      select: { banner_url: true },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    await this.prisma.users.update({
+      where: { user_id: userId },
+      data: { banner_url: null, updated_at: new Date() },
+    });
+
+    await this.removeStoredImage(user.banner_url, 'banners');
+    return this.getMyProfile(userId);
+  }
+
+  // Best effort: delete an old file from storage so files don't pile up.
+  private async removeStoredImage(url: string | null, folder: string) {
+    const marker = `/${this.bucket}/`;
+    if (url && url.includes(`${marker}${folder}/`)) {
+      const path = url.split(marker)[1];
+      await this.supabase.storage.from(this.bucket).remove([path]);
+    }
   }
 }

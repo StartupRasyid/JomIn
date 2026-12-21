@@ -56,4 +56,30 @@ class ProfileRepository {
     final response = await dio.post('/profile/me/avatar', data: form);
     return ProfileModel.fromJson(response.data as Map<String, dynamic>);
   }
+
+  Future<ProfileModel> uploadBanner(XFile file) async {
+    final bytes = await file.readAsBytes();
+    final name = file.name.toLowerCase();
+    final mime = name.endsWith('.png')
+        ? 'image/png'
+        : name.endsWith('.webp')
+            ? 'image/webp'
+            : 'image/jpeg';
+
+    final form = FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: file.name,
+        contentType: DioMediaType.parse(mime),
+      ),
+    });
+
+    final response = await dio.post('/profile/me/banner', data: form);
+    return ProfileModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  Future<ProfileModel> removeBanner() async {
+    final response = await dio.delete('/profile/me/banner');
+    return ProfileModel.fromJson(response.data as Map<String, dynamic>);
+  }
 }

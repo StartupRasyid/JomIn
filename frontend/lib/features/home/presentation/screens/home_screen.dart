@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:frontend/core/api_client.dart';
@@ -8,6 +11,9 @@ import 'package:frontend/core/token_storage.dart';
 import '../../../events/presentation/screens/event_info_form_screen.dart';
 import '../../../events/presentation/screens/pick_media_screen.dart';
 import '../../../profile/screen/my_profile_screen.dart';
+import '../../../profile/providers/profile_provider.dart';
+import '../../../profile/screen/save_button.dart';
+import '../../../profile/screen/saved_posts_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,6 +30,8 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _currentUserId;
   bool _organizationApproved = false;
   bool _organizationSuspended = false;
+  bool _showAccountBanner = true;
+  Timer? _accountBannerTimer;
 
   @override
   void initState() {
@@ -40,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _isLoadingAccount = false;
         _currentUserId = null;
       });
+      _hideAccountBannerSoon();
       return;
     }
 
@@ -57,6 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _organizationSuspended = data['organizationSuspended'] == true;
         _isLoadingAccount = false;
       });
+      _hideAccountBannerSoon();
     } on DioException catch (error) {
       if (!mounted) return;
       setState(() {
@@ -66,7 +76,21 @@ class _HomeScreenState extends State<HomeScreen> {
           _currentUserId = null;
         }
       });
+      _hideAccountBannerSoon();
     }
+  }
+
+  void _hideAccountBannerSoon() {
+    _accountBannerTimer?.cancel();
+    _accountBannerTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _showAccountBanner = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _accountBannerTimer?.cancel();
+    super.dispose();
   }
 
   List<_HomeTab> get _tabs {
@@ -85,33 +109,27 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
 
-    if (_role == 'organizer' &&
-        _organizationApproved &&
-        !_organizationSuspended) {
-      tabs.add(
-        const _HomeTab(
-          label: 'Create',
-          icon: Icons.add_box_outlined,
-          selectedIcon: Icons.add_box,
-          page: PickMediaScreen(),
-        ),
-      );
-    }
+    final canPublish = _role == 'organizer' &&
+        _organizationApproved && !_organizationSuspended;
+    tabs.add(_HomeTab(
+      label: 'Upload',
+      icon: Icons.add_box_outlined,
+      selectedIcon: Icons.add_box,
+      page: canPublish
+          ? const PickMediaScreen()
+          : _UploadAccessMessage(
+              signedIn: _hasToken,
+              isStudent: _role == 'student',
+              suspended: _organizationSuspended,
+            ),
+    ));
 
     if (_hasToken) {
       tabs.addAll(const [
-        _HomeTab(
-          label: 'Saved',
-          icon: Icons.bookmark_border,
-          selectedIcon: Icons.bookmark,
-          page: Center(child: Text('Saved events')),
-        ),
-        _HomeTab(
-          label: 'Profile',
-          icon: Icons.person_outline,
-          selectedIcon: Icons.person,
-          page: MyProfileScreen(),
-        ),
+        _HomeTab(label: 'Saved', icon: Icons.bookmark_border,
+            selectedIcon: Icons.bookmark, page: SavedPostsPage()),
+        _HomeTab(label: 'Profile', icon: Icons.person_outline,
+            selectedIcon: Icons.person, page: MyProfileScreen()),
       ]);
     }
     return tabs;
@@ -139,7 +157,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Image.asset('assets/images/JomIn_ExpandedLogo.png', height: 32),
+        title: Image.asset(
+          'assets/images/JomIn_ExpandedLogo.png',
+          height: 32,
+        ),
         actions: [
           if (_role == 'admin')
             IconButton(
@@ -155,7 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          Container(
+          if (_showAccountBanner) Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             color: Theme.of(context).colorScheme.surface,
@@ -182,7 +203,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) {
+          setState(() => _selectedIndex = index);
+          if (index == 2 || index == 4) _loadAccount();
+          if (index == 4) ProviderScope.containerOf(context).invalidate(myProfileProvider);
+        },
         destinations: [
           for (final tab in tabs)
             NavigationDestination(
@@ -191,6 +216,52 @@ class _HomeScreenState extends State<HomeScreen> {
               label: tab.label,
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _UploadAccessMessage extends StatelessWidget {
+  const _UploadAccessMessage({
+    required this.signedIn,
+    required this.isStudent,
+    required this.suspended,
+  });
+
+  final bool signedIn;
+  final bool isStudent;
+  final bool suspended;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add_box_outlined,
+                size: 48, color: colorScheme.primary),
+            const SizedBox(height: 16),
+            Text('Upload an event',
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(
+              !signedIn
+                  ? 'Sign in to apply for organisation recognition.'
+                  : suspended
+                      ? 'Your organisation publishing access is suspended.'
+                      : isStudent
+                          ? 'To apply, go to Profile → Settings → Apply for organisation recognition.'
+                          : 'Your organisation application is awaiting approval.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -427,7 +498,7 @@ class _EventFeedState extends State<_EventFeed> {
                             ],
                           ),
                           const SizedBox(height: 6),
-                                                    InkWell(
+                          InkWell(
                             onTap: post['organizerId'] == null
                                 ? null
                                 : () => context
@@ -460,6 +531,8 @@ class _EventFeedState extends State<_EventFeed> {
                               const Icon(Icons.chat_bubble_outline, size: 18),
                               const SizedBox(width: 4),
                               Text('${post['commentCount'] ?? 0}'),
+                              const SizedBox(width: 8),
+                              SaveButton(eventId: post['id'] as String),
                               const Spacer(),
                               FilledButton(
                                 onPressed: () => _openRegistration(

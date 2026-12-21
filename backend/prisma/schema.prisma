@@ -188,7 +188,6 @@ model student_profiles {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model users {
-
   user_id                        String                      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   email                          String                      @unique @db.VarChar(255)
   password_hash                  String                      @db.VarChar(255)
@@ -200,6 +199,7 @@ model users {
   updated_at                     DateTime?                   @default(now()) @db.Timestamptz(6)
   is_verified                    Boolean                     @default(false)
   avatar_url                     String?                     @db.VarChar(500)
+  banner_url                     String?                     @db.VarChar(500)
   is_banned                      Boolean                     @default(false)
   organization_approved          Boolean                     @default(false)
   organization_suspended         Boolean                     @default(false)
@@ -222,6 +222,24 @@ model users {
   reviewed_reports               reports[]                   @relation("reviewer")
   student_interests              student_interests[]
   student_profiles               student_profiles?
+  organization_application       organization_applications?
+}
+
+model organization_applications {
+  application_id    String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id           String   @unique @db.Uuid
+  organiser_name    String   @db.VarChar(150)
+  organisation_type String   @db.VarChar(50)
+  description       String
+  contact_email     String   @db.VarChar(255)
+  affiliation       String   @db.VarChar(150)
+  representative_role String @db.VarChar(100)
+  proof_url         String?
+  proof_path        String?
+  status            String   @default("pending") @db.VarChar(30)
+  review_reason     String?
+  submitted_at      DateTime @default(now()) @db.Timestamptz(6)
+  users             users    @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
 }
 
 model reports {

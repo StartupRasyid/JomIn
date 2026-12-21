@@ -118,6 +118,11 @@ export type student_profiles = Prisma.student_profilesModel
  */
 export type users = Prisma.usersModel
 /**
+ * Model organization_applications
+ * 
+ */
+export type organization_applications = Prisma.organization_applicationsModel
+/**
  * Model reports
  * 
  */

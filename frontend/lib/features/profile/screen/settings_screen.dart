@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../auth/presentation/logout_action.dart';
 import '../../../core/theme/theme_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/profile_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -12,6 +13,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final lightMode = ref.watch(themeControllerProvider);
+    final isStudent = ref.watch(myProfileProvider).asData?.value.role == 'student';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -34,6 +36,16 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push('/settings/interests'),
             ),
             const Divider(height: 1),
+            if (isStudent) ...[
+              ListTile(
+                leading: const Icon(Icons.apartment_outlined),
+                title: const Text('Apply for organisation recognition'),
+                subtitle: const Text('Apply or check your application status'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/organization-application'),
+              ),
+              const Divider(height: 1),
+            ],
             ListTile(
               leading: Icon(Icons.logout, color: scheme.error),
               title: Text('Log out', style: TextStyle(color: scheme.error)),

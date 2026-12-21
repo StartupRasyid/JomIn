@@ -392,3 +392,8 @@ We all share **one Supabase database**, so a schema change affects everyone.
 **Updating this README.** If you hit a new problem and fix it, add it to section 5 so the next person doesn't lose the same time.
  
 **Ask early.** If something is blocked for more than about 30 minutes, post the exact error message in the group chat. Include the command you ran and the full output, not a screenshot of the last line.
+## Organisation recognition
+
+Students can apply from their profile. Applications include the organisation name and type, affiliation, representative's role, contact email, purpose and planned events, and a proof link or image. Administrators can view the application under Organizations and approve, request changes or information, or reject it. Approval promotes the student account to organiser and enables publishing.
+
+Deploy the Prisma migration in `backend/prisma/migrations/20261218000000_organization_applications` before starting the updated API. Run `npx prisma migrate deploy` from `backend` in the target environment. The API uses the configured Supabase service role to create a private `organization-evidence` bucket on first upload. Admins receive short-lived signed links to uploaded evidence. Keep this bucket private. The mobile form accepts images up to 5 MB and HTTP/HTTPS proof links.

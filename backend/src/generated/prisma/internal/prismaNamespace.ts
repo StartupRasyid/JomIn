@@ -412,6 +412,7 @@ export const ModelName = {
   student_interests: 'student_interests',
   student_profiles: 'student_profiles',
   users: 'users',
+  organization_applications: 'organization_applications',
   reports: 'reports',
   admin_warnings: 'admin_warnings',
   email_verification_tokens: 'email_verification_tokens'
@@ -430,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "ai_chat_messages" | "ai_chat_sessions" | "committee_applications" | "committee_openings" | "event_analytics_logs" | "event_comments" | "event_interests" | "event_likes" | "event_stickers" | "event_wishlists" | "events" | "interests" | "student_interests" | "student_profiles" | "users" | "reports" | "admin_warnings" | "email_verification_tokens"
+    modelProps: "ai_chat_messages" | "ai_chat_sessions" | "committee_applications" | "committee_openings" | "event_analytics_logs" | "event_comments" | "event_interests" | "event_likes" | "event_stickers" | "event_wishlists" | "events" | "interests" | "student_interests" | "student_profiles" | "users" | "organization_applications" | "reports" | "admin_warnings" | "email_verification_tokens"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1544,6 +1545,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    organization_applications: {
+      payload: Prisma.$organization_applicationsPayload<ExtArgs>
+      fields: Prisma.organization_applicationsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.organization_applicationsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.organization_applicationsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        findFirst: {
+          args: Prisma.organization_applicationsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.organization_applicationsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        findMany: {
+          args: Prisma.organization_applicationsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>[]
+        }
+        create: {
+          args: Prisma.organization_applicationsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        createMany: {
+          args: Prisma.organization_applicationsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.organization_applicationsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>[]
+        }
+        delete: {
+          args: Prisma.organization_applicationsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        update: {
+          args: Prisma.organization_applicationsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        deleteMany: {
+          args: Prisma.organization_applicationsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.organization_applicationsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.organization_applicationsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>[]
+        }
+        upsert: {
+          args: Prisma.organization_applicationsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$organization_applicationsPayload>
+        }
+        aggregate: {
+          args: Prisma.Organization_applicationsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrganization_applications>
+        }
+        groupBy: {
+          args: Prisma.organization_applicationsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Organization_applicationsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.organization_applicationsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Organization_applicationsCountAggregateOutputType> | number
+        }
+      }
+    }
     reports: {
       payload: Prisma.$reportsPayload<ExtArgs>
       fields: Prisma.reportsFieldRefs
@@ -1987,6 +2062,25 @@ export const UsersScalarFieldEnum = {
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
+export const Organization_applicationsScalarFieldEnum = {
+  application_id: 'application_id',
+  user_id: 'user_id',
+  organiser_name: 'organiser_name',
+  organisation_type: 'organisation_type',
+  description: 'description',
+  contact_email: 'contact_email',
+  affiliation: 'affiliation',
+  representative_role: 'representative_role',
+  proof_url: 'proof_url',
+  proof_path: 'proof_path',
+  status: 'status',
+  review_reason: 'review_reason',
+  submitted_at: 'submitted_at'
+} as const
+
+export type Organization_applicationsScalarFieldEnum = (typeof Organization_applicationsScalarFieldEnum)[keyof typeof Organization_applicationsScalarFieldEnum]
+
+
 export const ReportsScalarFieldEnum = {
   report_id: 'report_id',
   reporter_id: 'reporter_id',
@@ -2365,6 +2459,7 @@ export type GlobalOmitConfig = {
   student_interests?: Prisma.student_interestsOmit
   student_profiles?: Prisma.student_profilesOmit
   users?: Prisma.usersOmit
+  organization_applications?: Prisma.organization_applicationsOmit
   reports?: Prisma.reportsOmit
   admin_warnings?: Prisma.admin_warningsOmit
   email_verification_tokens?: Prisma.email_verification_tokensOmit

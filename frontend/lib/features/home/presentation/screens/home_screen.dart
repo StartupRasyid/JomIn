@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:frontend/core/api_client.dart';
@@ -9,6 +10,7 @@ import 'package:frontend/core/token_storage.dart';
 
 import '../../../events/presentation/screens/pick_media_screen.dart';
 import '../../../profile/screen/my_profile_screen.dart';
+import '../../../profile/providers/profile_provider.dart';
 import '../../../profile/screen/save_button.dart';
 import '../../../profile/screen/saved_posts_page.dart';
 
@@ -99,7 +101,11 @@ class _HomeScreenState extends State<HomeScreen> {
       selectedIcon: Icons.add_box,
       page: canPublish
           ? const PickMediaScreen()
-          : const _UploadAccessMessage(),
+          : _UploadAccessMessage(
+              signedIn: _hasToken,
+              isStudent: _role == 'student',
+              suspended: _organizationSuspended,
+            ),
     ));
 
     if (_hasToken) {
@@ -177,7 +183,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) {
+          setState(() => _selectedIndex = index);
+          if (index == 2 || index == 4) _loadAccount();
+          if (index == 4) ProviderScope.containerOf(context).invalidate(myProfileProvider);
+        },
         destinations: [
           for (final tab in tabs)
             NavigationDestination(
@@ -192,7 +202,15 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _UploadAccessMessage extends StatelessWidget {
-  const _UploadAccessMessage();
+  const _UploadAccessMessage({
+    required this.signedIn,
+    required this.isStudent,
+    required this.suspended,
+  });
+
+  final bool signedIn;
+  final bool isStudent;
+  final bool suspended;
 
   @override
   Widget build(BuildContext context) {
@@ -210,7 +228,13 @@ class _UploadAccessMessage extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(
-              'Only an approved organiser can publish an event. Apply for organiser approval to share your event with the JomIn community.',
+              !signedIn
+                  ? 'Sign in to apply for organisation recognition.'
+                  : suspended
+                      ? 'Your organisation publishing access is suspended.'
+                      : isStudent
+                          ? 'To apply, go to Profile → Settings → Apply for organisation recognition.'
+                          : 'Your organisation application is awaiting approval.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: colorScheme.onSurfaceVariant,

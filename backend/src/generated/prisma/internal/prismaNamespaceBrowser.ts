@@ -66,6 +66,7 @@ export const ModelName = {
   student_interests: 'student_interests',
   student_profiles: 'student_profiles',
   users: 'users',
+  organization_applications: 'organization_applications',
   reports: 'reports',
   admin_warnings: 'admin_warnings',
   email_verification_tokens: 'email_verification_tokens'
@@ -267,6 +268,25 @@ export const UsersScalarFieldEnum = {
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+export const Organization_applicationsScalarFieldEnum = {
+  application_id: 'application_id',
+  user_id: 'user_id',
+  organiser_name: 'organiser_name',
+  organisation_type: 'organisation_type',
+  description: 'description',
+  contact_email: 'contact_email',
+  affiliation: 'affiliation',
+  representative_role: 'representative_role',
+  proof_url: 'proof_url',
+  proof_path: 'proof_path',
+  status: 'status',
+  review_reason: 'review_reason',
+  submitted_at: 'submitted_at'
+} as const
+
+export type Organization_applicationsScalarFieldEnum = (typeof Organization_applicationsScalarFieldEnum)[keyof typeof Organization_applicationsScalarFieldEnum]
 
 
 export const ReportsScalarFieldEnum = {

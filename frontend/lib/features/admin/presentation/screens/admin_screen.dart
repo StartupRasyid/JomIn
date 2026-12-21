@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/core/api_client.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const _adminPrimary = Color(0xFF7C2140);
 const _lightCanvas = Color(0xFFF2F4F8);
@@ -247,6 +248,12 @@ class _AdminScreenState extends State<AdminScreen> {
   }
 
   Future<void> _organizationAction(String id, String action) async {
+    if (action == 'details') {
+      final user =
+          _organizations.firstWhere((item) => item['user_id'].toString() == id);
+      await _viewApplication(Map<String, dynamic>.from(user as Map));
+      return;
+    }
     if (action == 'approve') {
       await _action('/admin/organizations/$id/approve');
       return;
@@ -298,6 +305,69 @@ class _AdminScreenState extends State<AdminScreen> {
         data: {'status': action, 'reason': reason},
       );
     }
+  }
+
+  Future<void> _viewApplication(Map<String, dynamic> user) async {
+    final app = user['organization_application'];
+    if (app is! Map) return;
+    final id = user['user_id'].toString();
+    Future<void> openProof({required bool uploaded}) async {
+      try {
+        final raw = uploaded
+            ? (await dio.get('/admin/organizations/$id/proof')).data['url']
+                as String
+            : app['proof_url'] as String;
+        final uri = Uri.tryParse(raw);
+        if (uri == null ||
+            !['https', 'http'].contains(uri.scheme) ||
+            !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+          throw Exception('Could not open proof');
+        }
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+              content: Text('Could not open proof. Please try again.')));
+        }
+      }
+    }
+
+    await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+              title: Text(app['organiser_name']?.toString() ??
+                  'Organisation application'),
+              content: SingleChildScrollView(
+                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Applicant: ${user['full_name']} · ${user['email']}'),
+                  const SizedBox(height: 8),
+                  Text('Type: ${app['organisation_type']}'),
+                  Text('Affiliation: ${app['affiliation']}'),
+                  Text('Representative role: ${app['representative_role']}'),
+                  Text('Contact: ${app['contact_email']}'),
+                  const SizedBox(height: 12),
+                  Text(app['description']?.toString() ?? ''),
+                  const SizedBox(height: 12),
+                  if (app['has_file'] == true)
+                    TextButton.icon(
+                        onPressed: () => openProof(uploaded: true),
+                        icon: const Icon(Icons.description_outlined),
+                        label: const Text('Open uploaded proof')),
+                  if (app['proof_url'] != null)
+                    TextButton.icon(
+                        onPressed: () => openProof(uploaded: false),
+                        icon: const Icon(Icons.link),
+                        label: const Text('Open proof link')),
+                ],
+              )),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text('Close'))
+              ],
+            ));
   }
 
   Future<void> _banUser(String id) async {
@@ -766,19 +836,25 @@ class _AdminScreenState extends State<AdminScreen> {
               ],
             ),
           ),
-          PopupMenuButton<String>(
-            tooltip: 'Review organization',
-            onSelected: (action) => _organizationAction(id, action),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'approve', child: Text('Approve')),
-              PopupMenuItem(
-                  value: 'changes_requested', child: Text('Request changes')),
-              PopupMenuItem(
-                  value: 'information_requested',
-                  child: Text('Request more information')),
-              PopupMenuItem(value: 'rejected', child: Text('Reject request')),
-            ],
-          ),
+          if (item['organization_application'] != null)
+            IconButton(
+                tooltip: 'View application',
+                onPressed: () => _viewApplication(item),
+                icon: const Icon(Icons.description_outlined)),
+          if (status == 'pending')
+            PopupMenuButton<String>(
+              tooltip: 'Review organization',
+              onSelected: (action) => _organizationAction(id, action),
+              itemBuilder: (_) => const [
+                PopupMenuItem(value: 'approve', child: Text('Approve')),
+                PopupMenuItem(
+                    value: 'changes_requested', child: Text('Request changes')),
+                PopupMenuItem(
+                    value: 'information_requested',
+                    child: Text('Request more information')),
+                PopupMenuItem(value: 'rejected', child: Text('Reject request')),
+              ],
+            ),
         ],
       ),
     );
@@ -1023,6 +1099,9 @@ class _AdminScreenState extends State<AdminScreen> {
       color: _surface,
       child: ListTile(
         isThreeLine: true,
+        onTap: x['organization_application'] != null
+            ? () => _viewApplication(x)
+            : null,
         leading: CircleAvatar(
           backgroundColor:
               _darkMode ? const Color(0xFF43363D) : const Color(0xFFF6E9EE),
@@ -1039,7 +1118,11 @@ class _AdminScreenState extends State<AdminScreen> {
               ? _warn(id, organization: true)
               : _organizationAction(id, value),
           itemBuilder: (_) => [
-            if (!approved) ...[
+            if (x['organization_application'] != null)
+              const PopupMenuItem(
+                  value: 'details', child: Text('View application')),
+            if (!approved &&
+                (reviewStatus == 'pending' || x['role'] == 'organizer')) ...[
               const PopupMenuItem(value: 'approve', child: Text('Approve')),
               const PopupMenuItem(
                   value: 'changes_requested', child: Text('Request changes')),
@@ -1055,7 +1138,8 @@ class _AdminScreenState extends State<AdminScreen> {
             if (suspended)
               const PopupMenuItem(
                   value: 'revoke', child: Text('Revoke suspension')),
-            const PopupMenuItem(value: 'warn', child: Text('Give warning')),
+            if (x['role'] == 'organizer')
+              const PopupMenuItem(value: 'warn', child: Text('Give warning')),
           ],
         ),
       ),

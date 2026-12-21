@@ -25,6 +25,8 @@ import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { UpdateInterestsDto } from './dto/update-interests.dto.js';
 import { ProfileService } from './profile.service.js';
+import { OrganizationApplicationsService } from './organization-applications.service.js';
+import { OrganizationApplicationDto } from './dto/organization-application.dto.js';
 import 'multer';
 
 @ApiTags('Profile')
@@ -32,7 +34,28 @@ import 'multer';
 @UseGuards(JwtAuthGuard)
 @Controller('profile')
 export class ProfileController {
-  constructor(private readonly profileService: ProfileService) {}
+  constructor(
+    private readonly profileService: ProfileService,
+    private readonly applications: OrganizationApplicationsService,
+  ) {}
+
+  @Get('me/organization-application')
+  myOrganizationApplication(@CurrentUser() user: AuthenticatedUser) {
+    return this.applications.mine(user.userId);
+  }
+
+  @Post('me/organization-application')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, files: 1 } }),
+  )
+  submitOrganizationApplication(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: OrganizationApplicationDto,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    return this.applications.submit(user.userId, dto, file);
+  }
 
   @Get('me')
   getMyProfile(@CurrentUser() user: AuthenticatedUser) {
@@ -54,7 +77,7 @@ export class ProfileController {
   ) {
     return this.profileService.updateMyInterests(user.userId, dto);
   }
-  
+
   @Post('me/avatar')
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -71,33 +94,6 @@ export class ProfileController {
     @UploadedFile() file: Express.Multer.File,
   ) {
     return this.profileService.uploadAvatar(user.userId, file);
-  }
-
-  // Keep this below the 'me' routes so 'me' is never read as an id.
-  @Get(':userId')
-  getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
-    return this.profileService.getPublicProfile(userId);
-  }
-  
-  @Get('me/saved')
-  getMySaved(@CurrentUser() user: AuthenticatedUser) {
-    return this.profileService.getSavedEvents(user.userId);
-  }
-
-  @Put('me/saved/:eventId')
-  saveEvent(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('eventId', new ParseUUIDPipe()) eventId: string,
-  ) {
-    return this.profileService.saveEvent(user.userId, eventId);
-  }
-
-  @Delete('me/saved/:eventId')
-  unsaveEvent(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('eventId', new ParseUUIDPipe()) eventId: string,
-  ) {
-    return this.profileService.unsaveEvent(user.userId, eventId);
   }
 
   @Post('me/banner')
@@ -121,5 +117,32 @@ export class ProfileController {
   @Delete('me/banner')
   removeBanner(@CurrentUser() user: AuthenticatedUser) {
     return this.profileService.removeBanner(user.userId);
+  }
+
+  @Get('me/saved')
+  getMySaved(@CurrentUser() user: AuthenticatedUser) {
+    return this.profileService.getSavedEvents(user.userId);
+  }
+
+  @Put('me/saved/:eventId')
+  saveEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('eventId', new ParseUUIDPipe()) eventId: string,
+  ) {
+    return this.profileService.saveEvent(user.userId, eventId);
+  }
+
+  @Delete('me/saved/:eventId')
+  unsaveEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('eventId', new ParseUUIDPipe()) eventId: string,
+  ) {
+    return this.profileService.unsaveEvent(user.userId, eventId);
+  }
+
+  // Keep this below the 'me' routes so 'me' is never read as an id.
+  @Get(':userId')
+  getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
+    return this.profileService.getPublicProfile(userId);
   }
 }

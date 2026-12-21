@@ -18,7 +18,10 @@ export class AdminService {
   }
   async organizations() {
     const rows = await this.prisma.users.findMany({
-      where: { OR: [{ role: 'organizer' }, { organization_application: { isNot: null } }] },
+      where: {
+        OR: [{ role: 'organizer' }, { organization_application: { isNot: null } }],
+        organization_review_status: { not: 'rejected' },
+      },
       select: { user_id: true, full_name: true, email: true, role: true, organization_approved: true,
         organization_suspended: true, organization_review_status: true, organization_review_reason: true,
         organization_suspension_reason: true, warning_count: true, created_at: true,

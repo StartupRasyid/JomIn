@@ -101,7 +101,11 @@ class _HomeScreenState extends State<HomeScreen> {
       selectedIcon: Icons.add_box,
       page: canPublish
           ? const PickMediaScreen()
-          : const _UploadAccessMessage(),
+          : _UploadAccessMessage(
+              signedIn: _hasToken,
+              isStudent: _role == 'student',
+              suspended: _organizationSuspended,
+            ),
     ));
 
     if (_hasToken) {
@@ -198,7 +202,15 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _UploadAccessMessage extends StatelessWidget {
-  const _UploadAccessMessage();
+  const _UploadAccessMessage({
+    required this.signedIn,
+    required this.isStudent,
+    required this.suspended,
+  });
+
+  final bool signedIn;
+  final bool isStudent;
+  final bool suspended;
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +228,13 @@ class _UploadAccessMessage extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(
-              'Only an approved organiser can publish an event. Apply for organiser approval to share your event with the JomIn community.',
+              !signedIn
+                  ? 'Sign in to apply for organisation recognition.'
+                  : suspended
+                      ? 'Your organisation publishing access is suspended.'
+                      : isStudent
+                          ? 'To apply, go to Profile → Settings → Apply for organisation recognition.'
+                          : 'Your organisation application is awaiting approval.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: colorScheme.onSurfaceVariant,

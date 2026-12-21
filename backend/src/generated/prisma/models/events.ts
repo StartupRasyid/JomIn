@@ -37,6 +37,10 @@ export type EventsMinAggregateOutputType = {
   end_time: Date | null
   created_at: Date | null
   updated_at: Date | null
+  status: string | null
+  rejection_reason: string | null
+  reviewed_at: Date | null
+  reviewed_by: string | null
 }
 
 export type EventsMaxAggregateOutputType = {
@@ -52,6 +56,10 @@ export type EventsMaxAggregateOutputType = {
   end_time: Date | null
   created_at: Date | null
   updated_at: Date | null
+  status: string | null
+  rejection_reason: string | null
+  reviewed_at: Date | null
+  reviewed_by: string | null
 }
 
 export type EventsCountAggregateOutputType = {
@@ -67,6 +75,10 @@ export type EventsCountAggregateOutputType = {
   end_time: number
   created_at: number
   updated_at: number
+  status: number
+  rejection_reason: number
+  reviewed_at: number
+  reviewed_by: number
   _all: number
 }
 
@@ -84,6 +96,10 @@ export type EventsMinAggregateInputType = {
   end_time?: true
   created_at?: true
   updated_at?: true
+  status?: true
+  rejection_reason?: true
+  reviewed_at?: true
+  reviewed_by?: true
 }
 
 export type EventsMaxAggregateInputType = {
@@ -99,6 +115,10 @@ export type EventsMaxAggregateInputType = {
   end_time?: true
   created_at?: true
   updated_at?: true
+  status?: true
+  rejection_reason?: true
+  reviewed_at?: true
+  reviewed_by?: true
 }
 
 export type EventsCountAggregateInputType = {
@@ -114,6 +134,10 @@ export type EventsCountAggregateInputType = {
   end_time?: true
   created_at?: true
   updated_at?: true
+  status?: true
+  rejection_reason?: true
+  reviewed_at?: true
+  reviewed_by?: true
   _all?: true
 }
 
@@ -202,6 +226,10 @@ export type EventsGroupByOutputType = {
   end_time: Date
   created_at: Date | null
   updated_at: Date | null
+  status: string
+  rejection_reason: string | null
+  reviewed_at: Date | null
+  reviewed_by: string | null
   _count: EventsCountAggregateOutputType | null
   _min: EventsMinAggregateOutputType | null
   _max: EventsMaxAggregateOutputType | null
@@ -238,6 +266,10 @@ export type eventsWhereInput = {
   end_time?: Prisma.DateTimeFilter<"events"> | Date | string
   created_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  status?: Prisma.StringFilter<"events"> | string
+  rejection_reason?: Prisma.StringNullableFilter<"events"> | string | null
+  reviewed_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  reviewed_by?: Prisma.UuidNullableFilter<"events"> | string | null
   committee_openings?: Prisma.Committee_openingsListRelationFilter
   event_analytics_logs?: Prisma.Event_analytics_logsListRelationFilter
   event_comments?: Prisma.Event_commentsListRelationFilter
@@ -262,6 +294,10 @@ export type eventsOrderByWithRelationInput = {
   end_time?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejection_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewed_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewed_by?: Prisma.SortOrderInput | Prisma.SortOrder
   committee_openings?: Prisma.committee_openingsOrderByRelationAggregateInput
   event_analytics_logs?: Prisma.event_analytics_logsOrderByRelationAggregateInput
   event_comments?: Prisma.event_commentsOrderByRelationAggregateInput
@@ -289,6 +325,10 @@ export type eventsWhereUniqueInput = Prisma.AtLeast<{
   end_time?: Prisma.DateTimeFilter<"events"> | Date | string
   created_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  status?: Prisma.StringFilter<"events"> | string
+  rejection_reason?: Prisma.StringNullableFilter<"events"> | string | null
+  reviewed_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  reviewed_by?: Prisma.UuidNullableFilter<"events"> | string | null
   committee_openings?: Prisma.Committee_openingsListRelationFilter
   event_analytics_logs?: Prisma.Event_analytics_logsListRelationFilter
   event_comments?: Prisma.Event_commentsListRelationFilter
@@ -313,6 +353,10 @@ export type eventsOrderByWithAggregationInput = {
   end_time?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejection_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewed_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewed_by?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.eventsCountOrderByAggregateInput
   _max?: Prisma.eventsMaxOrderByAggregateInput
   _min?: Prisma.eventsMinOrderByAggregateInput
@@ -334,6 +378,10 @@ export type eventsScalarWhereWithAggregatesInput = {
   end_time?: Prisma.DateTimeWithAggregatesFilter<"events"> | Date | string
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"events"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"events"> | Date | string | null
+  status?: Prisma.StringWithAggregatesFilter<"events"> | string
+  rejection_reason?: Prisma.StringNullableWithAggregatesFilter<"events"> | string | null
+  reviewed_at?: Prisma.DateTimeNullableWithAggregatesFilter<"events"> | Date | string | null
+  reviewed_by?: Prisma.UuidNullableWithAggregatesFilter<"events"> | string | null
 }
 
 export type eventsCreateInput = {
@@ -348,6 +396,10 @@ export type eventsCreateInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -372,6 +424,10 @@ export type eventsUncheckedCreateInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -394,6 +450,10 @@ export type eventsUpdateInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -418,6 +478,10 @@ export type eventsUncheckedUpdateInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -441,6 +505,10 @@ export type eventsCreateManyInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
 }
 
 export type eventsUpdateManyMutationInput = {
@@ -455,6 +523,10 @@ export type eventsUpdateManyMutationInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type eventsUncheckedUpdateManyInput = {
@@ -470,6 +542,10 @@ export type eventsUncheckedUpdateManyInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EventsScalarRelationFilter = {
@@ -490,6 +566,10 @@ export type eventsCountOrderByAggregateInput = {
   end_time?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejection_reason?: Prisma.SortOrder
+  reviewed_at?: Prisma.SortOrder
+  reviewed_by?: Prisma.SortOrder
 }
 
 export type eventsMaxOrderByAggregateInput = {
@@ -505,6 +585,10 @@ export type eventsMaxOrderByAggregateInput = {
   end_time?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejection_reason?: Prisma.SortOrder
+  reviewed_at?: Prisma.SortOrder
+  reviewed_by?: Prisma.SortOrder
 }
 
 export type eventsMinOrderByAggregateInput = {
@@ -520,6 +604,10 @@ export type eventsMinOrderByAggregateInput = {
   end_time?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  rejection_reason?: Prisma.SortOrder
+  reviewed_at?: Prisma.SortOrder
+  reviewed_by?: Prisma.SortOrder
 }
 
 export type EventsListRelationFilter = {
@@ -713,6 +801,10 @@ export type eventsCreateWithoutCommittee_openingsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
@@ -736,6 +828,10 @@ export type eventsUncheckedCreateWithoutCommittee_openingsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
@@ -773,6 +869,10 @@ export type eventsUpdateWithoutCommittee_openingsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
@@ -796,6 +896,10 @@ export type eventsUncheckedUpdateWithoutCommittee_openingsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
@@ -817,6 +921,10 @@ export type eventsCreateWithoutEvent_analytics_logsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
@@ -840,6 +948,10 @@ export type eventsUncheckedCreateWithoutEvent_analytics_logsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
@@ -877,6 +989,10 @@ export type eventsUpdateWithoutEvent_analytics_logsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
@@ -900,6 +1016,10 @@ export type eventsUncheckedUpdateWithoutEvent_analytics_logsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
@@ -921,6 +1041,10 @@ export type eventsCreateWithoutEvent_commentsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsCreateNestedManyWithoutEventsInput
@@ -944,6 +1068,10 @@ export type eventsUncheckedCreateWithoutEvent_commentsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_interests?: Prisma.event_interestsUncheckedCreateNestedManyWithoutEventsInput
@@ -981,6 +1109,10 @@ export type eventsUpdateWithoutEvent_commentsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUpdateManyWithoutEventsNestedInput
@@ -1004,6 +1136,10 @@ export type eventsUncheckedUpdateWithoutEvent_commentsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_interests?: Prisma.event_interestsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1025,6 +1161,10 @@ export type eventsCreateWithoutEvent_interestsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1048,6 +1188,10 @@ export type eventsUncheckedCreateWithoutEvent_interestsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1085,6 +1229,10 @@ export type eventsUpdateWithoutEvent_interestsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1108,6 +1256,10 @@ export type eventsUncheckedUpdateWithoutEvent_interestsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1129,6 +1281,10 @@ export type eventsCreateWithoutEvent_likesInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1152,6 +1308,10 @@ export type eventsUncheckedCreateWithoutEvent_likesInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1189,6 +1349,10 @@ export type eventsUpdateWithoutEvent_likesInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1212,6 +1376,10 @@ export type eventsUncheckedUpdateWithoutEvent_likesInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1233,6 +1401,10 @@ export type eventsCreateWithoutEvent_stickersInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1256,6 +1428,10 @@ export type eventsUncheckedCreateWithoutEvent_stickersInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1293,6 +1469,10 @@ export type eventsUpdateWithoutEvent_stickersInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1316,6 +1496,10 @@ export type eventsUncheckedUpdateWithoutEvent_stickersInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1337,6 +1521,10 @@ export type eventsCreateWithoutEvent_wishlistsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1360,6 +1548,10 @@ export type eventsUncheckedCreateWithoutEvent_wishlistsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1397,6 +1589,10 @@ export type eventsUpdateWithoutEvent_wishlistsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1420,6 +1616,10 @@ export type eventsUncheckedUpdateWithoutEvent_wishlistsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1441,6 +1641,10 @@ export type eventsCreateWithoutUsersInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1463,6 +1667,10 @@ export type eventsUncheckedCreateWithoutUsersInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1515,6 +1723,10 @@ export type eventsScalarWhereInput = {
   end_time?: Prisma.DateTimeFilter<"events"> | Date | string
   created_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  status?: Prisma.StringFilter<"events"> | string
+  rejection_reason?: Prisma.StringNullableFilter<"events"> | string | null
+  reviewed_at?: Prisma.DateTimeNullableFilter<"events"> | Date | string | null
+  reviewed_by?: Prisma.UuidNullableFilter<"events"> | string | null
 }
 
 export type eventsCreateWithoutReportsInput = {
@@ -1529,6 +1741,10 @@ export type eventsCreateWithoutReportsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsCreateNestedManyWithoutEventsInput
@@ -1552,6 +1768,10 @@ export type eventsUncheckedCreateWithoutReportsInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
   committee_openings?: Prisma.committee_openingsUncheckedCreateNestedManyWithoutEventsInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedCreateNestedManyWithoutEventsInput
   event_comments?: Prisma.event_commentsUncheckedCreateNestedManyWithoutEventsInput
@@ -1589,6 +1809,10 @@ export type eventsUpdateWithoutReportsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1612,6 +1836,10 @@ export type eventsUncheckedUpdateWithoutReportsInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1633,6 +1861,10 @@ export type eventsCreateManyUsersInput = {
   end_time: Date | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  status?: string
+  rejection_reason?: string | null
+  reviewed_at?: Date | string | null
+  reviewed_by?: string | null
 }
 
 export type eventsUpdateWithoutUsersInput = {
@@ -1647,6 +1879,10 @@ export type eventsUpdateWithoutUsersInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUpdateManyWithoutEventsNestedInput
@@ -1669,6 +1905,10 @@ export type eventsUncheckedUpdateWithoutUsersInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   committee_openings?: Prisma.committee_openingsUncheckedUpdateManyWithoutEventsNestedInput
   event_analytics_logs?: Prisma.event_analytics_logsUncheckedUpdateManyWithoutEventsNestedInput
   event_comments?: Prisma.event_commentsUncheckedUpdateManyWithoutEventsNestedInput
@@ -1691,6 +1931,10 @@ export type eventsUncheckedUpdateManyWithoutUsersInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewed_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1800,6 +2044,10 @@ export type eventsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   end_time?: boolean
   created_at?: boolean
   updated_at?: boolean
+  status?: boolean
+  rejection_reason?: boolean
+  reviewed_at?: boolean
+  reviewed_by?: boolean
   committee_openings?: boolean | Prisma.events$committee_openingsArgs<ExtArgs>
   event_analytics_logs?: boolean | Prisma.events$event_analytics_logsArgs<ExtArgs>
   event_comments?: boolean | Prisma.events$event_commentsArgs<ExtArgs>
@@ -1825,6 +2073,10 @@ export type eventsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   end_time?: boolean
   created_at?: boolean
   updated_at?: boolean
+  status?: boolean
+  rejection_reason?: boolean
+  reviewed_at?: boolean
+  reviewed_by?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["events"]>
 
@@ -1841,6 +2093,10 @@ export type eventsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   end_time?: boolean
   created_at?: boolean
   updated_at?: boolean
+  status?: boolean
+  rejection_reason?: boolean
+  reviewed_at?: boolean
+  reviewed_by?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["events"]>
 
@@ -1857,9 +2113,13 @@ export type eventsSelectScalar = {
   end_time?: boolean
   created_at?: boolean
   updated_at?: boolean
+  status?: boolean
+  rejection_reason?: boolean
+  reviewed_at?: boolean
+  reviewed_by?: boolean
 }
 
-export type eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"event_id" | "organizer_id" | "title" | "description" | "media_url" | "media_type" | "template_id" | "location" | "start_time" | "end_time" | "created_at" | "updated_at", ExtArgs["result"]["events"]>
+export type eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"event_id" | "organizer_id" | "title" | "description" | "media_url" | "media_type" | "template_id" | "location" | "start_time" | "end_time" | "created_at" | "updated_at" | "status" | "rejection_reason" | "reviewed_at" | "reviewed_by", ExtArgs["result"]["events"]>
 export type eventsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   committee_openings?: boolean | Prisma.events$committee_openingsArgs<ExtArgs>
   event_analytics_logs?: boolean | Prisma.events$event_analytics_logsArgs<ExtArgs>
@@ -1905,6 +2165,10 @@ export type $eventsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     end_time: Date
     created_at: Date | null
     updated_at: Date | null
+    status: string
+    rejection_reason: string | null
+    reviewed_at: Date | null
+    reviewed_by: string | null
   }, ExtArgs["result"]["events"]>
   composites: {}
 }
@@ -2349,6 +2613,10 @@ export interface eventsFieldRefs {
   readonly end_time: Prisma.FieldRef<"events", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"events", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"events", 'DateTime'>
+  readonly status: Prisma.FieldRef<"events", 'String'>
+  readonly rejection_reason: Prisma.FieldRef<"events", 'String'>
+  readonly reviewed_at: Prisma.FieldRef<"events", 'DateTime'>
+  readonly reviewed_by: Prisma.FieldRef<"events", 'String'>
 }
     
 

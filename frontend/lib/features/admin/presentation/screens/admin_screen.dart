@@ -940,6 +940,13 @@ class _AdminScreenState extends State<AdminScreen> {
             1,
             const Color(0xFF9A4A67)),
         _queueItem(
+            Icons.pending_actions_outlined,
+            'Pending posts',
+            _posts.where((x) => (x['status'] ?? 'pending') == 'pending').length,
+            3,
+           const Color(0xFFFFB451),
+        ),
+        _queueItem(
             Icons.block_outlined,
             'Banned users',
             _users.where((x) => x['is_banned'] == true).length,
@@ -1187,24 +1194,135 @@ class _AdminScreenState extends State<AdminScreen> {
           itemCount: _matching(_posts).length,
           itemBuilder: (_, i) {
             final x = Map<String, dynamic>.from(_matching(_posts)[i]);
+            final id = x['event_id'].toString();
+            final status = (x['status']?.toString() ?? 'pending').toLowerCase();
+            final rejectionReason = x['rejection_reason']?.toString();
+
+            final Color statusColor = switch (status) {
+              'approved' => const Color(0xFF22A884),
+              'rejected' => const Color(0xFFE05B62),
+              _ => const Color(0xFFEF9B38),
+            };
+
             return Card(
-                color: _surface,
-                child: ListTile(
-                    title: Text(x['title'] ?? 'Untitled post',
-                        style: TextStyle(color: _ink)),
-                    subtitle: Text(
-                        'By ${x['users']?['full_name'] ?? 'Unknown organizer'} · ${x['_count']?['event_likes'] ?? 0} likes',
-                        style: TextStyle(color: _muted)),
-                    trailing: IconButton(
-                        tooltip: 'Delete post',
-                        icon: const Icon(Icons.delete_outline,
-                            color: Color(0xFFE05B62)),
-                        onPressed: () => _action(
-                            '/admin/posts/${x['event_id']}',
-                            method: 'DELETE',
-                            confirm:
-                                'Delete this post and its associated data?'))));
-          });
+              color: _surface,
+              child: ListTile(
+                isThreeLine: true,
+                leading: CircleAvatar(
+                  backgroundColor: statusColor.withValues(alpha: 0.14),
+                  child: Icon(
+                    status == 'approved'
+                        ? Icons.check_circle_outline
+                        : status == 'rejected'
+                            ? Icons.cancel_outlined
+                            : Icons.hourglass_top_outlined,
+                    color: statusColor,
+                  ),
+                ),
+                title: Text(
+                  x['title'] ?? 'Untitled post',
+                  style: TextStyle(color: _ink, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(
+                  'By ${x['users']?['full_name'] ?? 'Unknown organizer'} • '
+                  '${status.toUpperCase()} • '
+                  '${x['_count']?['event_likes'] ?? 0} likes'
+                  '${rejectionReason == null || rejectionReason.isEmpty ? '' : '\nReason: $rejectionReason'}',
+                  style: TextStyle(color: _muted),
+                ),
+                trailing: PopupMenuButton<String>(
+                  tooltip: 'Review post',
+                  onSelected: (value) {
+                    if (value == 'approve') {
+                      _action('/admin/posts/$id/approve', method: 'PATCH');
+                    } else if (value == 'reject') {
+                      _rejectPostDialog(id);
+                    } else if (value == 'delete') {
+                      _action(
+                        '/admin/posts/$id',
+                        method: 'DELETE',
+                        confirm: 'Delete this post and its associated data?',
+                      );
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    if (status != 'approved')
+                      const PopupMenuItem(
+                        value: 'approve',
+                        child: Text('Approve post'),
+                      ),
+                    if (status != 'rejected')
+                      const PopupMenuItem(
+                        value: 'reject',
+                        child: Text('Reject with reason'),
+                      ),
+                    const PopupMenuItem(
+                      value: 'delete',
+                      child: Text('Delete post'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+  Future<void> _rejectPostDialog(String eventId) async {
+    final controller = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Reject post'),
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            controller: controller,
+            maxLines: 3,
+            maxLength: 500,
+            decoration: const InputDecoration(
+              labelText: 'Reason for rejection',
+              hintText: 'Explain what the organizer needs to fix...',
+              border: OutlineInputBorder(),
+            ),
+            validator: (value) {
+              final text = value?.trim() ?? '';
+              if (text.length < 3) {
+                return 'Please enter at least 3 characters.';
+              }
+              return null;
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFE05B62),
+            ),
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                Navigator.pop(dialogContext, controller.text.trim());
+              }
+            },
+            child: const Text('Reject & notify'),
+          ),
+        ],
+      ),
+    );
+
+    controller.dispose();
+    if (reason == null || reason.isEmpty) return;
+
+    await _action(
+      '/admin/posts/$eventId/reject',
+      method: 'PATCH',
+      data: {'reason': reason},
+    );
+  }
   Widget _usersPage() {
     final users = _filteredUsers();
     return ListView(

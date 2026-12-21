@@ -3,14 +3,17 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Param,
   Post,
+  Query,
   UseGuards,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiConsumes, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { JwtService } from '@nestjs/jwt';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { EventsService } from './events.service.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
@@ -21,7 +24,10 @@ import 'multer';
 @ApiTags('Events')
 @Controller('events')
 export class EventsController {
-  constructor(private readonly eventsService: EventsService) {}
+  constructor(
+    private readonly eventsService: EventsService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   // Event posts are public so guests can browse them too.
   @Get()
@@ -29,9 +35,47 @@ export class EventsController {
     return this.eventsService.list();
   }
 
+  // SS-94, SS-95, SS-97: Vertical scrolling feed (approved only, paginated, skips seen posts for logged-in users)
+  @Get('feed')
+  @ApiQuery({ name: 'limit', required: false, example: 10 })
+  @ApiQuery({ name: 'cursor', required: false })
+  async feed(
+    @Query('limit') limit?: string,
+    @Query('cursor') cursor?: string,
+    @Headers('authorization') authHeader?: string,
+  ) {
+    let userId: string | undefined;
+    if (authHeader?.startsWith('Bearer ')) {
+      try {
+        const payload = await this.jwtService.verifyAsync<{ sub?: string }>(
+          authHeader.slice(7),
+        );
+        userId = payload.sub;
+      } catch {
+        // Ignore invalid/expired token and serve guest feed
+      }
+    }
+
+    const parsedLimit = limit ? Number.parseInt(limit, 10) : 10;
+    return this.eventsService.getFeed({
+      userId,
+      limit: Number.isNaN(parsedLimit) ? 10 : parsedLimit,
+      cursor,
+    });
+  }
+
   @Get(':eventId')
   get(@Param('eventId') eventId: string) {
     return this.eventsService.get(eventId);
+  }
+
+  @Post(':eventId/view')
+  @UseGuards(JwtAuthGuard)
+  markViewed(
+    @Param('eventId') eventId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.eventsService.markViewed(eventId, user.userId);
   }
 
   @Post('upload')

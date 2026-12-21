@@ -39,6 +39,19 @@ export class AdminController {
   @Get('reports') reports() { return this.service.reports(); }
   @Patch('reports/:id') reviewReport(@Param('id') id: string, @Body() dto: ReportStatusDto, @CurrentUser() user: AuthenticatedUser) { return this.service.reviewReport(id, dto.status, user.userId); }
   @Get('posts') posts() { return this.service.posts(); }
+  @Patch('posts/:id/approve')
+  approvePost(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
+    return this.service.approvePost(id, user.userId);
+  }
+
+  @Patch('posts/:id/reject')
+  rejectPost(
+    @Param('id') id: string,
+    @Body() dto: ReasonDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.service.rejectPost(id, dto.reason, user.userId);
+  }
   @Delete('posts/:id') deletePost(@Param('id') id: string) { return this.service.deletePost(id); }
   @Get('users') users() { return this.service.users(); }
   @Patch('users/:id/ban') ban(@Param('id') id: string, @Body() dto: ReasonDto) { return this.service.ban(id, true, dto.reason); }

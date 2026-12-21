@@ -51,7 +51,15 @@ export class EventsService {
 
   async list() {
     const posts = await this.prisma.events.findMany({
-      orderBy: [{ start_time: 'asc' }, { created_at: 'desc' }],
+      where: {
+        status: 'approved',
+        users: {
+          organization_approved: true,
+          organization_suspended: false,
+          is_banned: false,
+        },
+      },
+      orderBy: [{ created_at: 'desc' }, { start_time: 'asc' }],
       select: this.postSelect,
     });
 
@@ -128,8 +136,97 @@ export class EventsService {
         location: dto.location?.trim(),
         start_time: start,
         end_time: end,
+        status: 'pending',
       },
     });
+  }
+  async getFeed(options: {
+    userId?: string;
+    limit?: number;
+    cursor?: string;
+  }) {
+    const take = Math.min(Math.max(options.limit ?? 10, 1), 30);
+
+    // SS-97: Exclude events already viewed by this user
+    let seenEventIds: string[] = [];
+    if (options.userId) {
+      const seen = await this.prisma.event_analytics_logs.findMany({
+        where: {
+          user_id: options.userId,
+          action_type: 'view',
+        },
+        select: { event_id: true },
+        distinct: ['event_id'],
+      });
+      seenEventIds = seen.map((row) => row.event_id);
+    }
+
+    const posts = await this.prisma.events.findMany({
+      where: {
+        // SS-94: Approved, active, non-banned organizers only
+        users: {
+          organization_approved: true,
+          organization_suspended: false,
+          is_banned: false,
+        },
+        ...(seenEventIds.length > 0
+          ? { event_id: { notIn: seenEventIds } }
+          : {}),
+      },
+      orderBy: [{ created_at: 'desc' }, { event_id: 'desc' }],
+      take: take + 1,
+      ...(options.cursor
+        ? {
+            cursor: { event_id: options.cursor },
+            skip: 1,
+          }
+        : {}),
+      select: this.postSelect,
+    });
+
+    const hasMore = posts.length > take;
+    const pageItems = hasMore ? posts.slice(0, take) : posts;
+    const nextCursor = hasMore
+      ? pageItems[pageItems.length - 1].event_id
+      : null;
+
+    return {
+      items: pageItems.map((post) => this.toPost(post)),
+      nextCursor,
+      hasMore,
+    };
+  }
+
+  async markViewed(eventId: string, userId: string) {
+    const exists = await this.prisma.events.findUnique({
+      where: { event_id: eventId },
+      select: { event_id: true },
+    });
+    if (!exists) {
+      throw new NotFoundException('Event post not found.');
+    }
+
+    // Avoid duplicate 'view' rows for the same user + event
+    const alreadySeen = await this.prisma.event_analytics_logs.findFirst({
+      where: {
+        event_id: eventId,
+        user_id: userId,
+        action_type: 'view',
+      },
+      select: { log_id: true },
+    });
+
+    if (!alreadySeen) {
+      await this.prisma.event_analytics_logs.create({
+        data: {
+          event_id: eventId,
+          user_id: userId,
+          action_type: 'view',
+        },
+      });
+    }
+
+    return { seen: true };
   }
 
   private toPost(post: {

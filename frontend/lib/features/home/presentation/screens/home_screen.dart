@@ -256,11 +256,18 @@ class _EventFeed extends StatefulWidget {
 
 class _EventFeedState extends State<_EventFeed> {
   late Future<List<dynamic>> _posts;
+  final PageController _pageController = PageController();
 
   @override
   void initState() {
     super.initState();
     _posts = _loadPosts();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   Future<List<dynamic>> _loadPosts() async {
@@ -310,85 +317,181 @@ class _EventFeedState extends State<_EventFeed> {
         if (posts.isEmpty) {
           return const Center(child: Text('No event posts yet. Check back soon.'));
         }
+
         return RefreshIndicator(
-          onRefresh: () async => setState(() => _posts = _loadPosts()),
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
+          onRefresh: () async {
+            final future = _loadPosts();
+            setState(() => _posts = future);
+            await future;
+          },
+          child: PageView.builder(
+            controller: _pageController,
+            scrollDirection: Axis.vertical,
             itemCount: posts.length,
             itemBuilder: (context, index) {
               final post = posts[index] as Map<String, dynamic>;
               final registration = post['registration'] as Map<String, dynamic>?;
               final start = DateTime.tryParse(post['startTime'] as String? ?? '');
-              return Card(
-                clipBehavior: Clip.antiAlias,
-                margin: const EdgeInsets.only(bottom: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if ((post['mediaUrl'] as String? ?? '').isNotEmpty)
-                      Image.network(
-                        post['mediaUrl'] as String,
-                        height: 190,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              final mediaUrl = post['mediaUrl'] as String? ?? '';
+              final location = post['location'] as String? ?? '';
+
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  // Full-screen poster background
+                  Container(
+                    color: Colors.black,
+                    child: mediaUrl.isNotEmpty
+                        ? Image.network(
+                            mediaUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Center(
+                              child: Icon(Icons.broken_image_outlined,
+                                  color: Colors.white54, size: 48),
+                            ),
+                          )
+                        : const Center(
+                            child: Icon(Icons.event_outlined,
+                                color: Colors.white54, size: 64),
+                          ),
+                  ),
+
+                  // Bottom gradient scrim for readable overlay text
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.transparent,
+                          Colors.black54,
+                          Colors.black87,
+                        ],
+                        stops: [0.0, 0.45, 0.72, 1.0],
                       ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(post['title'] as String? ?? 'Event',
-                              style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 6),
-                                                    InkWell(
-                            onTap: post['organizerId'] == null
-                                ? null
-                                : () => context
-                                    .push('/profile/${post['organizerId']}'),
-                            child: Text(
-                              'By ${post['organizerName'] ?? 'JomIn organizer'}',
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontWeight: FontWeight.w600,
+                    ),
+                  ),
+
+                  // Post details overlay at the bottom
+                  Positioned(
+                    left: 16,
+                    right: 76,
+                    bottom: 20,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          post['title'] as String? ?? 'Event',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
                               ),
+                        ),
+                        const SizedBox(height: 6),
+                        InkWell(
+                          onTap: post['organizerId'] == null
+                              ? null
+                              : () => context
+                                  .push('/profile/${post['organizerId']}'),
+                          child: Text(
+                            'By ${post['organizerName'] ?? 'JomIn organizer'}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                              decorationColor: Colors.white70,
                             ),
                           ),
-                          if (start != null) ...[
-                            const SizedBox(height: 6),
-                            Text(start.toLocal().toString().substring(0, 16)),
-                          ],
-                          if ((post['location'] as String? ?? '').isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Text(post['location'] as String),
-                          ],
-                          const SizedBox(height: 10),
-                          Text(post['description'] as String? ?? ''),
-                          const SizedBox(height: 12),
+                        ),
+                        if (start != null) ...[
+                          const SizedBox(height: 6),
                           Row(
                             children: [
-                              const Icon(Icons.favorite_border, size: 18),
-                              const SizedBox(width: 4),
-                              Text('${post['likeCount'] ?? 0}'),
-                              const SizedBox(width: 16),
-                              const Icon(Icons.chat_bubble_outline, size: 18),
-                              const SizedBox(width: 4),
-                              Text('${post['commentCount'] ?? 0}'),
-                              const SizedBox(width: 8),
-                              SaveButton(eventId: post['id'] as String),
-                              const Spacer(),
-                              FilledButton(
-                                onPressed: () => _openRegistration(
-                                  registration?['targetUrl'] as String?,
-                                ),
-                                child: const Text('Register'),
+                              const Icon(Icons.calendar_today,
+                                  size: 14, color: Colors.white70),
+                              const SizedBox(width: 6),
+                              Text(
+                                start.toLocal().toString().substring(0, 16),
+                                style: const TextStyle(color: Colors.white70),
                               ),
                             ],
                           ),
                         ],
-                      ),
+                        if (location.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              const Icon(Icons.location_on_outlined,
+                                  size: 14, color: Colors.white70),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  location,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white70),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(
+                          post['description'] as String? ?? '',
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          onPressed: () => _openRegistration(
+                            registration?['targetUrl'] as String?,
+                          ),
+                          child: const Text('Register'),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+
+                  // Right-side action rail
+                  Positioned(
+                    right: 12,
+                    bottom: 24,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.favorite_border,
+                            color: Colors.white, size: 28),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${post['likeCount'] ?? 0}',
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 16),
+                        const Icon(Icons.chat_bubble_outline,
+                            color: Colors.white, size: 26),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${post['commentCount'] ?? 0}',
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 12),
+                        Theme(
+                          data: Theme.of(context).copyWith(
+                            iconTheme:
+                                const IconThemeData(color: Colors.white),
+                          ),
+                          child: SaveButton(eventId: post['id'] as String),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               );
             },
           ),

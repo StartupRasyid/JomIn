@@ -16,13 +16,52 @@ export class AdminService {
     ]);
     return { users, organizers, posts, openReports: reports, traffic30d: views, engagement30d: likes + comments + saves };
   }
-  organizations() { return this.prisma.users.findMany({ where: { role: 'organizer' }, select: { user_id: true, full_name: true, email: true, organization_approved: true, organization_suspended: true, organization_review_status: true, organization_review_reason: true, organization_suspension_reason: true, warning_count: true, created_at: true }, orderBy: { created_at: 'desc' } }); }
+  async organizations() {
+    const rows = await this.prisma.users.findMany({
+      where: {
+        OR: [{ role: 'organizer' }, { organization_application: { isNot: null } }],
+        organization_review_status: { not: 'rejected' },
+      },
+      select: { user_id: true, full_name: true, email: true, role: true, organization_approved: true,
+        organization_suspended: true, organization_review_status: true, organization_review_reason: true,
+        organization_suspension_reason: true, warning_count: true, created_at: true,
+        organization_application: true }, orderBy: { created_at: 'desc' },
+    });
+    return rows.map(({ organization_application: app, ...user }) => ({
+      ...user, organization_application: app
+        ? { organiser_name: app.organiser_name, organisation_type: app.organisation_type,
+          description: app.description, affiliation: app.affiliation, representative_role: app.representative_role, contact_email: app.contact_email,
+          proof_url: app.proof_url, has_file: !!app.proof_path, status: app.status, submitted_at: app.submitted_at }
+        : null,
+    }));
+  }
   users() { return this.prisma.users.findMany({ where: { role: { not: 'admin' } }, select: { user_id: true, full_name: true, email: true, role: true, is_verified: true, faculty: true, year_of_study: true, is_banned: true, ban_reason: true, warning_count: true, created_at: true }, orderBy: { created_at: 'desc' }, take: 200 }); }
   posts() { return this.prisma.events.findMany({ select: { event_id: true, title: true, created_at: true, users: { select: { full_name: true, email: true } }, _count: { select: { event_likes: true, event_comments: true } } }, orderBy: { created_at: 'desc' }, take: 200 }); }
   reports() { return this.prisma.reports.findMany({ where: { status: 'open' }, include: { reporter: { select: { full_name: true, email: true } }, event: { select: { event_id: true, title: true } } }, orderBy: { created_at: 'asc' } }); }
   async createReport(reporterId: string, eventId: string | undefined, reason: string) { return this.prisma.reports.create({ data: { reporter_id: reporterId, event_id: eventId, reason: reason.trim() } }); }
   async reviewReport(id: string, status: 'resolved' | 'dismissed', reviewerId: string) { try { return await this.prisma.reports.update({ where: { report_id: id }, data: { status, reviewer_id: reviewerId, reviewed_at: new Date() } }); } catch { throw new NotFoundException('Report not found.'); } }
-  async reviewOrganization(id: string, status: 'approved' | 'rejected' | 'changes_requested' | 'information_requested', reason?: string) { const user = await this.prisma.users.findFirst({ where: { user_id: id, role: 'organizer' } }); if (!user) throw new NotFoundException('Organization account not found.'); return this.prisma.users.update({ where: { user_id: id }, data: { organization_approved: status === 'approved', organization_review_status: status, organization_review_reason: reason?.trim() ?? null } }); }
+  async reviewOrganization(id: string, status: 'approved' | 'rejected' | 'changes_requested' | 'information_requested', reason?: string) {
+    return this.prisma.$transaction(async (tx) => {
+      const user = await tx.users.findUnique({ where: { user_id: id },
+        select: { role: true, is_banned: true, organization_application: true } });
+      if (!user || (user.role !== 'organizer' && !user.organization_application))
+        throw new NotFoundException('Organization application not found.');
+      if (user.role !== 'organizer' && (user.role !== 'student' || user.is_banned))
+        throw new BadRequestException('This account cannot be promoted.');
+      if (user.role === 'student' && user.organization_application?.status !== 'pending')
+        throw new BadRequestException('This application is not awaiting review.');
+      if (user.organization_application) {
+        await tx.organization_applications.update({ where: { user_id: id },
+          data: { status, review_reason: reason?.trim() ?? null } });
+      }
+      const updated = await tx.users.update({ where: { user_id: id }, data: {
+        ...(status === 'approved' ? { role: 'organizer' as const } : {}),
+        organization_approved: status === 'approved', organization_review_status: status,
+        organization_review_reason: reason?.trim() ?? null,
+      }, select: { user_id: true, role: true, organization_approved: true, organization_review_status: true } });
+      return updated;
+    });
+  }
   async suspendOrganization(id: string, reason: string) { const user = await this.prisma.users.findFirst({ where: { user_id: id, role: 'organizer' } }); if (!user) throw new NotFoundException('Organization account not found.'); return this.prisma.users.update({ where: { user_id: id }, data: { organization_suspended: true, organization_suspension_reason: reason.trim() } }); }
   async revokeOrganizationSuspension(id: string) { const user = await this.prisma.users.findFirst({ where: { user_id: id, role: 'organizer' } }); if (!user) throw new NotFoundException('Organization account not found.'); return this.prisma.users.update({ where: { user_id: id }, data: { organization_suspended: false, organization_suspension_reason: null } }); }
   async ban(id: string, is_banned: boolean, reason?: string) { const user = await this.prisma.users.findFirst({ where: { user_id: id, role: { not: 'admin' } } }); if (!user) throw new NotFoundException('User not found.'); return this.prisma.users.update({ where: { user_id: id }, data: { is_banned, ban_reason: is_banned ? reason?.trim() : null } }); }

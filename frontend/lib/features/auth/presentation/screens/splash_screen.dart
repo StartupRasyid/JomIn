@@ -161,7 +161,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Unable to reach the backend server.',
+                    'Unable to reach the server.',
                     style: TextStyle(color: Colors.white70),
                   ),
                   const SizedBox(height: 16),

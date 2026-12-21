@@ -22,56 +22,39 @@ class ProfileBody extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
-        // Header: avatar, name, faculty/year, badge
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CircleAvatar(
-              radius: 44,
-              backgroundImage: profile.avatarUrl != null
-                  ? NetworkImage(profile.avatarUrl!)
-                  : null,
-              child: profile.avatarUrl == null
-                  ? const Icon(Icons.person, size: 44)
-                  : null,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    profile.fullName,
-                    style: textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${profile.faculty ?? "No faculty"} • Year ${profile.yearOfStudy ?? "-"}',
-                    style: textTheme.bodyMedium
-                        ?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                  if (_isOrganizer) ...[
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: scheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        'Organiser',
-                        style: textTheme.labelMedium
-                            ?.copyWith(color: scheme.onPrimaryContainer),
-                      ),
-                    ),
-                  ],
-                ],
+        // Header: banner with the avatar overlapping it, then name and details
+        _ProfileBanner(
+          bannerUrl: profile.bannerUrl,
+          avatarUrl: profile.avatarUrl,
+        ),
+        const SizedBox(height: 52),
+        Text(
+          profile.fullName,
+          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${profile.faculty ?? "No faculty"} • Year ${profile.yearOfStudy ?? "-"}',
+          style: textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        ),
+        if (_isOrganizer) ...[
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                'Organiser',
+                style: textTheme.labelMedium
+                    ?.copyWith(color: scheme.onPrimaryContainer),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
         const SizedBox(height: 16),
         Text(profile.bio ?? 'No bio added yet.'),
         if (isOwn) ...[
@@ -335,4 +318,69 @@ String _timeAgo(DateTime? time) {
   if (diff.inDays < 7) return '${diff.inDays}d ago';
   final local = time.toLocal();
   return '${local.day}/${local.month}/${local.year}';
+}
+
+/// Wide banner image (or a colour gradient when none is set) with the
+/// avatar overlapping its bottom-left corner.
+class _ProfileBanner extends StatelessWidget {
+  const _ProfileBanner({required this.bannerUrl, required this.avatarUrl});
+
+  final String? bannerUrl;
+  final String? avatarUrl;
+
+  static const double _height = 140;
+  static const double _avatarRadius = 44;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    Widget gradient() => DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [scheme.primary, scheme.tertiary],
+            ),
+          ),
+        );
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: SizedBox(
+            height: _height,
+            width: double.infinity,
+            child: bannerUrl != null
+                ? Image.network(
+                    bannerUrl!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stack) => gradient(),
+                  )
+                : gradient(),
+          ),
+        ),
+        Positioned(
+          left: 16,
+          bottom: -_avatarRadius,
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: scheme.surface, width: 4),
+            ),
+            child: CircleAvatar(
+              radius: _avatarRadius,
+              backgroundImage:
+                  avatarUrl != null ? NetworkImage(avatarUrl!) : null,
+              child: avatarUrl == null
+                  ? const Icon(Icons.person, size: _avatarRadius)
+                  : null,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

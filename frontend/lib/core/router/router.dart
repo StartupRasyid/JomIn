@@ -12,8 +12,10 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
 import '../../features/profile/data/profile_model.dart';
 import '../../features/profile/screen/edit_profile_screen.dart';
+import '../../features/profile/screen/organization_application_screen.dart';
 import '../../features/profile/screen/user_profile_screen.dart';
-import '../../features/admin/presentation/screens/admin_screen.dart';
+import '../../features/profile/screen/settings_screen.dart';
+import '../../features/profile/screen/edit_interests_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -85,6 +87,10 @@ final GoRouter appRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: '/organization-application',
+      builder: (context, state) => const OrganizationApplicationScreen(),
+    ),
+    GoRoute(
       path: '/edit-profile',
       builder: (context, state) {
         final profile = state.extra;
@@ -94,11 +100,19 @@ final GoRouter appRouter = GoRouter(
         return EditProfileScreen(profile: profile);
       },
     ),
-        GoRoute(
+    GoRoute(
       path: '/profile/:userId',
       builder: (context, state) {
         return UserProfileScreen(userId: state.pathParameters['userId']!);
       },
+    ),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: '/settings/interests',
+      builder: (context, state) => const EditInterestsScreen(),
     ),
   ],
 );

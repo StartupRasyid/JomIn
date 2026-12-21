@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -7,16 +6,18 @@ import {
   Param,
   Patch,
   Post,
-  Req,
+  UseGuards,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
-import { isUUID } from 'class-validator';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
 import { EventsService } from './events.service.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
 import 'multer';
 
 @ApiTags('Events')
@@ -52,32 +53,30 @@ export class EventsController {
   }
 
   @Post()
-  createEvent(@Req() req: any, @Body() dto: CreateEventDto) {
-    const organizerId = this.extractOrganizerId(req);
-    return this.eventsService.createEvent(organizerId, dto);
+  @UseGuards(JwtAuthGuard)
+  createEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: CreateEventDto,
+  ) {
+    return this.eventsService.createEvent(user.userId, dto);
   }
 
   @Patch(':eventId')
+  @UseGuards(JwtAuthGuard)
   updateEvent(
     @Param('eventId') eventId: string,
-    @Req() req: any,
+    @CurrentUser() user: AuthenticatedUser,
     @Body() dto: UpdateEventDto,
   ) {
-    const organizerId = this.extractOrganizerId(req);
-    return this.eventsService.updateEvent(eventId, organizerId, dto);
+    return this.eventsService.updateEvent(eventId, user.userId, dto);
   }
 
   @Delete(':eventId')
-  deleteEvent(@Param('eventId') eventId: string, @Req() req: any) {
-    const organizerId = this.extractOrganizerId(req);
-    return this.eventsService.deleteEvent(eventId, organizerId);
-  }
-
-  private extractOrganizerId(req: any): string {
-    const organizerId = req.user?.sub ?? req.headers['x-user-id'];
-    if (!organizerId || !isUUID(organizerId)) {
-      throw new BadRequestException('A valid organizer UUID is required.');
-    }
-    return organizerId;
+  @UseGuards(JwtAuthGuard)
+  deleteEvent(
+    @Param('eventId') eventId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.eventsService.deleteEvent(eventId, user.userId);
   }
 }

@@ -7,6 +7,7 @@ import 'package:frontend/core/token_storage.dart';
 
 import '../../../events/presentation/screens/event_info_form_screen.dart';
 import '../../../events/presentation/screens/pick_media_screen.dart';
+import '../../../profile/screen/my_profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,6 +22,8 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isLoadingAccount = true;
   String? _role;
   String? _currentUserId;
+  bool _organizationApproved = false;
+  bool _organizationSuspended = false;
 
   @override
   void initState() {
@@ -49,10 +52,9 @@ class _HomeScreenState extends State<HomeScreen> {
       final userId = (data['id'] ?? data['user_id'] ?? data['sub']) as String?;
       setState(() {
         _role = role;
-        _currentUserId = userId ??
-            (role == 'organizer'
-                ? '3028a171-4056-4797-b669-bd2de253882d'
-                : null);
+        _currentUserId = userId;
+        _organizationApproved = data['organizationApproved'] == true;
+        _organizationSuspended = data['organizationSuspended'] == true;
         _isLoadingAccount = false;
       });
     } on DioException catch (error) {
@@ -83,7 +85,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
 
-    if (_role == 'organizer') {
+    if (_role == 'organizer' &&
+        _organizationApproved &&
+        !_organizationSuspended) {
       tabs.add(
         const _HomeTab(
           label: 'Create',
@@ -106,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
           label: 'Profile',
           icon: Icons.person_outline,
           selectedIcon: Icons.person,
-          page: Center(child: Text('Your profile')),
+          page: MyProfileScreen(),
         ),
       ]);
     }
@@ -120,6 +124,8 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'student':
         return 'Signed in as a student.';
       case 'organizer':
+        if (!_organizationApproved) return 'Organization approval is pending.';
+        if (_organizationSuspended) return 'Organization access is suspended.';
         return 'Signed in as an organizer.';
       default:
         return 'You are signed in.';
@@ -135,6 +141,12 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Image.asset('assets/images/JomIn_ExpandedLogo.png', height: 32),
         actions: [
+          if (_role == 'admin')
+            IconButton(
+              tooltip: 'Admin control panel',
+              onPressed: () => context.push('/admin'),
+              icon: const Icon(Icons.admin_panel_settings_outlined),
+            ),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.notifications_outlined),
@@ -255,8 +267,6 @@ class _EventFeedState extends State<_EventFeed> {
       final token = await TokenStorage.read();
       final headers = <String, dynamic>{
         if (token != null) 'Authorization': 'Bearer $token',
-        'x-user-id':
-            widget.currentUserId ?? '3028a171-4056-4797-b669-bd2de253882d',
       };
 
       await dio.delete(
@@ -417,7 +427,19 @@ class _EventFeedState extends State<_EventFeed> {
                             ],
                           ),
                           const SizedBox(height: 6),
-                          Text('By ${post['organizerName'] ?? 'JomIn organizer'}'),
+                                                    InkWell(
+                            onTap: post['organizerId'] == null
+                                ? null
+                                : () => context
+                                    .push('/profile/${post['organizerId']}'),
+                            child: Text(
+                              'By ${post['organizerName'] ?? 'JomIn organizer'}',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                           if (start != null) ...[
                             const SizedBox(height: 6),
                             Text(start.toLocal().toString().substring(0, 16)),

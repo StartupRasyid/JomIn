@@ -188,10 +188,6 @@ model student_profiles {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model users {
-<<<<<<< HEAD
-
-=======
->>>>>>> f2f2a542b3f1072f0694b5a3dd47d28ebf183498
   user_id                        String                      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   email                          String                      @unique @db.VarChar(255)
   password_hash                  String                      @db.VarChar(255)

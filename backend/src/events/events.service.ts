@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -28,6 +29,7 @@ export class EventsService {
     start_time: true,
     end_time: true,
     created_at: true,
+    organizer_id: true,
     users: { select: { full_name: true } },
     event_stickers: {
       where: { type: sticker_type.registration_link },
@@ -102,6 +104,13 @@ export class EventsService {
   }
 
   async createEvent(organizerId: string, dto: CreateEventDto) {
+    const organizer = await this.prisma.users.findUnique({
+      where: { user_id: organizerId },
+      select: { role: true, is_banned: true, organization_approved: true, organization_suspended: true },
+    });
+    if (!organizer || organizer.role !== 'organizer' || organizer.is_banned || !organizer.organization_approved || organizer.organization_suspended) {
+      throw new ForbiddenException('An approved, active organization account is required to publish posts.');
+    }
     const start = new Date(dto.startTime);
     const end = new Date(dto.endTime);
     if (end <= start) {
@@ -133,6 +142,7 @@ export class EventsService {
     start_time: Date;
     end_time: Date;
     created_at: Date | null;
+    organizer_id: string;
     users: { full_name: string };
     event_stickers: { label: string; target_url: string | null }[];
     _count: { event_likes: number; event_comments: number };
@@ -147,6 +157,7 @@ export class EventsService {
       startTime: post.start_time,
       endTime: post.end_time,
       createdAt: post.created_at,
+      organizerId: post.organizer_id,
       organizerName: post.users.full_name,
       registration: post.event_stickers[0]
         ? {

@@ -2,6 +2,8 @@ import {
   Body,
   Controller,
   Get,
+  Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   UploadedFile,
@@ -58,5 +60,11 @@ export class ProfileController {
     @UploadedFile() file: Express.Multer.File,
   ) {
     return this.profileService.uploadAvatar(user.userId, file);
+  }
+
+  // Keep this below the 'me' routes so 'me' is never read as an id.
+  @Get(':userId')
+  getUserProfile(@Param('userId', new ParseUUIDPipe()) userId: string) {
+    return this.profileService.getPublicProfile(userId);
   }
 }

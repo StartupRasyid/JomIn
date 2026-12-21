@@ -5,15 +5,17 @@ import {
   Get,
   Param,
   Post,
-  Req,
+  UseGuards,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
-import { isUUID } from 'class-validator';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { EventsService } from './events.service.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
 import 'multer';
 
 @ApiTags('Events')
@@ -50,13 +52,8 @@ export class EventsController {
   }
 
   @Post()
-  createEvent(@Req() req: any, @Body() dto: CreateEventDto) {
-    // Once JWT AuthGuard (SS-76) is active, req.user.sub provides the logged-in organizer's user_id.
-    // Fallback header 'x-user-id' allows testing in Swagger before AuthGuard is wired.
-    const organizerId = req.user?.sub ?? req.headers['x-user-id'];
-    if (!organizerId || !isUUID(organizerId)) {
-      throw new BadRequestException('A valid organizer UUID is required.');
-    }
-    return this.eventsService.createEvent(organizerId, dto);
+  @UseGuards(JwtAuthGuard)
+  createEvent(@CurrentUser() user: AuthenticatedUser, @Body() dto: CreateEventDto) {
+    return this.eventsService.createEvent(user.userId, dto);
   }
 }

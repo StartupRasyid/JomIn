@@ -256,7 +256,6 @@ export const UsersScalarFieldEnum = {
   updated_at: 'updated_at',
   is_verified: 'is_verified',
   avatar_url: 'avatar_url',
-  banner_url: 'banner_url',
   is_banned: 'is_banned',
   organization_approved: 'organization_approved',
   organization_suspended: 'organization_suspended',
@@ -264,7 +263,8 @@ export const UsersScalarFieldEnum = {
   ban_reason: 'ban_reason',
   organization_review_status: 'organization_review_status',
   organization_review_reason: 'organization_review_reason',
-  organization_suspension_reason: 'organization_suspension_reason'
+  organization_suspension_reason: 'organization_suspension_reason',
+  banner_url: 'banner_url'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]

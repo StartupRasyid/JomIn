@@ -69,4 +69,25 @@ export class EmailService {
 
     this.logger.log(`Verification email sent to ${email}`);
   }
+  async sendPostRejectedEmail(
+    email: string,
+    organizerName: string,
+    postTitle: string,
+    reason: string,
+  ) {
+    await this.transporter.sendMail({
+      from: this.configService.get<string>('EMAIL_FROM'),
+      to: email,
+      subject: `Your JomIn post "${postTitle}" was rejected`,
+      html: `
+        <h2>Post Review Update</h2>
+        <p>Hi ${organizerName},</p>
+        <p>Your event post <strong>${postTitle}</strong> was not approved for the JomIn Home feed.</p>
+        <p><strong>Reason:</strong> ${reason}</p>
+        <p>Please review the feedback and submit an updated post when ready.</p>
+      `,
+    });
+
+    this.logger.log(`Post rejection email sent to ${email} for "${postTitle}"`);
+  }
 }

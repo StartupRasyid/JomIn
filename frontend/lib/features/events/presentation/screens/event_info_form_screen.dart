@@ -239,12 +239,8 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
         'description': _descriptionController.text.trim(),
         'location': _venueController.text.trim(),
         if (_selectedTemplate != null) 'templateId': _selectedTemplate!.id,
-        'category': _selectedCategory,
         'mediaUrl': mediaUrl,
         'mediaType': mediaType,
-        // Only send mediaList when new media was uploaded, so an edit
-        // without a new poster does not wipe the existing media.
-        if (uploadedMedia.isNotEmpty) 'mediaList': uploadedMedia,
         'startTime': _startTime.toUtc().toIso8601String(),
         'endTime': _endTime.toUtc().toIso8601String(),
       };

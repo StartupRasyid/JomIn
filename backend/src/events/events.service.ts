@@ -9,9 +9,10 @@ import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 import { extname } from 'path';
-import { sticker_type } from '../generated/prisma/enums.js';
+import { media_type_enum, sticker_type } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
 import 'multer';
 
 @Injectable()
@@ -21,6 +22,8 @@ export class EventsService {
 
   private readonly postSelect = {
     event_id: true,
+    organizer_id: true,
+    template_id: true,
     title: true,
     description: true,
     media_url: true,
@@ -29,7 +32,6 @@ export class EventsService {
     start_time: true,
     end_time: true,
     created_at: true,
-    organizer_id: true,
     users: { select: { full_name: true } },
     event_stickers: {
       where: { type: sticker_type.registration_link },
@@ -229,23 +231,92 @@ export class EventsService {
     return { seen: true };
   }
 
+  async updateEvent(eventId: string, organizerId: string, dto: UpdateEventDto) {
+    const existing = await this.prisma.events.findUnique({
+      where: { event_id: eventId },
+      select: { organizer_id: true, start_time: true, end_time: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Event post not found.');
+    }
+    if (existing.organizer_id !== organizerId) {
+      throw new ForbiddenException('You can only edit your own event posts.');
+    }
+
+    const start = dto.startTime ? new Date(dto.startTime) : existing.start_time;
+    const end = dto.endTime ? new Date(dto.endTime) : existing.end_time;
+    if (end <= start) {
+      throw new BadRequestException('End time must be after start time.');
+    }
+
+    const updated = await this.prisma.events.update({
+      where: { event_id: eventId },
+      data: {
+        ...(dto.title !== undefined && { title: dto.title.trim() }),
+        ...(dto.description !== undefined && {
+          description: dto.description.trim(),
+        }),
+        ...(dto.mediaUrl !== undefined && { media_url: dto.mediaUrl }),
+        ...(dto.mediaType !== undefined && { media_type: dto.mediaType }),
+        ...(dto.templateId !== undefined && { template_id: dto.templateId }),
+        ...(dto.location !== undefined && { location: dto.location.trim() }),
+        ...(dto.startTime !== undefined && { start_time: start }),
+        ...(dto.endTime !== undefined && { end_time: end }),
+      },
+      select: this.postSelect,
+    });
+
+    return this.toPost(updated);
+  }
+
+  async deleteEvent(eventId: string, organizerId: string) {
+    const existing = await this.prisma.events.findUnique({
+      where: { event_id: eventId },
+      select: { organizer_id: true, media_url: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Event post not found.');
+    }
+    if (existing.organizer_id !== organizerId) {
+      throw new ForbiddenException('You can only delete your own event posts.');
+    }
+
+    await this.prisma.events.delete({
+      where: { event_id: eventId },
+    });
+
+    const marker = `/storage/v1/object/public/${this.bucket}/`;
+    const idx = existing.media_url.indexOf(marker);
+    if (idx !== -1) {
+      const storagePath = existing.media_url.slice(idx + marker.length);
+      await this.supabase.storage.from(this.bucket).remove([storagePath]);
+    }
+
+    return { deleted: true, id: eventId };
+  }
+
   private toPost(post: {
     event_id: string;
+    organizer_id: string;
+    template_id: string | null;
     title: string;
     description: string;
     media_url: string;
-    media_type: 'image' | 'video' | null;
+    media_type: media_type_enum | null;
     location: string | null;
     start_time: Date;
     end_time: Date;
     created_at: Date | null;
-    organizer_id: string;
     users: { full_name: string };
     event_stickers: { label: string; target_url: string | null }[];
     _count: { event_likes: number; event_comments: number };
   }) {
     return {
       id: post.event_id,
+      organizerId: post.organizer_id,
+      templateId: post.template_id,
       title: post.title,
       description: post.description,
       mediaUrl: post.media_url,
@@ -254,7 +325,6 @@ export class EventsService {
       startTime: post.start_time,
       endTime: post.end_time,
       createdAt: post.created_at,
-      organizerId: post.organizer_id,
       organizerName: post.users.full_name,
       registration: post.event_stickers[0]
         ? {

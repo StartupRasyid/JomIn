@@ -203,7 +203,6 @@ model users {
   updated_at                     DateTime?                   @default(now()) @db.Timestamptz(6)
   is_verified                    Boolean                     @default(false)
   avatar_url                     String?                     @db.VarChar(500)
-  banner_url                     String?                     @db.VarChar(500)
   is_banned                      Boolean                     @default(false)
   organization_approved          Boolean                     @default(false)
   organization_suspended         Boolean                     @default(false)
@@ -212,6 +211,7 @@ model users {
   organization_review_status     String                      @default("pending") @db.VarChar(30)
   organization_review_reason     String?
   organization_suspension_reason String?
+  banner_url                     String?                     @db.VarChar(500)
   issued_warnings                admin_warnings[]            @relation("warning_issuer")
   received_warnings              admin_warnings[]            @relation("warning_target")
   ai_chat_sessions               ai_chat_sessions[]
@@ -222,28 +222,28 @@ model users {
   event_likes                    event_likes[]
   event_wishlists                event_wishlists[]
   events                         events[]
+  organization_application       organization_applications?
   submitted_reports              reports[]                   @relation("reporter")
   reviewed_reports               reports[]                   @relation("reviewer")
   student_interests              student_interests[]
   student_profiles               student_profiles?
-  organization_application       organization_applications?
 }
 
 model organization_applications {
-  application_id    String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  user_id           String   @unique @db.Uuid
-  organiser_name    String   @db.VarChar(150)
-  organisation_type String   @db.VarChar(50)
-  description       String
-  contact_email     String   @db.VarChar(255)
-  affiliation       String   @db.VarChar(150)
-  representative_role String @db.VarChar(100)
-  proof_url         String?
-  proof_path        String?
-  status            String   @default("pending") @db.VarChar(30)
-  review_reason     String?
-  submitted_at      DateTime @default(now()) @db.Timestamptz(6)
-  users             users    @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  application_id      String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id             String   @unique @db.Uuid
+  organiser_name      String   @db.VarChar(150)
+  organisation_type   String   @db.VarChar(50)
+  description         String
+  contact_email       String   @db.VarChar(255)
+  affiliation         String   @db.VarChar(150)
+  representative_role String   @db.VarChar(100)
+  proof_url           String?
+  proof_path          String?
+  status              String   @default("pending") @db.VarChar(30)
+  review_reason       String?
+  submitted_at        DateTime @default(now()) @db.Timestamptz(6)
+  users               users    @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
 }
 
 model reports {

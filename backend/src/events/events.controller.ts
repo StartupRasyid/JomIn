@@ -1,10 +1,11 @@
 import {
-  BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   Headers,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -15,6 +16,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { JwtService } from '@nestjs/jwt';
 import { CreateEventDto } from './dto/create-event.dto.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
 import { EventsService } from './events.service.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { CurrentUser } from '../auth/current-user.decorator.js';
@@ -29,7 +31,6 @@ export class EventsController {
     private readonly jwtService: JwtService,
   ) {}
 
-  // Event posts are public so guests can browse them too.
   @Get()
   list() {
     return this.eventsService.list();
@@ -88,7 +89,7 @@ export class EventsController {
   })
   @UseInterceptors(
     FileInterceptor('file', {
-      limits: { fileSize: 25 * 1024 * 1024 }, // 25 MB limit
+      limits: { fileSize: 25 * 1024 * 1024 },
     }),
   )
   uploadMedia(@UploadedFile() file: Express.Multer.File) {
@@ -97,7 +98,29 @@ export class EventsController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  createEvent(@CurrentUser() user: AuthenticatedUser, @Body() dto: CreateEventDto) {
+  createEvent(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: CreateEventDto,
+  ) {
     return this.eventsService.createEvent(user.userId, dto);
+  }
+
+  @Patch(':eventId')
+  @UseGuards(JwtAuthGuard)
+  updateEvent(
+    @Param('eventId') eventId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: UpdateEventDto,
+  ) {
+    return this.eventsService.updateEvent(eventId, user.userId, dto);
+  }
+
+  @Delete(':eventId')
+  @UseGuards(JwtAuthGuard)
+  deleteEvent(
+    @Param('eventId') eventId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.eventsService.deleteEvent(eventId, user.userId);
   }
 }

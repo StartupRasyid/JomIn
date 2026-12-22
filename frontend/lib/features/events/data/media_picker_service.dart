@@ -58,6 +58,16 @@ class MediaPickerService {
             ))
         .toList();
   }
+    /// Opens the gallery to pick a single image (used when replacing a poster).
+  Future<PickedMediaResult?> pickImageFromGallery() async {
+    final XFile? file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+      maxWidth: 1920,
+    );
+    if (file == null) return null;
+    return PickedMediaResult(file: file, type: PickedMediaType.image);
+  }
 
   /// Opens the gallery to pick a single video (useful for browsers where
   /// mixed-media dialogs default to image filters).

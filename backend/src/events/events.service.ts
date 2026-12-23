@@ -13,6 +13,7 @@ import { media_type_enum, sticker_type } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
+import { scoreEvents } from './event-ranking.js';
 import 'multer';
 
 @Injectable()
@@ -33,12 +34,17 @@ export class EventsService {
     end_time: true,
     created_at: true,
     users: { select: { full_name: true } },
+    event_interests: {
+      select: { interest_id: true, interests: { select: { name: true } } },
+    },
     event_stickers: {
       where: { type: sticker_type.registration_link },
       select: { label: true, target_url: true },
       take: 1,
     },
-    _count: { select: { event_likes: true, event_comments: true } },
+    _count: {
+      select: { event_likes: true, event_comments: true, event_wishlists: true },
+    },
   } as const;
 
   constructor(
@@ -51,21 +57,63 @@ export class EventsService {
     );
   }
 
-  async list() {
-    const posts = await this.prisma.events.findMany({
-      where: {
-        status: 'approved',
-        users: {
-          organization_approved: true,
-          organization_suspended: false,
-          is_banned: false,
+  /**
+   * Feed ranked for the signed-in student (guests get a generic ranking).
+   * Score = category match + recency + popularity, see event-ranking.ts.
+   */
+  async list(userId?: string) {
+    const [posts, mine] = await Promise.all([
+      this.prisma.events.findMany({
+        where: {
+          status: 'approved',
+          users: {
+            organization_approved: true,
+            organization_suspended: false,
+            is_banned: false,
+          },
         },
-      },
-      orderBy: [{ created_at: 'desc' }, { start_time: 'asc' }],
-      select: this.postSelect,
-    });
+        orderBy: [{ created_at: 'desc' }, { start_time: 'asc' }],
+        select: this.postSelect,
+      }),
+      userId
+        ? this.prisma.student_interests.findMany({
+            where: { user_id: userId },
+            select: { interest_id: true },
+          })
+        : Promise.resolve([] as { interest_id: string }[]),
+    ]);
 
-    return posts.map((post) => this.toPost(post));
+    const myInterestIds = new Set(mine.map((m) => m.interest_id));
+    const scores = scoreEvents(
+      posts.map((p) => ({
+        interestIds: p.event_interests.map((ei) => ei.interest_id),
+        likes: p._count.event_likes,
+        comments: p._count.event_comments,
+        wishlists: p._count.event_wishlists,
+        createdAt: p.created_at ?? p.start_time,
+        endTime: p.end_time,
+      })),
+      myInterestIds,
+    );
+
+    return posts
+      .map((post, i) => ({
+        post,
+        score: scores[i].score,
+        matched: post.event_interests
+          .filter((ei) => myInterestIds.has(ei.interest_id))
+          .map((ei) => ei.interests.name),
+      }))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          a.post.start_time.getTime() - b.post.start_time.getTime(),
+      )
+      .map(({ post, score, matched }) => ({
+        ...this.toPost(post),
+        score: Math.round(score * 1000) / 1000,
+        matchedInterests: matched,
+      }));
   }
 
   async get(eventId: string) {
@@ -138,10 +186,14 @@ export class EventsService {
         location: dto.location?.trim(),
         start_time: start,
         end_time: end,
+        ...(!!dto.category?.trim() && {
+          event_interests: { create: [this.categoryLink(dto.category)] },
+        }),
         status: 'pending',
       },
     });
   }
+
   async getFeed(options: {
     userId?: string;
     limit?: number;
@@ -263,6 +315,14 @@ export class EventsService {
         ...(dto.location !== undefined && { location: dto.location.trim() }),
         ...(dto.startTime !== undefined && { start_time: start }),
         ...(dto.endTime !== undefined && { end_time: end }),
+        ...(dto.category !== undefined && {
+          event_interests: {
+            deleteMany: {},
+            ...(dto.category.trim() !== '' && {
+              create: [this.categoryLink(dto.category)],
+            }),
+          },
+        }),
       },
       select: this.postSelect,
     });
@@ -297,6 +357,16 @@ export class EventsService {
     return { deleted: true, id: eventId };
   }
 
+  /** Category = interest of the same name (created on first use). */
+  private categoryLink(category: string) {
+    const name = category.trim();
+    return {
+      interests: {
+        connectOrCreate: { where: { name }, create: { name } },
+      },
+    };
+  }
+
   private toPost(post: {
     event_id: string;
     organizer_id: string;
@@ -310,8 +380,13 @@ export class EventsService {
     end_time: Date;
     created_at: Date | null;
     users: { full_name: string };
+    event_interests: { interest_id: string; interests: { name: string } }[];
     event_stickers: { label: string; target_url: string | null }[];
-    _count: { event_likes: number; event_comments: number };
+    _count: {
+      event_likes: number;
+      event_comments: number;
+      event_wishlists: number;
+    };
   }) {
     return {
       id: post.event_id,
@@ -326,6 +401,7 @@ export class EventsService {
       endTime: post.end_time,
       createdAt: post.created_at,
       organizerName: post.users.full_name,
+      category: post.event_interests[0]?.interests.name ?? null,
       registration: post.event_stickers[0]
         ? {
             label: post.event_stickers[0].label,

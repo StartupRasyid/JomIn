@@ -13,6 +13,7 @@ import { media_type_enum, sticker_type } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
+import { scoreEvents } from './event-ranking.js';
 import 'multer';
 
 @Injectable()
@@ -33,12 +34,17 @@ export class EventsService {
     end_time: true,
     created_at: true,
     users: { select: { full_name: true } },
+    event_interests: {
+      select: { interest_id: true, interests: { select: { name: true } } },
+    },
     event_stickers: {
       where: { type: sticker_type.registration_link },
       select: { label: true, target_url: true },
       take: 1,
     },
-    _count: { select: { event_likes: true, event_comments: true } },
+    _count: {
+      select: { event_likes: true, event_comments: true, event_wishlists: true },
+    },
   } as const;
 
   constructor(

@@ -50,6 +50,12 @@ export class CreateEventDto {
   @MaxLength(150)
   location?: string;
 
+  @ApiPropertyOptional({ example: 'Hackathon' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  category?: string;
+
   @ApiProperty({ example: '2026-11-25T09:00:00.000Z' })
   @IsDateString()
   startTime!: string;

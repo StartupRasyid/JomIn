@@ -51,13 +51,48 @@ export class EventsService {
     );
   }
 
-  async list() {
-    const posts = await this.prisma.events.findMany({
-      orderBy: [{ start_time: 'asc' }, { created_at: 'desc' }],
-      select: this.postSelect,
-    });
+  async list(userId?: string) {
+    const [posts, mine] = await Promise.all([
+      this.prisma.events.findMany({ select: this.postSelect }),
+      userId
+        ? this.prisma.student_interests.findMany({
+            where: { user_id: userId },
+            select: { interest_id: true },
+          })
+        : Promise.resolve([] as { interest_id: string }[]),
+    ]);
 
-    return posts.map((post) => this.toPost(post));
+    const myInterestIds = new Set(mine.map((m) => m.interest_id));
+    const scores = scoreEvents(
+      posts.map((p) => ({
+        interestIds: p.event_interests.map((ei) => ei.interest_id),
+        likes: p._count.event_likes,
+        comments: p._count.event_comments,
+        wishlists: p._count.event_wishlists,
+        createdAt: p.created_at ?? p.start_time,
+        endTime: p.end_time,
+      })),
+      myInterestIds,
+    );
+
+    return posts
+      .map((post, i) => ({
+        post,
+        score: scores[i].score,
+        matched: post.event_interests
+          .filter((ei) => myInterestIds.has(ei.interest_id))
+          .map((ei) => ei.interests.name),
+      }))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          a.post.start_time.getTime() - b.post.start_time.getTime(),
+      )
+      .map(({ post, score, matched }) => ({
+        ...this.toPost(post),
+        score: Math.round(score * 1000) / 1000,
+        matchedInterests: matched,
+      }));
   }
 
   async get(eventId: string) {

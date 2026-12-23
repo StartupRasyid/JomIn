@@ -57,6 +57,10 @@ export class EventsService {
     );
   }
 
+  /**
+   * Feed ranked for the signed-in student (guests get a generic ranking).
+   * Score = category match + recency + popularity, see event-ranking.ts.
+   */
   async list(userId?: string) {
     const [posts, mine] = await Promise.all([
       this.prisma.events.findMany({ select: this.postSelect }),
@@ -171,6 +175,9 @@ export class EventsService {
         location: dto.location?.trim(),
         start_time: start,
         end_time: end,
+        ...(!!dto.category?.trim() && {
+          event_interests: { create: [this.categoryLink(dto.category)] },
+        }),
       },
     });
   }
@@ -207,6 +214,14 @@ export class EventsService {
         ...(dto.location !== undefined && { location: dto.location.trim() }),
         ...(dto.startTime !== undefined && { start_time: start }),
         ...(dto.endTime !== undefined && { end_time: end }),
+        ...(dto.category !== undefined && {
+          event_interests: {
+            deleteMany: {},
+            ...(dto.category.trim() !== '' && {
+              create: [this.categoryLink(dto.category)],
+            }),
+          },
+        }),
       },
       select: this.postSelect,
     });
@@ -241,6 +256,16 @@ export class EventsService {
     return { deleted: true, id: eventId };
   }
 
+  /** Category = interest of the same name (created on first use). */
+  private categoryLink(category: string) {
+    const name = category.trim();
+    return {
+      interests: {
+        connectOrCreate: { where: { name }, create: { name } },
+      },
+    };
+  }
+
   private toPost(post: {
     event_id: string;
     organizer_id: string;
@@ -254,8 +279,13 @@ export class EventsService {
     end_time: Date;
     created_at: Date | null;
     users: { full_name: string };
+    event_interests: { interest_id: string; interests: { name: string } }[];
     event_stickers: { label: string; target_url: string | null }[];
-    _count: { event_likes: number; event_comments: number };
+    _count: {
+      event_likes: number;
+      event_comments: number;
+      event_wishlists: number;
+    };
   }) {
     return {
       id: post.event_id,
@@ -270,6 +300,7 @@ export class EventsService {
       endTime: post.end_time,
       createdAt: post.created_at,
       organizerName: post.users.full_name,
+      category: post.event_interests[0]?.interests.name ?? null,
       registration: post.event_stickers[0]
         ? {
             label: post.event_stickers[0].label,

@@ -85,4 +85,23 @@ export class CommentsService {
     });
     return this.toComment(created, userId);
   }
+
+  // SS-108: a user can delete only their own comment.
+  async remove(userId: string, eventId: string, commentId: string) {
+    const comment = await this.prisma.event_comments.findFirst({
+      where: { comment_id: commentId, event_id: eventId },
+      select: { user_id: true },
+    });
+    if (!comment) {
+      throw new NotFoundException('Comment not found');
+    }
+    if (comment.user_id !== userId) {
+      throw new ForbiddenException('You can only delete your own comments.');
+    }
+
+    await this.prisma.event_comments.delete({
+      where: { comment_id: commentId },
+    });
+    return { deleted: true };
+  }
 }

@@ -14,6 +14,7 @@ import { InterestsModule } from './interests/interests.module.js';
 import { EventsModule } from './events/events.module.js';
 import { ProfileModule } from './profile/profile.module.js';
 import { AdminModule } from './admin/admin.module.js';
+import { CommentsModule } from './comments/comments.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { AdminModule } from './admin/admin.module.js';
     EventsModule,
     ProfileModule,
     AdminModule,
+    CommentsModule,
     ThrottlerModule.forRoot([
       {
         ttl: 60000,

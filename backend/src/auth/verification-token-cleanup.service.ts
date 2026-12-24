@@ -13,17 +13,20 @@ export class VerificationTokenCleanupService {
 
   @Cron(CronExpression.EVERY_HOUR)
   async handleExpiredTokens() {
-    const result = await this.prisma.email_verification_tokens.deleteMany({
-      where: {
-        expires_at: {
-          lt: new Date(),
-        },
-      },
-    });
+    const now = new Date();
 
-    if (result.count > 0) {
+    const [verification, reset] = await Promise.all([
+      this.prisma.email_verification_tokens.deleteMany({
+        where: { expires_at: { lt: now } },
+      }),
+      this.prisma.password_reset_tokens.deleteMany({
+        where: { expires_at: { lt: now } },
+      }),
+    ]);
+
+    if (verification.count > 0 || reset.count > 0) {
       this.logger.log(
-        `Deleted ${result.count} expired verification token(s).`,
+        `Deleted ${verification.count} expired verification and ${reset.count} expired reset token(s).`,
       );
     }
   }

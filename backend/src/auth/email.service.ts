@@ -69,6 +69,28 @@ export class EmailService {
 
     this.logger.log(`Verification email sent to ${email}`);
   }
+    async sendPasswordResetEmail(email: string, token: string, requestOrigin?: string) {
+    const frontendUrl = this.getFrontendUrl(requestOrigin);
+
+    // Same hash-route pattern as the verification link
+    const resetUrl =
+      `${frontendUrl}/#/reset-password?token=${encodeURIComponent(token)}`;
+
+    await this.transporter.sendMail({
+      from: this.configService.get<string>('EMAIL_FROM'),
+      to: email,
+      subject: 'Reset your JomIn password',
+      html: `
+        <h2>Password reset</h2>
+        <p>We received a request to reset your JomIn password.</p>
+        <a href="${resetUrl}">Reset My Password</a>
+        <p>This link will expire in 15 minutes and can only be used once.</p>
+        <p>If you did not request this, you can ignore this email and your password will stay the same.</p>
+      `,
+    });
+
+    this.logger.log(`Password reset email sent to ${email}`);
+  }
   async sendPostRejectedEmail(
     email: string,
     organizerName: string,

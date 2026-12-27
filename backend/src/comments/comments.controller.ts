@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -14,7 +15,7 @@ import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.
 import { CommentsService } from './comments.service.js';
 import { CreateCommentDto } from './dto/create-comment.dto.js';
 
-// SS-107: add and view comments on a post
+// SS-107: add and view comments on a post. SS-108: delete own comment
 @ApiTags('Comments')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
@@ -37,5 +38,14 @@ export class CommentsController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.commentsService.create(user.userId, eventId, dto.content);
+  }
+
+  @Delete(':commentId')
+  remove(
+    @Param('eventId', ParseUUIDPipe) eventId: string,
+    @Param('commentId', ParseUUIDPipe) commentId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.commentsService.remove(user.userId, eventId, commentId);
   }
 }

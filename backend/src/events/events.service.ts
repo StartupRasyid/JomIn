@@ -198,10 +198,24 @@ export class EventsService {
     userId?: string;
     limit?: number;
     cursor?: string;
+    includeSeen?: boolean;
   }) {
     const take = Math.min(Math.max(options.limit ?? 10, 1), 30);
+    const now = new Date();
 
-    // SS-97: Exclude events already viewed by this user
+    const baseWhere = {
+      status: 'approved' as const,
+      // Only show ongoing or upcoming events (hide past events)
+      end_time: { gte: now },
+      // Approved, active, non-banned organizers only
+      users: {
+        organization_approved: true,
+        organization_suspended: false,
+        is_banned: false,
+      },
+    };
+
+    // SS-97: Fetch event IDs already viewed by this user
     let seenEventIds: string[] = [];
     if (options.userId) {
       const seen = await this.prisma.event_analytics_logs.findMany({
@@ -215,16 +229,15 @@ export class EventsService {
       seenEventIds = seen.map((row) => row.event_id);
     }
 
-    const posts = await this.prisma.events.findMany({
+    // Phase 1: Try unseen upcoming events first (unless already in replay mode)
+    const fetchSeenOnly = Boolean(options.includeSeen);
+    let posts = await this.prisma.events.findMany({
       where: {
-        // SS-94: Approved, active, non-banned organizers only
-        users: {
-          organization_approved: true,
-          organization_suspended: false,
-          is_banned: false,
-        },
+        ...baseWhere,
         ...(seenEventIds.length > 0
-          ? { event_id: { notIn: seenEventIds } }
+          ? fetchSeenOnly
+            ? { event_id: { in: seenEventIds } }
+            : { event_id: { notIn: seenEventIds } }
           : {}),
       },
       orderBy: [{ created_at: 'desc' }, { event_id: 'desc' }],
@@ -238,6 +251,22 @@ export class EventsService {
       select: this.postSelect,
     });
 
+    let replayingSeen = fetchSeenOnly;
+
+    // Phase 2: If no unseen events remain on initial/non-replay load, replay seen upcoming events
+    if (!fetchSeenOnly && !options.cursor && posts.length === 0 && seenEventIds.length > 0) {
+      replayingSeen = true;
+      posts = await this.prisma.events.findMany({
+        where: {
+          ...baseWhere,
+          event_id: { in: seenEventIds },
+        },
+        orderBy: [{ start_time: 'asc' }, { event_id: 'desc' }],
+        take: take + 1,
+        select: this.postSelect,
+      });
+    }
+
     const hasMore = posts.length > take;
     const pageItems = hasMore ? posts.slice(0, take) : posts;
     const nextCursor = hasMore
@@ -248,6 +277,7 @@ export class EventsService {
       items: pageItems.map((post) => this.toPost(post)),
       nextCursor,
       hasMore,
+      replayingSeen,
     };
   }
 

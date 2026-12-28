@@ -279,13 +279,21 @@ class _EventFeed extends StatefulWidget {
 }
 
 class _EventFeedState extends State<_EventFeed> {
-  late Future<List<dynamic>> _posts;
   final PageController _pageController = PageController();
+  final List<Map<String, dynamic>> _posts = [];
+  final Set<String> _markedSeenIds = {};
+
+  String? _nextCursor;
+  bool _hasMore = true;
+  bool _replayingSeen = false;
+  bool _isInitialLoading = true;
+  bool _isLoadingMore = false;
+  String? _errorMessage;
 
   @override
   void initState() {
     super.initState();
-    _posts = _loadPosts();
+    _loadInitialFeed();
   }
 
   @override
@@ -294,15 +302,145 @@ class _EventFeedState extends State<_EventFeed> {
     super.dispose();
   }
 
-  Future<List<dynamic>> _loadPosts() async {
-    final response = await dio.get('/events');
-    return response.data as List<dynamic>;
+  Future<Options?> _authOptions() async {
+    final token = await TokenStorage.read();
+    if (token == null) return null;
+    return Options(headers: {'Authorization': 'Bearer $token'});
+  }
+
+  Future<void> _loadInitialFeed() async {
+    setState(() {
+      _isInitialLoading = true;
+      _errorMessage = null;
+      _nextCursor = null;
+      _hasMore = true;
+      _replayingSeen = false;
+    });
+
+    try {
+      final options = await _authOptions();
+      final response = await dio.get(
+        '/events/feed',
+        queryParameters: {'limit': 10},
+        options: options,
+      );
+
+      final data = response.data as Map<String, dynamic>;
+      final items = (data['items'] as List<dynamic>? ?? [])
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+
+      if (!mounted) return;
+      setState(() {
+        _posts
+          ..clear()
+          ..addAll(items);
+        _nextCursor = data['nextCursor'] as String?;
+        _hasMore = data['hasMore'] == true;
+        _replayingSeen = data['replayingSeen'] == true;
+        _isInitialLoading = false;
+      });
+
+      // Mark the first visible post as seen (SS-97)
+      if (_posts.isNotEmpty) {
+        _markPostViewed(_posts.first['id'] as String?);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isInitialLoading = false;
+        _errorMessage = 'Could not load event posts.';
+      });
+    }
+  }
+
+  Future<void> _loadMorePosts() async {
+    if (_isLoadingMore) return;
+
+    // If we finished all unseen posts, switch to replaying seen upcoming posts
+    if (!_hasMore || _nextCursor == null) {
+      if (!_replayingSeen && _posts.isNotEmpty) {
+        setState(() {
+          _replayingSeen = true;
+          _hasMore = true;
+          _nextCursor = null;
+        });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Caught up with new events — replaying upcoming events.',
+              ),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      } else {
+        return;
+      }
+    }
+
+    setState(() => _isLoadingMore = true);
+
+    try {
+      final options = await _authOptions();
+      final response = await dio.get(
+        '/events/feed',
+        queryParameters: {
+          'limit': 10,
+          if (_nextCursor != null) 'cursor': _nextCursor,
+          'includeSeen': _replayingSeen.toString(),
+        },
+        options: options,
+      );
+
+      final data = response.data as Map<String, dynamic>;
+      final items = (data['items'] as List<dynamic>? ?? [])
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+
+      if (!mounted) return;
+      final existingIds = _posts.map((p) => p['id']).toSet();
+      final uniqueNewItems =
+          items.where((item) => !existingIds.contains(item['id'])).toList();
+
+      setState(() {
+        _posts.addAll(uniqueNewItems);
+        _nextCursor = data['nextCursor'] as String?;
+        _hasMore = data['hasMore'] == true;
+        _isLoadingMore = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoadingMore = false);
+    }
+  }
+
+  Future<void> _markPostViewed(String? eventId) async {
+    if (eventId == null || _markedSeenIds.contains(eventId)) return;
+    final options = await _authOptions();
+    if (options == null) return; // Guest users are not tracked
+
+    _markedSeenIds.add(eventId);
+    try {
+      await dio.post('/events/$eventId/view', options: options);
+    } catch (_) {
+      _markedSeenIds.remove(eventId);
+    }
+  }
+
+  void _onPageChanged(int index) {
+    if (_posts.isEmpty) return;
+    _markPostViewed(_posts[index]['id'] as String?);
+
+    // SS-95: Prefetch next page only if more posts remain on the server
+    if (_hasMore && index >= _posts.length - 3) {
+      _loadMorePosts();
+    }
   }
 
   void _refreshPosts() {
-    setState(() {
-      _posts = _loadPosts();
-    });
+    _loadInitialFeed();
   }
 
   Future<void> _editPost(Map<String, dynamic> post) async {
@@ -391,214 +529,228 @@ class _EventFeedState extends State<_EventFeed> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<dynamic>>(
-      future: _posts,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError) {
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('Could not load event posts.'),
-                TextButton(
-                  onPressed: _refreshPosts,
-                  child: const Text('Try again'),
-                ),
-              ],
+    if (_isInitialLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_errorMessage != null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_errorMessage!),
+            TextButton(
+              onPressed: _refreshPosts,
+              child: const Text('Try again'),
             ),
-          );
-        }
-        final posts = snapshot.data ?? const [];
-        if (posts.isEmpty) {
-          return const Center(
-            child: Text('No event posts yet. Check back soon.'),
-          );
-        }
+          ],
+        ),
+      );
+    }
+    if (_posts.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _loadInitialFeed,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: const [
+            SizedBox(height: 220),
+            Center(
+              child: Text(
+                'No upcoming events right now. Check back soon!',
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
 
-        return RefreshIndicator(
-          onRefresh: () async {
-            final future = _loadPosts();
-            setState(() => _posts = future);
-            await future;
-          },
-          child: PageView.builder(
-            controller: _pageController,
-            scrollDirection: Axis.vertical,
-            itemCount: posts.length,
-            itemBuilder: (context, index) {
-              final post = posts[index] as Map<String, dynamic>;
-              final registration = post['registration'] as Map<String, dynamic>?;
-              final start = DateTime.tryParse(post['startTime'] as String? ?? '');
-              final mediaUrl = post['mediaUrl'] as String? ?? '';
-              final location = post['location'] as String? ?? '';
+    final bool canLoopInfinitely = !_hasMore && _posts.isNotEmpty;
 
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Full-screen poster background
-                  Container(
-                    color: Colors.black,
-                    child: mediaUrl.isNotEmpty
-                        ? Image.network(
-                            mediaUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Center(
-                              child: Icon(Icons.broken_image_outlined,
-                                  color: Colors.white54, size: 48),
-                            ),
-                          )
-                        : const Center(
-                            child: Icon(Icons.event_outlined,
-                                color: Colors.white54, size: 64),
-                          ),
+    return RefreshIndicator(
+      onRefresh: _loadInitialFeed,
+      child: PageView.builder(
+        controller: _pageController,
+        scrollDirection: Axis.vertical,
+        onPageChanged: (index) {
+          final realIndex = _posts.isEmpty ? 0 : index % _posts.length;
+          _onPageChanged(realIndex);
+        },
+        // null = truly infinite scroll once all upcoming posts are loaded
+        itemCount: canLoopInfinitely
+            ? null
+            : _posts.length + (_isLoadingMore ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (!canLoopInfinitely && index >= _posts.length) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final post = _posts[index % _posts.length];
+          final registration = post['registration'] as Map<String, dynamic>?;
+          final start = DateTime.tryParse(post['startTime'] as String? ?? '');
+          final mediaUrl = post['mediaUrl'] as String? ?? '';
+          final location = post['location'] as String? ?? '';
+
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              // Full-screen poster background
+              Container(
+                color: Colors.black,
+                child: mediaUrl.isNotEmpty
+                    ? Image.network(
+                        mediaUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Center(
+                          child: Icon(Icons.broken_image_outlined,
+                              color: Colors.white54, size: 48),
+                        ),
+                      )
+                    : const Center(
+                        child: Icon(Icons.event_outlined,
+                            color: Colors.white54, size: 64),
+                      ),
+              ),
+
+              // Bottom gradient scrim for readable overlay text
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      Colors.transparent,
+                      Colors.black54,
+                      Colors.black87,
+                    ],
+                    stops: [0.0, 0.45, 0.72, 1.0],
                   ),
+                ),
+              ),
 
-                  // Bottom gradient scrim for readable overlay text
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.transparent,
-                          Colors.black54,
-                          Colors.black87,
-                        ],
-                        stops: [0.0, 0.45, 0.72, 1.0],
+              // Post details overlay at the bottom
+              Positioned(
+                left: 16,
+                right: 76,
+                bottom: 20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      post['title'] as String? ?? 'Event',
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
+                          ?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    const SizedBox(height: 6),
+                    InkWell(
+                      onTap: post['organizerId'] == null
+                          ? null
+                          : () =>
+                              context.push('/profile/${post['organizerId']}'),
+                      child: Text(
+                        'By ${post['organizerName'] ?? 'JomIn organizer'}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          decoration: TextDecoration.underline,
+                          decorationColor: Colors.white70,
+                        ),
                       ),
                     ),
-                  ),
-
-                  // Post details overlay at the bottom
-                  Positioned(
-                    left: 16,
-                    right: 76,
-                    bottom: 20,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          post['title'] as String? ?? 'Event',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                        ),
-                        const SizedBox(height: 6),
-                        InkWell(
-                          onTap: post['organizerId'] == null
-                              ? null
-                              : () => context
-                                  .push('/profile/${post['organizerId']}'),
-                          child: Text(
-                            'By ${post['organizerName'] ?? 'JomIn organizer'}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                              decoration: TextDecoration.underline,
-                              decorationColor: Colors.white70,
+                    if (start != null) ...[
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          const Icon(Icons.calendar_today,
+                              size: 14, color: Colors.white70),
+                          const SizedBox(width: 6),
+                          Text(
+                            start.toLocal().toString().substring(0, 16),
+                            style: const TextStyle(color: Colors.white70),
+                          ),
+                        ],
+                      ),
+                    ],
+                    if (location.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          const Icon(Icons.location_on_outlined,
+                              size: 14, color: Colors.white70),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              location,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.white70),
                             ),
                           ),
-                        ),
-                        if (start != null) ...[
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              const Icon(Icons.calendar_today,
-                                  size: 14, color: Colors.white70),
-                              const SizedBox(width: 6),
-                              Text(
-                                start.toLocal().toString().substring(0, 16),
-                                style: const TextStyle(color: Colors.white70),
-                              ),
-                            ],
-                          ),
                         ],
-                        if (location.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Row(
-                            children: [
-                              const Icon(Icons.location_on_outlined,
-                                  size: 14, color: Colors.white70),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  location,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(color: Colors.white70),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: 8),
-                        Text(
-                          post['description'] as String? ?? '',
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                        const SizedBox(height: 12),
-                        FilledButton(
-                          onPressed: () => _openRegistration(
-                            registration?['targetUrl'] as String?,
-                          ),
-                          child: const Text('Register'),
-                        ),
-                      ],
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    Text(
+                      post['description'] as String? ?? '',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white),
                     ),
-                  ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () => _openRegistration(
+                        registration?['targetUrl'] as String?,
+                      ),
+                      child: const Text('Register'),
+                    ),
+                  ],
+                ),
+              ),
 
-                  // Right-side action rail
-                  Positioned(
-                    right: 12,
-                    bottom: 24,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.favorite_border,
-                            color: Colors.white, size: 28),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${post['likeCount'] ?? 0}',
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                        const SizedBox(height: 16),
-                        CommentButton(
-                          eventId: post['id'] as String,
-                          initialCount:
-                              (post['commentCount'] as num?)?.toInt() ?? 0,
-                        ),
-                        const SizedBox(height: 12),
-                        Theme(
-                          data: Theme.of(context).copyWith(
-                            iconTheme:
-                                const IconThemeData(color: Colors.white),
-                          ),
-                          child: SaveButton(eventId: post['id'] as String),
-                        ),
-                        if (post['organizerId'] != widget.currentUserId) ...[
-                          const SizedBox(height: 4),
-                          ReportButton(eventId: post['id'] as String),
-                        ],
-                      ],
+              // Right-side action rail
+              Positioned(
+                right: 12,
+                bottom: 24,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.favorite_border,
+                        color: Colors.white, size: 28),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${post['likeCount'] ?? 0}',
+                      style: const TextStyle(color: Colors.white),
                     ),
-                  ),
-                ],
-              );
-            },
-          ),
-        );
-      },
+                    const SizedBox(height: 16),
+                    CommentButton(
+                      eventId: post['id'] as String,
+                      initialCount:
+                          (post['commentCount'] as num?)?.toInt() ?? 0,
+                    ),
+                    const SizedBox(height: 12),
+                    Theme(
+                      data: Theme.of(context).copyWith(
+                        iconTheme: const IconThemeData(color: Colors.white),
+                      ),
+                      child: SaveButton(eventId: post['id'] as String),
+                    ),
+                    if (post['organizerId'] != widget.currentUserId) ...[
+                      const SizedBox(height: 4),
+                      ReportButton(eventId: post['id'] as String),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

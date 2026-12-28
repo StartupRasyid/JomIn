@@ -17,6 +17,8 @@ import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { VerifyEmailDto } from './dto/verify-email.dto.js';
 import { ResendVerificationDto } from './dto/resend-verification.dto.js';
+import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
+import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { BanAppealDto } from './dto/ban-appeal.dto.js';
 
 import { JwtAuthGuard } from './jwt-auth.guard.js';
@@ -48,6 +50,25 @@ export class AuthController {
     @Headers('origin') origin?: string,
   ) {
     return this.authService.resendVerificationEmail(dto.email, origin);
+  }
+
+    // Request a password reset email
+  @Post('forgot-password')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 3, ttl: 60000 } })
+  forgotPassword(
+    @Body() dto: ForgotPasswordDto,
+    @Headers('origin') origin?: string,
+  ) {
+    return this.authService.forgotPassword(dto.email, origin);
+  }
+
+  // Set a new password using the emailed token
+  @Post('reset-password')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto.token, dto.newPassword);
   }
 
   // Login

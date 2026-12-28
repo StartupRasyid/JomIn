@@ -19,6 +19,7 @@ import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
 import { EventsService } from './events.service.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard.js';
 import { CurrentUser } from '../auth/current-user.decorator.js';
 import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
 import 'multer';
@@ -32,8 +33,9 @@ export class EventsController {
   ) {}
 
   @Get()
-  list() {
-    return this.eventsService.list();
+  @UseGuards(OptionalJwtAuthGuard)
+  list(@CurrentUser() user?: AuthenticatedUser) {
+    return this.eventsService.list(user?.userId);
   }
 
   // SS-94, SS-95, SS-97: Vertical scrolling feed (approved only, paginated, skips seen posts for logged-in users)

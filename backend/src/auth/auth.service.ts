@@ -3,6 +3,7 @@ import {
   ConflictException,
   Injectable,
   ForbiddenException,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 
@@ -17,6 +18,7 @@ import { EmailService } from './email.service.js';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
@@ -206,6 +208,82 @@ export class AuthService {
       message:
         'If the account is eligible, a verification email will be sent.',
     };
+  }
+
+  // Start a password reset: email a one-time link.
+  // Always returns the same message so it never reveals which emails are registered.
+  async forgotPassword(emailInput: string, frontendOrigin?: string) {
+    const email = emailInput.trim().toLowerCase();
+    const genericResponse = {
+      message:
+        'If an account exists for that email, a password reset link has been sent.',
+    };
+
+    const user = await this.prisma.users.findUnique({ where: { email } });
+    if (!user) return genericResponse;
+
+    // Only one active reset link per user
+    await this.prisma.password_reset_tokens.deleteMany({
+      where: { user_id: user.user_id },
+    });
+
+    const { token, tokenHash } = this.generateVerificationToken();
+
+    await this.prisma.password_reset_tokens.create({
+      data: {
+        user_id: user.user_id,
+        token_hash: tokenHash,
+        expires_at: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
+      },
+    });
+
+    // Not awaited on purpose: response time must not reveal whether the account exists
+    this.emailService
+      .sendPasswordResetEmail(email, token, frontendOrigin)
+      .catch((err) =>
+        this.logger.error(
+          `Failed to send password reset email: ${err instanceof Error ? err.message : err}`,
+        ),
+      );
+
+    return genericResponse;
+  }
+
+  // Finish a password reset using the token from the email
+  async resetPassword(token: string, newPassword: string) {
+    const tokenHash = createHash('sha256').update(token).digest('hex');
+
+    const resetToken = await this.prisma.password_reset_tokens.findUnique({
+      where: { token_hash: tokenHash },
+    });
+
+    if (!resetToken) {
+      throw new ConflictException('Invalid or expired password reset link.');
+    }
+
+    if (resetToken.expires_at <= new Date()) {
+      await this.prisma.password_reset_tokens.delete({
+        where: { token_id: resetToken.token_id },
+      });
+      throw new ConflictException(
+        'Password reset link has expired. Please request a new one.',
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+
+    await this.prisma.$transaction([
+      this.prisma.users.update({
+        where: { user_id: resetToken.user_id },
+        data: { password_hash: passwordHash, updated_at: new Date() },
+      }),
+      // Burn this link and any other outstanding ones for the user
+      this.prisma.password_reset_tokens.deleteMany({
+        where: { user_id: resetToken.user_id },
+      }),
+    ]);
+
+    return { message: 'Password updated successfully. You can now log in.' };
   }
 
   // Login

@@ -16,6 +16,8 @@ import '../../features/profile/screen/organization_application_screen.dart';
 import '../../features/profile/screen/user_profile_screen.dart';
 import '../../features/profile/screen/settings_screen.dart';
 import '../../features/profile/screen/edit_interests_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/reset_password_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -45,6 +47,21 @@ final GoRouter appRouter = GoRouter(
         return VerifyEmailScreen(
           token: state.uri.queryParameters['token'],
           email: email,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/forgot-password',
+      builder: (context, state) {
+        final email = state.extra is String ? state.extra as String : null;
+        return ForgotPasswordScreen(initialEmail: email);
+      },
+    ),
+    GoRoute(
+      path: '/reset-password',
+      builder: (context, state) {
+        return ResetPasswordScreen(
+          token: state.uri.queryParameters['token'],
         );
       },
     ),

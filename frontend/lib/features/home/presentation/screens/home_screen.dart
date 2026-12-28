@@ -14,6 +14,8 @@ import '../../../profile/screen/my_profile_screen.dart';
 import '../../../profile/providers/profile_provider.dart';
 import '../../../profile/screen/save_button.dart';
 import '../../../profile/screen/saved_posts_page.dart';
+import '../../../comments/screen/comment_button.dart';
+import '../../../reports/screen/report_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -726,12 +728,10 @@ class _EventFeedState extends State<_EventFeed> {
                       style: const TextStyle(color: Colors.white),
                     ),
                     const SizedBox(height: 16),
-                    const Icon(Icons.chat_bubble_outline,
-                        color: Colors.white, size: 26),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${post['commentCount'] ?? 0}',
-                      style: const TextStyle(color: Colors.white),
+                    CommentButton(
+                      eventId: post['id'] as String,
+                      initialCount:
+                          (post['commentCount'] as num?)?.toInt() ?? 0,
                     ),
                     const SizedBox(height: 12),
                     Theme(
@@ -740,6 +740,10 @@ class _EventFeedState extends State<_EventFeed> {
                       ),
                       child: SaveButton(eventId: post['id'] as String),
                     ),
+                    if (post['organizerId'] != widget.currentUserId) ...[
+                      const SizedBox(height: 4),
+                      ReportButton(eventId: post['id'] as String),
+                    ],
                   ],
                 ),
               ),

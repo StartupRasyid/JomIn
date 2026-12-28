@@ -15,6 +15,7 @@ import '../../../profile/providers/profile_provider.dart';
 import '../../../profile/screen/save_button.dart';
 import '../../../profile/screen/saved_posts_page.dart';
 import '../../../comments/screen/comment_button.dart';
+import '../../../reports/screen/report_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -585,6 +586,10 @@ class _EventFeedState extends State<_EventFeed> {
                           ),
                           child: SaveButton(eventId: post['id'] as String),
                         ),
+                        if (post['organizerId'] != widget.currentUserId) ...[
+                          const SizedBox(height: 4),
+                          ReportButton(eventId: post['id'] as String),
+                        ],
                       ],
                     ),
                   ),

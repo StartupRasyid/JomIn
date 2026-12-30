@@ -33,6 +33,7 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
   final _nameController = TextEditingController();
   final _venueController = TextEditingController();
   final _descriptionController = TextEditingController();
+  final _registrationUrlController = TextEditingController();
   final _mediaPicker = MediaPickerService();
 
   static const List<String> _categories = [
@@ -61,6 +62,11 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
       _nameController.text = post['title'] as String? ?? '';
       _venueController.text = post['location'] as String? ?? '';
       _descriptionController.text = post['description'] as String? ?? '';
+
+      final reg = post['registration'] as Map<String, dynamic>?;
+      if (reg?['targetUrl'] is String) {
+        _registrationUrlController.text = reg!['targetUrl'] as String;
+      }
 
       final tplId = post['templateId'] as String?;
       if (tplId != null) {
@@ -95,6 +101,7 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
     _nameController.dispose();
     _venueController.dispose();
     _descriptionController.dispose();
+    _registrationUrlController.dispose();
     super.dispose();
   }
 
@@ -234,11 +241,17 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
           ? uploadedMedia.first['mediaType']!
           : (_isEditMode ? (existingType ?? 'image') : 'image');
 
+      final regUrl = _registrationUrlController.text.trim();
+
       final payload = <String, dynamic>{
         'title': _nameController.text.trim(),
         'description': _descriptionController.text.trim(),
         'location': _venueController.text.trim(),
+        'category': _selectedCategory,
         if (_selectedTemplate != null) 'templateId': _selectedTemplate!.id,
+        if (regUrl.isNotEmpty) 'registrationUrl': regUrl,
+        if (widget.stickers.isNotEmpty)
+          'stickers': widget.stickers.map((s) => s.toJson()).toList(),
         'mediaUrl': mediaUrl,
         'mediaType': mediaType,
         'startTime': _startTime.toUtc().toIso8601String(),
@@ -602,6 +615,28 @@ class _EventInfoFormScreenState extends State<EventInfoFormScreen> {
                 validator: (val) => (val == null || val.trim().isEmpty)
                     ? 'Please enter the event venue'
                     : null,
+              ),
+              const SizedBox(height: 16),
+
+              // 4b. Registration Link (optional)
+              TextFormField(
+                controller: _registrationUrlController,
+                keyboardType: TextInputType.url,
+                decoration: const InputDecoration(
+                  labelText: 'Registration Link (optional)',
+                  hintText: 'https://forms.gle/...',
+                  prefixIcon: Icon(Icons.link),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (val) {
+                  final text = val?.trim() ?? '';
+                  if (text.isEmpty) return null;
+                  final uri = Uri.tryParse(text);
+                  if (uri == null || !{'http', 'https'}.contains(uri.scheme)) {
+                    return 'Enter a valid http/https URL';
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: 16),
 

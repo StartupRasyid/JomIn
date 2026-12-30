@@ -437,7 +437,7 @@ class _EventFeedState extends State<_EventFeed> {
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  // Full-screen poster background
+                  // 1. Full-screen poster background
                   Container(
                     color: Colors.black,
                     child: mediaUrl.isNotEmpty
@@ -455,24 +455,116 @@ class _EventFeedState extends State<_EventFeed> {
                           ),
                   ),
 
-                  // Bottom gradient scrim for readable overlay text
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.transparent,
-                          Colors.black54,
-                          Colors.black87,
-                        ],
-                        stops: [0.0, 0.45, 0.72, 1.0],
+                  // 2. Bottom gradient scrim (IgnorePointer so taps pass through)
+                  const IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.transparent,
+                            Colors.black54,
+                            Colors.black87,
+                          ],
+                          stops: [0.0, 0.45, 0.72, 1.0],
+                        ),
                       ),
                     ),
                   ),
 
-                  // Post details overlay at the bottom
+                  // 3. Interactive stickers saved from the editor
+                  ...((post['stickers'] as List<dynamic>? ?? const [])
+                      .whereType()
+                      .where((s) => s['posX'] != null && s['posY'] != null)
+                      .map((s) {
+                    final posX = (s['posX'] as num).toDouble().clamp(0.05, 0.85);
+                    final posY = (s['posY'] as num).toDouble().clamp(0.08, 0.78);
+                    final label = s['label'] as String? ?? 'Link';
+                    final targetUrl = s['targetUrl'] as String?;
+                    final popupContent = s['popupContent'] as String?;
+                    return Positioned(
+                      left: MediaQuery.of(context).size.width * posX - 40,
+                      top: MediaQuery.of(context).size.height * 0.78 * posY,
+                      child: Material(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        elevation: 3,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () {
+                            if (targetUrl != null && targetUrl.isNotEmpty) {
+                              _openRegistration(targetUrl);
+                            } else if (popupContent != null &&
+                                popupContent.isNotEmpty) {
+                              showDialog<void>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: Text(label),
+                                  content: Text(popupContent),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.of(ctx).pop(),
+                                      child: const Text('Close'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 7,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  targetUrl != null && targetUrl.isNotEmpty
+                                      ? Icons.link
+                                      : Icons.info_outline,
+                                  size: 15,
+                                  color: Colors.black87,
+                                ),
+                                const SizedBox(width: 5),
+                                Text(
+                                  label,
+                                  style: const TextStyle(
+                                    color: Colors.black87,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  })),
+
+                  // 4. Edit / Delete menu for the post owner (top-right)
+                  if (widget.currentUserId != null &&
+                      widget.currentUserId == post['organizerId'])
+                    Positioned(
+                      top: 12,
+                      right: 12,
+                      child: PopupMenuButton<String>(
+                        icon: const Icon(Icons.more_vert, color: Colors.white),
+                        onSelected: (value) {
+                          if (value == 'edit') _editPost(post);
+                          if (value == 'delete') _confirmAndDeletePost(post);
+                        },
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(value: 'edit', child: Text('Edit')),
+                          PopupMenuItem(value: 'delete', child: Text('Delete')),
+                        ],
+                      ),
+                    ),
+
+                  // 5. Post details overlay at the bottom
                   Positioned(
                     left: 16,
                     right: 76,
@@ -557,7 +649,7 @@ class _EventFeedState extends State<_EventFeed> {
                     ),
                   ),
 
-                  // Right-side action rail
+                  // 6. Right-side action rail
                   Positioned(
                     right: 12,
                     bottom: 24,

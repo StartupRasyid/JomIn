@@ -38,9 +38,15 @@ export class EventsService {
       select: { interest_id: true, interests: { select: { name: true } } },
     },
     event_stickers: {
-      where: { type: sticker_type.registration_link },
-      select: { label: true, target_url: true },
-      take: 1,
+      select: {
+        sticker_id: true,
+        type: true,
+        label: true,
+        target_url: true,
+        popup_content: true,
+        pos_x: true,
+        pos_y: true,
+      },
     },
     _count: {
       select: { event_likes: true, event_comments: true, event_wishlists: true },
@@ -175,6 +181,32 @@ export class EventsService {
       throw new BadRequestException('End time must be after start time.');
     }
 
+    const stickerRows = (dto.stickers ?? []).map((s) => ({
+      type: s.type as sticker_type,
+      label: s.label.trim(),
+      target_url: s.targetUrl?.trim() || null,
+      popup_content: s.popupContent?.trim() || null,
+      pos_x: s.posX ?? null,
+      pos_y: s.posY ?? null,
+    }));
+
+    const regUrl = dto.registrationUrl?.trim();
+    if (
+      regUrl &&
+      !stickerRows.some(
+        (s) => s.type === sticker_type.registration_link && s.target_url,
+      )
+    ) {
+      stickerRows.push({
+        type: sticker_type.registration_link,
+        label: 'Register',
+        target_url: regUrl,
+        popup_content: null,
+        pos_x: null,
+        pos_y: null,
+      });
+    }
+
     return this.prisma.events.create({
       data: {
         organizer_id: organizerId,
@@ -189,8 +221,12 @@ export class EventsService {
         ...(!!dto.category?.trim() && {
           event_interests: { create: [this.categoryLink(dto.category)] },
         }),
+        ...(stickerRows.length > 0 && {
+          event_stickers: { create: stickerRows },
+        }),
         status: 'pending',
       },
+      select: this.postSelect,
     });
   }
 
@@ -381,13 +417,27 @@ export class EventsService {
     created_at: Date | null;
     users: { full_name: string };
     event_interests: { interest_id: string; interests: { name: string } }[];
-    event_stickers: { label: string; target_url: string | null }[];
+    
     _count: {
       event_likes: number;
       event_comments: number;
       event_wishlists: number;
     };
+
+  event_stickers: {
+      sticker_id: string;
+      type: sticker_type;
+      label: string;
+      target_url: string | null;
+      popup_content: string | null;
+      pos_x: number | null;
+      pos_y: number | null;
+    }[];
   }) {
+    const regSticker = post.event_stickers.find(
+      (s) => s.type === sticker_type.registration_link,
+    );
+
     return {
       id: post.event_id,
       organizerId: post.organizer_id,
@@ -402,12 +452,21 @@ export class EventsService {
       createdAt: post.created_at,
       organizerName: post.users.full_name,
       category: post.event_interests[0]?.interests.name ?? null,
-      registration: post.event_stickers[0]
+      registration: regSticker
         ? {
-            label: post.event_stickers[0].label,
-            targetUrl: post.event_stickers[0].target_url,
+            label: regSticker.label,
+            targetUrl: regSticker.target_url,
           }
         : null,
+      stickers: post.event_stickers.map((s) => ({
+        id: s.sticker_id,
+        type: s.type,
+        label: s.label,
+        targetUrl: s.target_url,
+        popupContent: s.popup_content,
+        posX: s.pos_x,
+        posY: s.pos_y,
+      })),
       likeCount: post._count.event_likes,
       commentCount: post._count.event_comments,
     };

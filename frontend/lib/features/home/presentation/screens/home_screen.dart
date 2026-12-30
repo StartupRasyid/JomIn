@@ -280,6 +280,7 @@ class _EventFeed extends StatefulWidget {
 class _EventFeedState extends State<_EventFeed> {
   late Future<List<dynamic>> _posts;
   final PageController _pageController = PageController();
+  Timer? _holdTimer;
 
   @override
   void initState() {
@@ -289,6 +290,7 @@ class _EventFeedState extends State<_EventFeed> {
 
   @override
   void dispose() {
+    _holdTimer?.cancel();
     _pageController.dispose();
     super.dispose();
   }
@@ -303,6 +305,35 @@ class _EventFeedState extends State<_EventFeed> {
       _posts = _loadPosts();
     });
   }
+
+  void _openAssistant() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('AI Assistant is coming soon.')),
+    );
+  }
+
+  void _startPostHold() {
+    _holdTimer?.cancel();
+    _holdTimer = Timer(const Duration(milliseconds: 1500), () {
+      if (!mounted) return;
+      showModalBottomSheet<void>(
+        context: context,
+        builder: (sheetContext) => SafeArea(
+          child: ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: const Text('Summarise post'),
+            subtitle: const Text('Get a quick summary of this event'),
+            onTap: () {
+              Navigator.of(sheetContext).pop();
+              _openAssistant();
+            },
+          ),
+        ),
+      );
+    });
+  }
+
+  void _endPostHold() => _holdTimer?.cancel();
 
   Future<void> _editPost(Map<String, dynamic> post) async {
     final updated = await Navigator.of(context).push<bool>(
@@ -468,6 +499,37 @@ class _EventFeedState extends State<_EventFeed> {
                           Colors.black87,
                         ],
                         stops: [0.0, 0.45, 0.72, 1.0],
+                      ),
+                    ),
+                  ),
+
+                  Positioned.fill(
+                    child: Listener(
+                      behavior: HitTestBehavior.translucent,
+                      onPointerDown: (_) => _startPostHold(),
+                      onPointerUp: (_) => _endPostHold(),
+                      onPointerCancel: (_) => _endPostHold(),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+
+                  Positioned(
+                    left: 12,
+                    top: MediaQuery.of(context).size.height * 0.42,
+                    child: Material(
+                      color: Colors.black38,
+                      shape: const StadiumBorder(),
+                      child: InkWell(
+                        customBorder: const StadiumBorder(),
+                        onTap: _openAssistant,
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Icon(Icons.auto_awesome, color: Colors.white, size: 18),
+                            SizedBox(width: 6),
+                            Text('AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                          ]),
+                        ),
                       ),
                     ),
                   ),

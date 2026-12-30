@@ -189,7 +189,7 @@ export class EventsService {
         ...(!!dto.category?.trim() && {
           event_interests: { create: [this.categoryLink(dto.category)] },
         }),
-        status: 'pending',
+        status: 'approved',
       },
     });
   }

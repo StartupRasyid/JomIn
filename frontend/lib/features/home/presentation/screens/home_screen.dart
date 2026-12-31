@@ -447,23 +447,36 @@ class _EventFeedState extends State<_EventFeed> {
 
   void _openAssistant() => context.push('/assistant');
 
-  void _startPostHold() {
+  void _startPostHold(Map<String, dynamic> post) {
     _holdTimer?.cancel();
     _holdTimer = Timer(const Duration(milliseconds: 1500), () {
       if (!mounted) return;
       showModalBottomSheet<void>(
         context: context,
-        builder: (sheetContext) => SafeArea(
-          child: ListTile(
-            leading: const Icon(Icons.auto_awesome_outlined),
-            title: const Text('Summarise post'),
-            subtitle: const Text('Get a quick summary of this event'),
-            onTap: () {
-              Navigator.of(sheetContext).pop();
-              _openAssistant();
-            },
-          ),
-        ),
+        builder: (sheetContext) {
+          final description = (post['description'] as String? ?? '').trim();
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.auto_awesome_outlined),
+                  title: const Text('Summarise post'),
+                  subtitle: const Text('Get a quick summary of this event'),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _openAssistant();
+                  },
+                ),
+                const Divider(),
+                Text('Description', style: Theme.of(sheetContext).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Text(description.isEmpty ? 'No description provided.' : description),
+              ]),
+            ),
+          );
+        },
       );
     });
   }
@@ -658,33 +671,12 @@ class _EventFeedState extends State<_EventFeed> {
               Positioned.fill(
                 child: Listener(
                   behavior: HitTestBehavior.translucent,
-                  onPointerDown: (_) => _startPostHold(),
+                  onPointerDown: (_) => _startPostHold(post),
                   onPointerUp: (_) => _endPostHold(),
                   onPointerCancel: (_) => _endPostHold(),
                   child: const SizedBox.expand(),
                 ),
               ),
-              Positioned(
-                left: 12,
-                top: MediaQuery.of(context).size.height * 0.42,
-                child: Material(
-                  color: Colors.black38,
-                  shape: const StadiumBorder(),
-                  child: InkWell(
-                    customBorder: const StadiumBorder(),
-                    onTap: _openAssistant,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(Icons.auto_awesome, color: Colors.white, size: 18),
-                        SizedBox(width: 6),
-                        Text('AI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-                      ]),
-                    ),
-                  ),
-                ),
-              ),
-
               // Post details overlay at the bottom
               Positioned(
                 left: 16,
@@ -760,11 +752,25 @@ class _EventFeedState extends State<_EventFeed> {
                       style: const TextStyle(color: Colors.white),
                     ),
                     const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => _openRegistration(
-                        registration?['targetUrl'] as String?,
-                      ),
-                      child: const Text('Register'),
+                    Row(
+                      children: [
+                        FilledButton(
+                          onPressed: () => _openRegistration(
+                            registration?['targetUrl'] as String?,
+                          ),
+                          child: const Text('Register'),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton.icon(
+                          onPressed: _openAssistant,
+                          icon: const Icon(Icons.auto_awesome, size: 18),
+                          label: const Text('AI'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white70),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

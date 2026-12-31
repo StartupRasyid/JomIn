@@ -50,6 +50,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
   List<_ChatSession> _chats = [];
   String? _activeId;
   bool _loaded = false;
+  bool _historyOpen = false;
 
   _ChatSession? get _active {
     for (final chat in _chats) {
@@ -141,33 +142,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
   }
 
   void _openChatList() {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.add),
-            title: const Text('New chat'),
-            onTap: () {
-              Navigator.pop(sheetContext);
-              _createChat();
-            },
-          ),
-          for (final chat in _chats)
-            ListTile(
-              leading: const Icon(Icons.chat_bubble_outline),
-              title: Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-              selected: chat.id == _activeId,
-              onTap: () => _selectChat(chat),
-            ),
-          const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text('Up to 3 recent chats are kept on this device.', style: TextStyle(color: Colors.grey)),
-          ),
-        ]),
-      ),
-    );
+    setState(() => _historyOpen = !_historyOpen);
   }
 
   @override
@@ -178,13 +153,42 @@ class _AssistantScreenState extends State<AssistantScreen> {
         title: const Text('JomIn Assistant'),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.maybePop(context)),
         actions: [
-          IconButton(tooltip: 'Chat history', onPressed: _openChatList, icon: const Icon(Icons.menu)),
           IconButton(tooltip: 'New chat', onPressed: _loaded ? () => _createChat() : null, icon: const Icon(Icons.add_comment_outlined)),
         ],
       ),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
-          : Column(children: [
+          : Row(children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeInOutCubic,
+                width: _historyOpen ? (MediaQuery.sizeOf(context).width * .72).clamp(220.0, 320.0) : 0,
+                child: ClipRect(child: _historyOpen ? _historySidebar() : const SizedBox.shrink()),
+              ),
+              GestureDetector(
+                onTap: _openChatList,
+                onHorizontalDragEnd: (details) {
+                  if ((details.primaryVelocity ?? 0) > 0 && !_historyOpen) _openChatList();
+                  if ((details.primaryVelocity ?? 0) < 0 && _historyOpen) _openChatList();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Material(
+                    color: Theme.of(context).colorScheme.primary,
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox(
+                      width: 36,
+                      height: 38,
+                      child: Icon(
+                        _historyOpen ? Icons.chevron_left : Icons.chevron_right,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        size: 25,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(child: Column(children: [
               Expanded(
                 child: chat == null || chat.messages.isEmpty
                     ? _welcome()
@@ -241,9 +245,42 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   ]),
                 ),
               ),
-            ]),
+            ]))]),
     );
   }
+
+  Widget _historySidebar() => Material(
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        child: SafeArea(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 4, 12),
+              child: Row(children: [
+                Expanded(child: Text('JomIn Assistant', style: Theme.of(context).textTheme.titleMedium)),
+                IconButton(tooltip: 'Close sidebar', onPressed: _openChatList, icon: const Icon(Icons.menu_open)),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: SizedBox(width: double.infinity, child: FilledButton.icon(
+                onPressed: () => _createChat(), icon: const Icon(Icons.edit_square), label: const Text('New chat'),
+              )),
+            ),
+            const Padding(padding: EdgeInsets.fromLTRB(14, 22, 12, 8), child: Text('Recent chats')),
+            Expanded(child: ListView(children: [
+              for (final chat in _chats)
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.chat_bubble_outline, size: 19),
+                  title: Text(chat.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  selected: chat.id == _activeId,
+                  onTap: () => setState(() => _activeId = chat.id),
+                ),
+            ])),
+            const Padding(padding: EdgeInsets.all(14), child: Text('Up to 3 recent chats are kept on this device.', style: TextStyle(color: Colors.grey))),
+          ]),
+        ),
+      );
 
   Widget _welcome() => Center(
         child: Padding(
@@ -272,3 +309,5 @@ class _SuggestionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ActionChip(label: Text(label), onPressed: onTap);
 }
+
+

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/saved_event_model.dart';
 import '../providers/saved_provider.dart';
@@ -73,7 +74,9 @@ class _SavedCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       clipBehavior: Clip.antiAlias,
-      child: Row(
+      child: InkWell(
+        onTap: () => context.push('/post/${event.eventId}'),
+        child: Row(
         children: [
           SizedBox(
             width: 96,
@@ -131,6 +134,7 @@ class _SavedCard extends StatelessWidget {
           ),
           SaveButton(eventId: event.eventId),
         ],
+      ),
       ),
     );
   }

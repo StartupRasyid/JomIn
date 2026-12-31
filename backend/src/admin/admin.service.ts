@@ -60,8 +60,21 @@ export class AdminService {
       take: 200,
     });
   }
-  reports() { return this.prisma.reports.findMany({ where: { status: 'open' }, include: { reporter: { select: { full_name: true, email: true } }, event: { select: { event_id: true, title: true } } }, orderBy: { created_at: 'asc' } }); }
-  async createReport(reporterId: string, eventId: string | undefined, reason: string) { return this.prisma.reports.create({ data: { reporter_id: reporterId, event_id: eventId, reason: reason.trim() } }); }
+  reports() { return this.prisma.reports.findMany({ where: { status: 'open' }, include: { reporter: { select: { full_name: true, email: true } }, event: { select: { event_id: true, title: true } }, comment: { select: { comment_id: true, content: true, users: { select: { user_id: true, full_name: true } } } } }, orderBy: { created_at: 'asc' } }); }
+  async createReport(reporterId: string, eventId: string | undefined, reason: string, commentId?: string) {
+    let targetEventId = eventId;
+    if (commentId) {
+      // Reporting a comment: take the post from the comment itself.
+      const comment = await this.prisma.event_comments.findUnique({ where: { comment_id: commentId }, select: { event_id: true, user_id: true } });
+      if (!comment) throw new NotFoundException('Comment not found.');
+      if (comment.user_id === reporterId) throw new BadRequestException('You cannot report your own comment.');
+      targetEventId = comment.event_id;
+    } else if (eventId) {
+      const event = await this.prisma.events.findUnique({ where: { event_id: eventId }, select: { event_id: true } });
+      if (!event) throw new NotFoundException('Post not found.');
+    }
+    return this.prisma.reports.create({ data: { reporter_id: reporterId, event_id: targetEventId, comment_id: commentId, reason: reason.trim() } });
+  }
   async reviewReport(id: string, status: 'resolved' | 'dismissed', reviewerId: string) { try { return await this.prisma.reports.update({ where: { report_id: id }, data: { status, reviewer_id: reviewerId, reviewed_at: new Date() } }); } catch { throw new NotFoundException('Report not found.'); } }
   async reviewOrganization(id: string, status: 'approved' | 'rejected' | 'changes_requested' | 'information_requested', reason?: string) {
     return this.prisma.$transaction(async (tx) => {

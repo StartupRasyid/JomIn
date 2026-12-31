@@ -8,6 +8,7 @@ import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/events/data/media_picker_service.dart';
 import '../../features/events/presentation/screens/editor_canvas_screen.dart';
 import '../../features/events/presentation/screens/event_info_form_screen.dart';
+import '../../features/events/presentation/screens/post_detail_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
 import '../../features/profile/data/profile_model.dart';
@@ -121,6 +122,12 @@ final GoRouter appRouter = GoRouter(
       path: '/profile/:userId',
       builder: (context, state) {
         return UserProfileScreen(userId: state.pathParameters['userId']!);
+      },
+    ),
+    GoRoute(
+      path: '/post/:eventId',
+      builder: (context, state) {
+        return PostDetailScreen(eventId: state.pathParameters['eventId']!);
       },
     ),
     GoRoute(

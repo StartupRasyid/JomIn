@@ -9,6 +9,7 @@ import '../../features/events/data/media_picker_service.dart';
 import '../../features/events/presentation/screens/editor_canvas_screen.dart';
 import '../../features/events/presentation/screens/event_info_form_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/assistant/presentation/screens/assistant_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_interests_screen.dart';
 import '../../features/profile/data/profile_model.dart';
 import '../../features/profile/screen/edit_profile_screen.dart';
@@ -76,6 +77,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         return const HomeScreen();
       },
+    ),
+    GoRoute(
+      path: '/assistant',
+      builder: (context, state) => const AssistantScreen(),
     ),
     GoRoute(
       path: '/admin',

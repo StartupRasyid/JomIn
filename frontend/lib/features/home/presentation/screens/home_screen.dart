@@ -445,9 +445,7 @@ class _EventFeedState extends State<_EventFeed> {
     _loadInitialFeed();
   }
 
-  void _openAssistant() => ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('AI Assistant is coming soon.')),
-      );
+  void _openAssistant() => context.push('/assistant');
 
   void _startPostHold() {
     _holdTimer?.cancel();
